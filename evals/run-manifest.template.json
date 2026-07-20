@@ -1,0 +1,19 @@
+{
+  "run_id": "replace-me",
+  "date": "YYYY-MM-DD",
+  "mode": "pilot",
+  "candidate_version": "replace-with-content-hash-or-version",
+  "dataset_version": "replace-with-dataset-hash-or-version",
+  "split": "pilot",
+  "seed": 42,
+  "judge_ids": [
+    "judge-1"
+  ],
+  "judge_types": [
+    "human-or-model"
+  ],
+  "tasks_sha256": "replace-me",
+  "key_sha256": "keep-private",
+  "judgments_sha256": "replace-me",
+  "notes": "Template only. Do not treat as a completed run."
+}

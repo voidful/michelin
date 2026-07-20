@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+dist/
+# Keep the blinded answer key out of version control.
+evals/key*.jsonl
+evals/*-key.jsonl

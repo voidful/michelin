@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Michelin benchmark JSONL record",
+  "type": "object",
+  "required": [
+    "id",
+    "modality",
+    "locale",
+    "scene",
+    "brief",
+    "candidate",
+    "human_reference"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modality": {
+      "enum": [
+        "text",
+        "image",
+        "html",
+        "slide",
+        "mixed"
+      ]
+    },
+    "locale": {
+      "enum": [
+        "zh-TW",
+        "en"
+      ]
+    },
+    "scene": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brief": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate": {
+      "$ref": "#/$defs/item"
+    },
+    "human_reference": {
+      "$ref": "#/$defs/item"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "text",
+            "image",
+            "html",
+            "slide",
+            "mixed"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

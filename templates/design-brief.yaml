@@ -1,0 +1,52 @@
+project: ""
+surface: website
+locale: zh-TW
+audience: ""
+job_to_be_done: ""
+primary_action: ""
+secondary_action: ""
+
+brand:
+  traits:
+    - ""
+  anti_traits:
+    - "generic AI SaaS"
+  existing_assets:
+    logo: ""
+    colors: []
+    typefaces: []
+
+content:
+  strongest_proof: ""
+  required_sections: []
+  required_copy: []
+  legal_or_compliance: []
+
+constraints:
+  framework: ""
+  component_library: ""
+  breakpoints: [320, 375, 768, 1024, 1440]
+  accessibility_target: "WCAG 2.2 AA"
+  performance_budget: ""
+
+visual_direction:
+  concept: ""
+  hierarchy: ""
+  composition: ""
+  typography: ""
+  color_roles: ""
+  image_direction: ""
+  motion_purpose: ""
+
+anti_references:
+  - "purple-blue glow stack without a brand reason"
+  - "centered hero plus three identical cards"
+
+validation:
+  human_reference_source: ""
+  viewports: [375, 1440]
+  hard_gates:
+    - "keyboard access"
+    - "visible focus"
+    - "contrast"
+    - "responsive reading order"

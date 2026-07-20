@@ -1,0 +1,49 @@
+profile_name: ""
+locale: zh-TW
+primary_scenes:
+  - website-copy
+audience: ""
+
+voice:
+  directness: 3          # 1-5
+  formality: 3           # 1-5
+  warmth: 2              # 1-5
+  opinion_strength: 3    # 1-5
+  uncertainty_style: "說明證據邊界，不用空泛保留語"
+
+entry_patterns:
+  preferred:
+    - "從具體場景或事實開始"
+  avoid:
+    - "宏大時代背景"
+    - "先稱讚讀者"
+
+evidence_preferences:
+  - "可追溯數字"
+  - "具體操作與限制"
+
+structure:
+  sentence_length: "短中句為主，條件複雜時允許長句"
+  paragraph_length: "依功能變化"
+  list_frequency: "只在掃讀需要時"
+  first_person: "只有真實經驗或明確判斷時"
+  questions: "少量，不自問自答"
+  asides: "低頻"
+
+vocabulary:
+  preferred:
+    - "台灣慣用產品術語"
+  domain_terms: []
+  avoid:
+    - "賦能"
+    - "無縫體驗"
+    - "顛覆性"
+
+boundaries:
+  - "不虛構客戶、研究或第一手經驗"
+  - "不省略限制與風險"
+  - "不以 detector 分數改壞非母語英文"
+
+samples:
+  development: []
+  holdout: []

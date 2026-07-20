@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Michelin blind judgment JSONL record",
+  "type": "object",
+  "required": [
+    "pair_id",
+    "judge_id",
+    "ai_guess",
+    "confidence",
+    "quality_a",
+    "quality_b",
+    "brief_fit_a",
+    "brief_fit_b",
+    "locale_a",
+    "locale_b",
+    "fidelity_a",
+    "fidelity_b",
+    "craft_a",
+    "craft_b",
+    "hard_fail_a",
+    "hard_fail_b",
+    "failure_families_a",
+    "failure_families_b"
+  ],
+  "properties": {
+    "pair_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "judge_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ai_guess": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "confidence": {
+      "$ref": "#/$defs/score"
+    },
+    "quality_a": {
+      "$ref": "#/$defs/score"
+    },
+    "quality_b": {
+      "$ref": "#/$defs/score"
+    },
+    "brief_fit_a": {
+      "$ref": "#/$defs/score"
+    },
+    "brief_fit_b": {
+      "$ref": "#/$defs/score"
+    },
+    "locale_a": {
+      "$ref": "#/$defs/score"
+    },
+    "locale_b": {
+      "$ref": "#/$defs/score"
+    },
+    "fidelity_a": {
+      "$ref": "#/$defs/score"
+    },
+    "fidelity_b": {
+      "$ref": "#/$defs/score"
+    },
+    "craft_a": {
+      "$ref": "#/$defs/score"
+    },
+    "craft_b": {
+      "$ref": "#/$defs/score"
+    },
+    "hard_fail_a": {
+      "type": "boolean"
+    },
+    "hard_fail_b": {
+      "type": "boolean"
+    },
+    "failure_families_a": {
+      "$ref": "#/$defs/families"
+    },
+    "failure_families_b": {
+      "$ref": "#/$defs/families"
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "score": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "families": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

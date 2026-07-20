@@ -1,0 +1,1 @@
+{"id":"replace-me-001","modality":"text","locale":"zh-TW","scene":"website-copy","brief":"請替換成同一場景、同一受眾、同一長度範圍的真實 brief。","candidate":{"type":"text","value":"<candidate text>"},"human_reference":{"type":"text","value":"<licensed matched human reference>"},"metadata":{"split":"pilot","source_note":"Do not use this placeholder for a real report."}}
