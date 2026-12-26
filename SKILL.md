@@ -4,7 +4,7 @@ description: Audit, rewrite, redesign, and validate Traditional Chinese for Taiw
 license: MIT
 compatibility: Works with skill-compatible agents that can read Markdown. Optional Python scripts use only the standard library.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   languages: "zh-TW,en"
   modalities: "copy,visual-design,mixed"
 ---
@@ -252,6 +252,7 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 ## 輔助工具
 
 - `python3 scripts/michelin_lint.py <file>`：找出文字與 HTML/CSS 的常見模板訊號。Lint 不是 AI 身分證明；exit code 1 代表命中設定的門檻，不是程式崩潰。
+- 每個不可改動的字串可加一次 `--require`，例如 `--require "每日最多 3 GB"`。逐字比對後仍須核對上下文。報告、題目及答案請與原稿分開存放。
 - `python3 scripts/blind_eval.py prepare ...`：匿名、亂序 A/B 題目。
 - `python3 scripts/blind_eval.py score ...`：計算 origin、品質、保真與通過條件。
 

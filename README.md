@@ -89,6 +89,19 @@ python3 scripts/michelin_lint.py copy.txt --format json --output lint-report.jso
 
 Lint 會檢查常見文字、台灣用語與前端模板訊號。它只負責定位，不會證明作者身分。預設命中 major finding 時回傳 exit code 1；只想產生診斷報告時加上 `--fail-on never`。
 
+### 核對不得刪改的原文
+
+改稿前列出必須原樣保留的條件。每個 `--require` 指定一段文字。
+
+```bash
+python3 scripts/michelin_lint.py draft.md --format json \
+  --require 'Note Pro 2.1' --require '限新用戶' --require '每日最多 3 GB'
+```
+
+若改稿把「每日最多 3 GB」寫成「每日 3 GB」，報告會列出 `F01.required`，預設回傳 1。判定採整份檔案的字面比對，會區分大小寫和空白。缺少的字串沒有對應行號，JSON 的 `line` 為 `null`。字串出現也可能被否定或放錯上下文，仍要讀回整句。
+
+請把 `--output` 指向與原稿分開的報告檔。盲測的題目、答案和報告也要各自另存。輸出若指回該步驟的輸入檔，工具會在寫入前以狀態碼 2 停止。既有的獨立報告仍可更新。
+
 ## 匿名盲測
 
 1. 依 `evals/benchmark.template.jsonl` 建立 candidate 與 human reference。

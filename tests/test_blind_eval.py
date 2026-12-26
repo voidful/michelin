@@ -141,6 +141,24 @@ class BlindEvalTests(unittest.TestCase):
         self.assertLessEqual(low, 0.5)
         self.assertGreaterEqual(high, 0.5)
 
+    def test_protect_inputs_before_writing_either_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            parent = Path(folder)
+            source = parent / "benchmark.jsonl"
+            source.write_text("[]", encoding="utf-8")
+            unused = parent / "unused.jsonl"
+            alias = parent / "alias"
+            alias.hardlink_to(source)
+            for tasks, key in [(source, unused), (unused, source), (alias, unused), (unused, alias),
+                               (source, alias)]:
+                with self.assertRaisesRegex(ValueError, "different paths"):
+                    module.prepare(source, tasks, key, 7)
+                self.assertFalse(unused.exists())
+            for key, judgments in [(source, unused), (unused, source)]:
+                with self.assertRaisesRegex(ValueError, "different paths"):
+                    module.score(key, judgments, alias, None, True)
+            self.assertEqual(source.read_text(encoding="utf-8"), "[]")
+
 
 if __name__ == "__main__":
     unittest.main()

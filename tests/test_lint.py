@@ -59,6 +59,34 @@ class MichelinLintTests(unittest.TestCase):
         ids = {item["rule_id"] for item in report["findings"]}
         self.assertIn("C07.punctuation.em_dash_density", ids)
 
+    def test_required_literals_are_file_level_findings(self):
+        terms = ["Note Pro", "最多 3 GB", "最多 3 GB", "7 天"]
+        report = module.build_report(Path("稿.md"), "Note Pro 試用 7 天，每日 3 GB。", "zh-TW", "text", terms)
+        missing = [f for f in report["findings"] if f["rule_id"] == "F01.required"]
+        self.assertEqual(len(missing), 1)
+        self.assertEqual(missing[0]["excerpt"], "最多 3 GB")
+        self.assertIsNone(missing[0]["line"])
+        self.assertIn("F01.required in file", module.render_text(report))
+        with self.assertRaisesRegex(ValueError, "non-blank"):
+            module.build_report(Path("draft.txt"), "Test", "en", "text", [" "])
+
+    def test_lint_outputs_do_not_overwrite_the_draft(self):
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as directory:
+            draft = Path(directory) / "稿.md"
+            draft.write_text("Sync Pro 7 天", encoding="utf-8")
+            alias = draft.with_name("alias")
+            alias.hardlink_to(draft)
+            for output in (draft, alias, draft.parent / "new" / ".." / draft.name):
+                self.assertEqual(module.main([str(draft), "--output", str(output)]), 2)
+                self.assertEqual(draft.read_text(encoding="utf-8"), "Sync Pro 7 天")
+            report = draft.with_name("report.txt")
+            args = [str(draft), "--output", str(report), "--require", "7 天"]
+            self.assertEqual(module.main(args), 0)
+            self.assertEqual(module.main(args + ["--require", "最多 3 GB"]), 1)
+            self.assertIn("最多 3 GB", report.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

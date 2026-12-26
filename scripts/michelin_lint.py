@@ -21,7 +21,7 @@ from typing import Iterable, Sequence
 class Finding:
     rule_id: str
     severity: str
-    line: int
+    line: int | None
     excerpt: str
     message: str
     suggestion: str
@@ -221,7 +221,7 @@ def deduplicate(findings: Iterable[Finding]) -> list[Finding]:
     return out
 
 
-def build_report(path: Path, text: str, locale: str, modality: str) -> dict:
+def build_report(path: Path, text: str, locale: str, modality: str, required: Sequence[str] = ()) -> dict:
     findings: list[Finding] = []
     prose = mask_nonprose(text)
     if locale == "zh-TW":
@@ -234,6 +234,17 @@ def build_report(path: Path, text: str, locale: str, modality: str) -> dict:
         findings.extend(regex_findings(text, WEB_RULES, "design"))
         findings.extend(web_density_findings(text))
     findings = deduplicate(findings)
+    for term in dict.fromkeys(required):
+        if not term.strip():
+            raise ValueError("--require needs non-blank text")
+        if term not in text:
+            message, suggestion = (
+                ("未找到指定保留的字串。", "核對原稿與條件，確認數字、單位和限制是否改變。")
+                if locale == "zh-TW" else
+                ("Required text is missing.", "Check the original wording, quantities and conditions.")
+            )
+            # Absence applies to the whole file. Do not invent a line number.
+            findings.append(Finding("F01.required", "major", None, term, message, suggestion, "fidelity"))
     counts = {level: sum(1 for f in findings if f.severity == level) for level in ("major", "moderate", "minor")}
     return {
         "file": str(path),
@@ -257,8 +268,9 @@ def render_text(report: dict) -> str:
         lines.append("No built-in rule matched. This does not prove the artifact is human-authored or high quality.")
         return "\n".join(lines)
     for index, finding in enumerate(report["findings"], start=1):
+        place = "in file" if finding["line"] is None else f"at line {finding['line']}"
         lines.extend([
-            f"{index}. [{finding['severity'].upper()}] {finding['rule_id']} at line {finding['line']}",
+            f"{index}. [{finding['severity'].upper()}] {finding['rule_id']} {place}",
             f"   Evidence: {finding['excerpt']}",
             f"   Why: {finding['message']}",
             f"   Move: {finding['suggestion']}",
@@ -273,7 +285,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--locale", choices=["auto", "zh-TW", "en"], default="auto")
     parser.add_argument("--modality", choices=["auto", "text", "web"], default="auto")
     parser.add_argument("--format", choices=["text", "json"], default="text")
-    parser.add_argument("--output", type=Path, help="Write report to this path")
+    parser.add_argument("--output", type=Path, help="Write the report to a path separate from the draft")
+    parser.add_argument("--require", action="append", default=[], metavar="TEXT",
+                        help="Require a literal, case-sensitive string in the file (repeatable)")
     parser.add_argument("--fail-on", choices=["never", "major", "moderate", "any"], default="major")
     return parser.parse_args(argv)
 
@@ -294,10 +308,18 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     locale = infer_locale(text) if args.locale == "auto" else args.locale
     modality = infer_modality(args.file, text) if args.modality == "auto" else args.modality
-    report = build_report(args.file, text, locale, modality)
+    try:
+        report = build_report(args.file, text, locale, modality, args.require)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     output = json.dumps(report, ensure_ascii=False, indent=2) if args.format == "json" else render_text(report)
     if args.output:
         try:
+            if (args.output.resolve() == args.file.resolve()
+                    or (args.output.exists() and args.output.samefile(args.file))):
+                print("error: --output must be a different file from the draft", file=sys.stderr)
+                return 2
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(output + "\n", encoding="utf-8")
         except OSError as exc:

@@ -67,9 +67,15 @@ def validate_item(item: Any, row_id: str, label: str) -> None:
     nonempty_string(item[present[0]], row_id, f"{label}.{present[0]}")
 
 
+def separate_paths(left: Path, right: Path, names: str) -> None:
+    if left.resolve() == right.resolve() or (left.exists() and right.exists() and left.samefile(right)):
+        raise ValueError(f"{names} must be different paths")
+
+
 def prepare(input_path: Path, tasks_path: Path, key_path: Path, seed: int) -> None:
-    if tasks_path.resolve() == key_path.resolve():
-        raise ValueError("tasks and key must be different paths")
+    separate_paths(tasks_path, key_path, "tasks and key")
+    separate_paths(tasks_path, input_path, "tasks and input")
+    separate_paths(key_path, input_path, "key and input")
     rows = read_jsonl(input_path)
     if not rows:
         raise ValueError("benchmark input has no records")
@@ -205,6 +211,8 @@ def score(
     min_pairs: int | None = None,
     require_complete: bool = True,
 ) -> int:
+    separate_paths(output_path, key_path, "output and key")
+    separate_paths(output_path, judgments_path, "output and judgments")
     keys = read_jsonl(key_path)
     judgments = read_jsonl(judgments_path)
     if not keys:
@@ -438,7 +446,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.min_pairs,
             require_complete=not args.allow_partial,
         )
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
