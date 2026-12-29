@@ -4,7 +4,7 @@ description: Audit, rewrite, redesign, and validate Traditional Chinese for Taiw
 license: MIT
 compatibility: Works with skill-compatible agents that can read Markdown. Optional Python scripts use only the standard library.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   languages: "zh-TW,en"
   modalities: "copy,visual-design,mixed"
 ---
@@ -269,6 +269,15 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 1. `診斷摘要`：最多 5 項，只列真正改動的問題。
 2. `完成稿`：只給一個推薦版本。
 3. `驗證狀態`：使用「交付門檻與狀態」定義的精確標籤。
+4. `決策清單`：列出使用者沒有指定、由你代為決定的事。
+
+決策清單這樣寫：
+
+- 影響讀者判斷最大的排最前面。每項編號，備選方案標字母，並標出採用的選項。例如 `1 受眾：a 第一次來的人（採用）／b 熟客`、`2 主要行動：a 預約（採用）／b 加入會員`。
+- 除了語氣和視覺，也列出你補上的定義、範圍和省略的內容。
+- 備選方案各寫一句，不另外交付第二份完成稿。Protected spans 不列成選項。
+- 使用者回「1b、2a」時，只改那幾項，再跑一次 fidelity gate。
+- 沒有代為決定的事，或使用者只要完成稿時，省略清單。
 
 使用者明確要求只看完成稿時，省略診斷。
 
