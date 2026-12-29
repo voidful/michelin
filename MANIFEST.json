@@ -1,14 +1,14 @@
 {
   "name": "michelin",
-  "version": "0.2.1",
-  "generated": "2026-12-27",
+  "version": "0.2.2",
+  "generated": "2026-12-29",
   "hash_algorithm": "sha256",
   "files": {
     ".gitignore": "8ce18b678d2987b20a65df5ecf509fd6270d8c55d89ba7e947e17d673dfac91f",
-    "CHANGELOG.md": "596657fab95b5adda76cb08b03864f1d9767a8e3122c388fc1f8c255d01ed70b",
+    "CHANGELOG.md": "177295af635d73a095a286c66819c8de0cfdd32ca2da20a60e1b0b5fca0f39a7",
     "LICENSE": "d21b0000a6e66c28f6f620760d8578818e41ae45e29cc83e216ab525c5f6406b",
     "README.md": "6acc66c3ad9ca15ce3c17b61a20507fcfca67883b5215ed6d99261bb1807a527",
-    "SKILL.md": "2331dc99da4ab055845e97b02ea2eb58a7ee07845ba40f64bc516d59d9e64600",
+    "SKILL.md": "0691b9c28c39d47f2cdf0fcabe67279d722ec6d2c9e5436b3dd22231b873cc41",
     "VALIDATION.md": "fb693f034ff5afc2f6f5eb4863eff29365c98d020f4f3cbc63981749b1ede3c0",
     "evals/README.md": "dd5ddcf5e6913f44eea18c8defd365bb5901fa3d1c64fb21be7611fa798267e5",
     "evals/benchmark.schema.json": "6bf88aa4816c2d95ced9ba7bf23590b4f9f47e356bc8175c35eafeae02e36480",
