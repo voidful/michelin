@@ -10,6 +10,8 @@
 - 從真實樣本建立 voice / design profile
 - 獨立 validator、盲測、品質門檻與 targeted revision loop
 
+[使用說明](SKILL.md) · [工具程式](scripts) · [評估](evals) · [測試](tests)
+
 ## 核心差異
 
 一般 humanizer 常停在「替換高頻詞」。Michelin 使用四層方法：
