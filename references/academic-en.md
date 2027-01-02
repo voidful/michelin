@@ -1,107 +1,114 @@
-# Academic English & Pre-GPT-4 Conference Conventions
+# Academic English editing
 
-> 繁中導覽：本文件整理 GPT-4 發布前（2017–2022）ACL、NAACL、EMNLP、ICML、ICLR 與 NeurIPS 等頂會論文的寫作慣例，以及 2024–2026 實證研究與 Threads／X／小紅書社群歸納出的英文學術去 AI 味作法（含 Area Chair 視角先審論點、禁止機械同義詞替換，以及避開濫用 `:`、`;`、破折號與 `(50 = equal)` 這類生硬括號注釋）。
+**Can a reader understand this sentence using only what they have read so far?** Apply the check again when a reader starts at the abstract, a figure or a table. Give the reader the missing definition, comparison or reason when the author has supplied it.
 
-The goal of scholarly English editing is precision, verifiability, and natural authorial control. Good academic prose in top ML and NLP venues is neither promotional nor chatty.
+> 第 1 至 11 條先確認讀者知道在比什麼、為什麼這樣做、證據支持到哪裡。再依第 12 至 18 條修句子。保留學科用語、作者判斷和適切的非母語英文。遇到缺資料的地方，把問題留在稿外。
 
-## 1. What changed after ChatGPT and GPT-4 (empirical findings)
+## 1. Establish what the author knows
 
-Large-scale corpus studies comparing pre-2023 papers with 2023–2026 submissions highlight three distinct AI-writing waves:
+Start from the draft, notes, results, sources and accepted author corrections. Examples in this guide supply no evidence for a new paper. Treat an explicit correction as stronger evidence of intent than a deletion inferred from edit history. Distinguish confirmed decisions from proposed edits. If only a topic is available, offer an outline and targeted questions. Never invent a rationale, failure, personal reaction, comparison or citation.
 
-1. **First wave (2023–2024 excess style vocabulary)**: Analyses of PubMed and arXiv abstracts (Kobak et al., *Science Advances* 2025; Liang et al., 2024; Geng & Trotta, Findings of ACL 2025) found abrupt spikes in ornate verbs and adjectives rarely used by pre-2023 researchers: `delve`, `underscore`, `intricate`, `meticulous`, `pivotal`, `realm`, `showcasing`, `commendable`, `versatile`, `tapestry`, `multifaceted`, and boilerplate transitions (`Additionally,`, `Moreover,`, `Furthermore,`).
-2. **Second wave (2025–2026 rhetorical inflation and contrast templates)**: Studies of 8,485 ICLR submissions from 2017 to 2025 and arXiv CS categories through 2026 (OpenReview 2026 counterfactual rhetorical style analysis; So, 2026) show that even after authors dropped `delve`, AI-assisted drafts surged in visionary framing and formulaic contrast constructions (`Rather than X, we Y`, `Not only X, but also Y`, `It is not X, it is Y`).
-3. **Defensive over-hedging (2026 anticipated-reviewer style)**: Controlled rewriting experiments on 77 pre-ChatGPT computer science paper paragraphs (arXiv:2610.11355, 2026) found that newer LLMs inject redundant, ungrounded qualifications to appease imagined reviewers. Human readers rated these hedged rewrites as harder to read and less confident than the original pre-2023 authors.
+For a full manuscript, keep brief working notes. Use a single row per claim or concept and update it when an edit changes more than one section.
 
-Remember: no single word proves AI authorship, and perplexity-based AI detectors systematically misclassify clear non-native scholarly English (Liang et al., 2023). Fix patterns that weaken clarity or credibility, not a writer's legitimate non-native voice.
+| Record | What to capture |
+|---|---|
+| Evidence | Claim, source passage or table cell, affected population, method, comparator, controls, unit, ordered values, uncertainty and what the evidence leaves open |
+| Terminology | Concept, canonical term, approved abbreviation, suspected aliases, first definition in each standalone part, locations to check |
+| Paragraph | Function in one verb, what the reader knows on entry, what follows and why |
+| Open issue | Location, missing detail, question for the author, status of the source check |
 
-## 2. Hard punctuation and parenthetical rules
+Use the author's own reference paragraphs for tone only. Preserve their choices about first person, field vocabulary and emphasis. Keep a copy or diff of the draft. Use the notes to edit, then report only actionable gaps unless a full audit is requested.
 
-Community audits across X, Threads, and open-source anti-slop skills consistently flag four punctuation habits that make English prose read machine-generated:
+## 2. Eleven content checks
 
-### Avoid colons (`:`) inside running prose
+1. **First use.** Define a term before relying on it. The abstract must stand alone. Spell out a one-off acronym or use a short description. Define it again where the body first needs it. Match terms across text, headings, captions, tables, artwork and appendices. Confirm equivalence before unifying names.
+2. **Specific referents.** Replace an ambiguous “those that follow” with the actual objects. Identify the measured dimension of “quality” and the event that stops a timer. A wait for a verified update can change even when publication times stay fixed. For a deadline, state which action must finish by which boundary. Look for the definition in the protocol or figure. Keep a step deadline distinct from a duration, a reporting frequency or the end of the entire run.
+3. **Logical connection.** Give the reason before the choice when readers need it. If reference labels were unavailable and that motivated a learned evaluator, state both facts together. Preserve the distinction between a documented choice and a plausible explanation.
+4. **Both sides.** State who evaluated what, which output was preferred over which other output, on what criterion and over what scope. Specify whether a value is shared within a group or across groups. In a signed difference, identify the subtraction order if known.
+5. **Interpretable abstract numbers.** Supply the relevant denominator, comparator or reference condition. If it is unavailable, ask for it. When the evidence supports a qualitative description, use it in the abstract and retain the figure in its documented body location. Record any move. If only an excerpt is available or exact retention is required, preserve the number and flag the gap outside the text. Never silently discard a result, substitute a theoretical value for an observation or invent a baseline.
+6. **Controls and units.** State what was held fixed. Distinguish percent change, percentage points and metric points. Preserve signs, scales, units, endpoints, intervals, split names and exceptions. Changing “points” to “percentage points” requires confirmation that the change is an absolute difference between percentages.
+7. **Contribution type.** Is this a proposed task, method or dataset, an investigation of an existing one, or an empirical finding? “In this work, we propose” is appropriate for a confirmed proposal. Keep “study” for an investigation. Use the same contribution type, verb and name in the abstract, introduction and contribution list when they describe the same act. Match each contribution to evidence in the paper.
+8. **Written register.** Prefer an informative heading or actual comparison group to a conversational question or “Today”. Check labels embedded in images too. When a graphic needs regeneration, identify the source asset and say if it was unavailable.
+9. **Captions.** Give a descriptive title, identify what is shown and explain how to read it. Include axes, panels, units, symbols, intervals, thresholds or direction as needed. Keep interpretation and conclusions in the body. Check that every described curve exists and that table values match the text. Follow the venue if it requires a different caption format.
+10. **Setting and consequence.** Give enough concrete background to establish the setting. Identify the obstacle, who encounters it and which decision or action becomes difficult. A first sentence about the user's task can be essential. Remove generic historical or technological buildup. A failure example is one option.
+11. **Unresolved question.** Before the proposal, explain what each relevant approach misses and how this leaves a particular decision or comparison open. Name the task, the factor at issue and what would count as a useful difference. An omission in a method does not establish that adding the factor will help. Distinguish established practice elsewhere from what remains unknown here. Check related work and later sections for counterexamples to a broad novelty claim. If the context already motivates a precise question, keep it. If a limitation or the scope is missing, ask the author for it outside the draft. Never invent a competing method or turn missing notes into a gap in the literature.
 
-- **AI tell**: Using a colon mid-sentence as a punchy label or restatement shortcut (`The problem: gradients vanish.`, `Key takeaway: larger batches hurt calibration.`, `Our approach: we freeze the encoder.`) or forcing every heading and bullet into a `Label: explanation` cadence.
-- **Human fix**: Write a full sentence with an ordinary verb (`Gradients vanish after layer 12.`, `Larger batches hurt calibration.`, `We freeze the encoder during fine-tuning.`).
-- **Keep `:` only for**: Formal mathematical notation or ratios, BibTeX/metadata fields, displayed equation introductions, and a grammatically complete lead-in sentence introducing a vertical list.
+## 3. Seven sentence checks
 
-### Avoid semicolons (`;`) between prose clauses
+12. **Punctuation.** This is a manuscript style preference. Punctuation cannot establish authorship. In running paper prose, split em-dash asides and sentences joined with a colon or semicolon. Use parentheses sparingly. Write scale endpoints in prose, for example “from 1 for poor to 5 for excellent”. Keep panel labels such as `Top:` and `Bottom:`, mathematical syntax, ratios, citation groups, acronym definitions, exact statistics, cross-references, URLs and literal code intact. Never separate a subject and its finite verb with a stray comma.
+13. **Causal links.** When “and” connects a design choice, an observation and a hypothesis, separate their roles. Preserve the population and conditions on each claim. Sequence alone does not establish cause. Read the sentence without “therefore”. Keep the connector when the inference would otherwise be hard to follow. Review successive “Moreover”, “Furthermore”, “Additionally” and “Notably” openings. Delete empty signposts and keep real contrasts or dependencies.
+14. **Supplementary clauses.** For “, which …”, give important evidence its own sentence with an explicit subject. Remove a dispensable aside. Preserve a restrictive condition that identifies which cases a claim covers.
+15. **Sentence openings and length.** When three successive sentences start with the same word, try one with a different subject, order or length. Keep the original if parallel steps or controlled comparisons read more clearly. A short judgment can follow a longer condition. Never manufacture variation or replace a term to meet a quota. Keep the actual number of outcomes. Preserve a negative contrast that prevents a real misreading, such as confusing incidence with severity.
+16. **Paragraph structure.** Read only the first sentence of each paragraph. Use the reverse outline to find repetition or gaps. Combine duplicate points and put evidence beside its claim. If several paragraphs repeat a conclusion, a number and an explanation in that order, try starting one with its reason, example or exception.
+17. **Trailing participles.** Inspect endings such as “, motivating …” and “, potentially reinforcing …”. Give a supported motivation or consequence its own sentence with an explicit subject. Preserve possibility with “can” or “may” when the source warrants it. Cut praise that adds no information. Retain real method, timing or scope information, including phrases such as “using the training fold only”.
+18. **Plain, precise verbs.** Trace each action noun to its actor and evidence. Two actions can have different actors. Keep the passive if authorship of a step is unknown. Never simplify an established term on the basis of length or suffix. Keep “use”, “show”, “test”, “add”, “is” and “has” when accurate. Prefer “we analyzed” to “we conducted an analysis” if the actor is known. “Serves as” can convey an actual role. Keep technical nouns such as statistical leverage, and keep passive methods when the procedure matters more than the actor.
 
-- **AI tell**: Stitching loosely related independent clauses with semicolons (`The model converges quickly; however, memory usage remains high; furthermore, accuracy drops on long inputs.`). Most working ML/NLP researchers rarely write prose semicolons.
-- **Human fix**: Split with a period, or connect with `and`, `but`, `while`, or `although` (`The model converges quickly, though memory usage stays high. Accuracy also drops on long inputs.`).
-- **Keep `;` only for**: Multi-paper citations such as `(Vaswani et al., 2017; Devlin et al., 2019)` and complex list items that already contain internal commas.
+## 4. Check the argument across sections
 
-### Avoid awkward parentheses `()` and shorthand glosses
+- **Evidence and author judgment.** Ask what changed, relative to what, where it failed, why the authors chose the design and what it cost. Express documented decisions with “we” where appropriate. A meaningful implication explains how a result affects the paper's question or a prior finding. Ask the author when that reasoning is missing.
+- **Introduction check.** Stop just before the proposed contribution. Can a reader explain why each existing option falls short and what the study still needs to determine in this setting? Read the results next. They should answer the same question with the same units and scope. A later result can resolve the opening question.
+- **Related work.** Group by assumption, supervision, mechanism or failure mode. Compare papers along the same axis. Keep each citation beside the fact it supports. Distinguish the authors' interpretation from a cited conclusion.
+- **Methods and results.** Check reproducibility details such as split, seed count, annotation protocol, prompt or compute when relevant. Preserve mixed results and unmeasured outcomes. A claim about latency cannot stand in for accuracy. Keep conditions and limitations beside the claims they constrain.
+- **Discussion and limitations.** State the actual failure, untested population or boundary. Name the unresolved question without repeating the abstract. Never invent a negative result to make a passage sound personal.
+- **Claim strength.** Use the [claim calibration guide](claim-calibration.md) before polishing. Read each measurement, decision, explanation and generalization separately. Keep a direct result even if its explanation is tentative. Retain “may”, “suggests” and conditions such as “under this setting” wherever removing them would change the claim. Cut repeated self-defense. Never add a caveat just to sound careful.
+- **Statistical inference.** Check the test, estimate and uncertainty behind claims of significance. For an interval spanning the null (typically zero for a difference and one for a ratio), report the estimate and interval. A claim of equivalence requires its own support. Preserve the stated reference group, study design and any justified inference.
+- **Interchangeability.** Could the sentence be pasted into another field unchanged? Examine vague authority, false ranges, generic contribution lists and empty conclusions. Keep all genuine and distinct items in a three-part list. Remove unsupported adjectives and unnecessary reversals.
+- **Vocabulary last.** Review clusters of “delve”, “pivotal”, “realm”, “nuanced”, “comprehensive”, “extensive”, “notably”, “significant” or “showcase” in context. Keep legitimate terms and use supplied specifics. A word list, passive count, sentence-length threshold or detector score cannot establish origin. In Chinese, inspect repeated 「值得注意的是」「綜上所述」「不僅……而且……」 by the same functional test.
 
-- **AI tell**: Stuffing compressed key-value glosses or editorial side-comments into parentheses, such as `(50 = equal)`, `(0.500 = chance)`, `(1 = low, 5 = high)`, `(higher is better)`, or piling multiple parenthetical asides into one paragraph.
-- **Human fix**: Express scales and interpretations in plain English prose or move them to a table caption or footnote.
-  - Awkward: `We report win rate (50 = equal) and human ratings (1 = poor, 5 = excellent).`
-  - Natural: `We report win rate, where 50 indicates parity between systems, alongside human ratings on a 1-to-5 scale.`
-- **Keep `()` strictly for standard scholarly roles**:
-  - Citations: `(Devlin et al., 2019)`
-  - First-use acronyms: `natural language inference (NLI)`
-  - Exact statistics and hyperparameters: `(p < 0.01)`, `(n = 120)`, `(lr = 3e-5)`
-  - Cross-references: `(Table 2)`, `(Section 3.1)`, `(Eq. 4)`
-
-### Avoid em-dash (`—`) clutter
-
-- **AI tell**: Dramatic mid-sentence `— asides —` appearing once or twice per paragraph.
-- **Human fix**: Use commas, a period, or restructure the clause. In ACL/ICML/NeurIPS prose, plain commas and shorter sentences read cleaner than em dashes.
-
-## 3. Pre-GPT-4 ACL / NAACL / ICML / ICLR / NeurIPS conventions
-
-Before late 2022, accepted papers at ACL, NAACL, EMNLP, ICML, ICLR, and NeurIPS shared clear, restrained structural habits:
-
-| Section | Pre-GPT-4 convention | Post-2023 AI-draft tell to cut |
-|---|---|---|
-| **Title** | Direct task, method, or empirical claim (`Attention Is All You Need`, `BERT: Pre-training of Deep Bidirectional Transformers...`, `LoRA: Low-Rank Adaptation...`). | Hype metaphors (`Unleashing`, `Revolutionizing`, `Bridging the Gap`, `Towards a Holistic Paradigm`). |
-| **Abstract** | 4–5 tight moves in 120–200 words: concrete problem, gap in prior work, proposed method, exact numbers on named benchmarks, optional code release. | Opening with `In recent years, rapid advancements in...`; closing with `Our work paves the way for future breakthroughs.` |
-| **Introduction** | Start directly with the technical problem or concrete example in sentence 1. State 2–4 concrete, falsifiable contributions. | 2–3 paragraphs of textbook background before mentioning what the paper actually does; inflated contribution bullets. |
-| **Related Work** | Organize by mechanism or assumption; state concrete differences (`Unlike X (2020), which requires paired data, we train...`). | Sequential summary list (`Author A proposed... Author B introduced...`) ending in `However, these approaches fail to capture intricate nuances.` |
-| **Method** | Define symbols before use; explain design choices with plain verbs (`compute`, `project`, `minimize`, `train`, `sample`). | Over-dressed verbs (`leverage`, `harness`, `facilitate`, `orchestrate`, `seamlessly integrate`) and `Step 1: ...` chat-style formatting inside prose. |
-| **Experiments** | Report datasets, metrics, baselines, ablations, and failure cases cleanly. Let numbers carry the claim (`Table 2 shows a 2.3-point drop when removing X`). | Editorializing (`These compelling results vividly underscore the pivotal superiority of our framework`). |
-| **Limitations** | State claims cleanly in Results; place concrete, evidence-backed scope limits (compute, language coverage, dataset bias) in a dedicated `Limitations` section. | Defensive hedging tacked onto every single result sentence even when the experiment supports the claim. |
-
-## 4. Practical workflow & common pitfalls (from X, Threads, and Xiaohongshu)
-
-Working researchers sharing NeurIPS/ICML/ACL submission advice on Xiaohongshu, X, and Threads converge on four field-tested habits that prevent "polish" passes from making a manuscript sound *more* artificial:
-
-1. **Area Chair pass before prose polish**: Read the draft like an Area Chair first (the core rule behind `vibe-paper-deai`). Strip inflated claims, vague ablations, and unsupported significance statements before touching sentence style, while keeping every experimental fact intact.
-2. **Never do blind synonym swapping**: Automated paraphrasing tools or mechanical thesaurus swaps corrupt fixed domain terms (e.g., mutating `convolutional neural network` or `cross-entropy loss`) and turn plain verbs into louder AI tells (`important` → `pivotal`/`crucial`) while leaving the exact same mechanical sentence skeleton behind.
-3. **Run the three-pass edit**:
-   - *Pass 1 (Cut empty evaluations)*: Delete closing filler sentences that add zero data or citations (`In summary, this study holds great significance...`, `These findings pave the way...`).
-   - *Pass 2 (Unpack nested clauses)*: Split over-long nested clauses into clean semantic sentences and replace unnecessary passive voice with concrete actors (`We evaluate...`, `Table 2 reports...`).
-   - *Pass 3 (Read-aloud filter)*: Read each paragraph aloud and cut any sentence that glides smoothly yet conveys no new experimental fact, constraint, or logical step.
-4. **Use structural prompts and verify every anchor**: Never ask an LLM to "polish this to sound more advanced/academic" — vague prestige prompts reliably trigger AI bloat. Lock domain terms, symbols, and citations first, and cross-check that every citation matches the exact claim and every figure/table number matches the body text.
+Check every revised assertion against the input and every original constraint against the revision. Keep quantities and their units verbatim, including counts spelled out in words. Use `--require 'from 42 ms to 37 ms'` for a fixed phrase. Separate checks for the endpoints miss a reversal. Read back the metric, condition and verb as well.
 
 ## 5. Before and after examples
 
+These examples use synthetic drafts. The draft supplies all the evidence available for each edit.
+
+### Introduction (open question)
+
+Before
+
+> In this paper, we ask how to route calls. Dispatchers handle urgent and routine calls. A shared queue can delay urgent calls. A priority queue can leave routine calls unanswered. Large centers reserve agents for routine calls. Whether and to what extent this practice benefits small centers remains unclear. The question is whether reserving agents at small centers reduces unanswered routine calls without delaying urgent calls.
+
+After
+
+> Dispatchers handle urgent and routine calls. A shared queue can delay urgent calls. A priority queue can leave routine calls unanswered. Large centers reserve agents for routine calls. In small centers, can reserving agents reduce the number of unanswered routine calls without delaying urgent calls?
+
+The two risks motivate the question. The scope is small centers. With only the opening sentence, ask which routing policies fail and what outcome the authors plan to compare. A familiar practice can still be an open question in a different setting.
+
 ### Abstract (NLP / ACL style)
 
-Before (AI-flavored):
+Before
 
-> In recent years, rapid advancements in large language models have revolutionized natural language processing. However, evaluating long-context reasoning remains a pivotal challenge: existing benchmarks often overlook intricate multi-hop dependencies; furthermore, human evaluation is costly (50 = equal performance). In this paper, we delve into this crucial gap—introducing a meticulous, comprehensive framework that leverages synthetic perturbations to showcase model robustness. Our empirical findings underscore the transformative potential of our approach and pave the way for future research.
+> In recent years, rapid advances in language modeling have revolutionized question answering. In this paper, we delve into whether models use intermediate facts when answering multi-hop questions. For each of 600 questions, we replace one intermediate fact in the retrieved passages and leave the rest of the text unchanged. Exact match falls from 68% to 51% for the smaller model and stays at 73% for the larger model. These compelling findings pave the way for a new era of reliable reasoning.
 
-After (Pre-GPT-4 ACL/NAACL register):
+After
 
-> Long-context benchmarks often test retrieval rather than multi-hop reasoning across distant paragraphs. We introduce a perturbation suite that swaps intermediate facts in 1,200 multi-document questions while keeping surface lexical overlap constant. Across five open-weight models, accuracy falls by 14.2 to 23.8 points under factual swaps, even when retrieval recall stays above 90%. Training on 8,000 perturbed examples recovers 9.4 points on held-out domains without hurting standard QA scores. Code and data are released for reproducibility.
+> We test whether models use intermediate facts when answering multi-hop questions. For each of 600 questions, we replace one intermediate fact in the retrieved passages and leave the rest of the text unchanged. Exact match falls from 68% to 51% for the smaller model and stays at 73% for the larger model.
+
+The unchanged score matters as much as the drop. Neither observation establishes a reasoning mechanism.
 
 ### Experimental result (ML / ICML / NeurIPS style)
 
-Before:
+Before
 
 > Key finding: removing the auxiliary loss degrades calibration across all splits; moreover, variance increases noticeably (0.00 = perfect calibration)—underscoring the vital role of regularization in ensuring robust generalization.
 
-After:
+After
 
-> Removing the auxiliary loss increases expected calibration error from 0.031 to 0.058 across all three test splits and doubles run-to-run variance across five random seeds.
+> Removing the auxiliary loss worsens calibration across all splits and increases variance. A score of 0.00 indicates perfect calibration.
 
-## 6. Prompting checklist when drafting with an LLM
+No magnitude, named metric, number of splits or seed count was supplied. Request those details from the author if needed. Keep them out of the revision until confirmed.
 
-When you ask an LLM to polish or revise academic English, include these explicit constraints:
+## 6. Final review and delivery
 
-1. Preserve all numbers, citations, equations, fixed domain terms, dataset names, and claim strength verbatim. Do not invent results, swap fixed terminology, or add unrequested defensive caveats.
-2. Do not use mid-sentence colons (`:`), prose semicolons (`;`), or em dashes (`—`). Use periods, commas, or standard conjunctions instead.
-3. Do not insert parenthetical shorthand glosses like `(50 = equal)` or chatty parenthetical asides. Use parentheses only for citations, first-use acronyms, exact statistics such as `(p < 0.01)`, and figure or table references.
-4. Avoid post-2023 hype and excess style vocabulary (`delve`, `underscore`, `intricate`, `meticulous`, `pivotal`, `showcase`, `tapestry`, `leverage`, `seamlessly`, `plays a crucial role`).
-5. Match pre-2023 ACL, NAACL, ICML, ICLR, and NeurIPS prose: open directly with the problem, use plain verbs, vary sentence length naturally by information unit, cut empty evaluative summaries, and stop when the evidence is stated.
-6. Preserve clear non-native English phrasing unless a sentence is ambiguous or ungrammatical.
+1. **Check sources.** Preserve citation keys, titles, years, equations, figure numbers and labels. For each citation, distinguish a matching key, a verified bibliographic record, and a passage in the original that supports this claim. Open each available original and record its supporting location. Flag inaccessible, conflicting or unsupported sources separately. A reference list or abstract alone cannot verify claims beyond what it states.
+2. **Check coverage.** Re-read the abstract, introduction, results and captions as standalone pieces. Check all available occurrences of renamed terms. State which tables, graphics, sources or appendices were unavailable. Reconcile numbers with the supplied tables, including denominators and conditions.
+3. **Read aloud.** Remove a smooth sentence only when its removal costs no evidence, reasoning or necessary transition. Check where repeated openings, nominalizations and long clauses hide who decided what. Keep clear non-native prose.
+4. **Return one revision** for a paper editing request, followed by concise changes, questions and any unverified evidence outside the manuscript. In audit mode give locations and remedies only. Respect explicit requests for final text only. Preserve revision history and recommend author review before submission.
+5. **Check disclosure.** Use the current author instructions for the exact venue and year. Distinguish language editing from drafting, translation, analysis and other substantive assistance. Record actual use and disclose as required. Never promise an exemption or infer policy from another venue or year.
+
+For an English manuscript, run the optional checks from the skill directory. Use an alias only when the author has identified the same concept under two names.
+
+```sh
+python3 scripts/michelin_lint.py paper.tex --academic --alias 'SeqScore' 'sequence score'
+```
+
+The CLI flags passages to review. Source support, comparison scope, first-use definitions and the meaning of a figure require reading the manuscript.

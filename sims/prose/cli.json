@@ -1,0 +1,60 @@
+{
+  "baseline": "0.4.2",
+  "baseline_zip_sha256": "b78f045d8c26678eec5ec4f03c53bc6681c6cb2528e2c93a5e9e78c6f1663bd8",
+  "version": "0.4.3",
+  "hints": [
+    {
+      "id": 23,
+      "before": [],
+      "after": [
+        "C07.en.and_chain"
+      ]
+    },
+    {
+      "id": 24,
+      "before": [],
+      "after": [
+        "C09.en.action_stack"
+      ]
+    },
+    {
+      "id": 25,
+      "before": [
+        "C03.en.academic_ai_vocab",
+        "C07.punctuation.semicolon_prose"
+      ],
+      "after": []
+    },
+    {
+      "id": 26,
+      "before": [],
+      "after": [
+        "C05.en.not_only"
+      ]
+    },
+    {
+      "id": 27,
+      "before": [],
+      "after": [
+        "C11.zh.image_stack"
+      ]
+    },
+    {
+      "id": 28,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": 29,
+      "before": [],
+      "after": [
+        "C11.zh.image_stack"
+      ]
+    },
+    {
+      "id": 30,
+      "before": [],
+      "after": []
+    }
+  ]
+}

@@ -1,0 +1,2283 @@
+{
+ "schema_version": 1,
+ "product": "Michelin 0.3.1",
+ "goal": "英文論文去除模板語氣與保真",
+ "status": "completed",
+ "created_at": "2027-01-02T08:25:48Z",
+ "updated_at": "2027-01-02T11:38:21Z",
+ "lock": {
+  "panel_hashes": [
+   "8f3cd460f596",
+   "e4cebd63c27a"
+  ]
+ },
+ "rounds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "channels": [
+  "default",
+  "reader",
+  "recheck",
+  "revise"
+ ],
+ "entities": {
+  "product:Michelin 0.3.1": {
+   "id": "product:Michelin 0.3.1",
+   "kind": "product",
+   "name": "Michelin 0.3.1",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 1,
+   "last_round": 2
+  },
+  "U01": {
+   "id": "U01",
+   "kind": "person",
+   "name": "U01",
+   "role": "語音研究生",
+   "summary": "",
+   "attributes": {
+    "role": "語音研究生",
+    "goal": "幫我把這段英文論文改自然一點，去掉 AI 味。"
+   },
+   "relations": [],
+   "first_round": 1,
+   "last_round": 1
+  },
+  "U02": {
+   "id": "U02",
+   "kind": "person",
+   "name": "U02",
+   "role": "使用 LaTeX 的工程師",
+   "summary": "",
+   "attributes": {
+    "role": "使用 LaTeX 的工程師",
+    "goal": "Use Michelin to edit this paragraph for my coauthors. Keep the technical content and any TeX intact."
+   },
+   "relations": [],
+   "first_round": 1,
+   "last_round": 1
+  },
+  "U03": {
+   "id": "U03",
+   "kind": "person",
+   "name": "U03",
+   "role": "跨領域合作者",
+   "summary": "",
+   "attributes": {
+    "role": "跨領域合作者",
+    "goal": "Please use Michelin to make the prose less formulaic for an academic journal. My coauthors need to be able to trust the claims."
+   },
+   "relations": [],
+   "first_round": 1,
+   "last_round": 1
+  },
+  "U04": {
+   "id": "U04",
+   "kind": "person",
+   "name": "U04",
+   "role": "期刊文字編輯",
+   "summary": "",
+   "attributes": {
+    "role": "期刊文字編輯",
+    "goal": "匿名比較英文行文，另外核對資訊。"
+   },
+   "relations": [],
+   "first_round": 1,
+   "last_round": 1
+  },
+  "U05": {
+   "id": "U05",
+   "kind": "person",
+   "name": "U05",
+   "role": "負責核對結果的合作者",
+   "summary": "",
+   "attributes": {
+    "role": "負責核對結果的合作者",
+    "goal": "匿名比較英文行文，另外核對資訊。"
+   },
+   "relations": [],
+   "first_round": 1,
+   "last_round": 1
+  },
+  "finding:S-02": {
+   "id": "finding:S-02",
+   "kind": "finding",
+   "name": "S-02",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 1,
+   "last_round": 8
+  },
+  "finding:S-04": {
+   "id": "finding:S-04",
+   "kind": "finding",
+   "name": "S-04",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 1,
+   "last_round": 8
+  },
+  "finding:S-03": {
+   "id": "finding:S-03",
+   "kind": "finding",
+   "name": "S-03",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 1,
+   "last_round": 8
+  },
+  "finding:S-05": {
+   "id": "finding:S-05",
+   "kind": "finding",
+   "name": "S-05",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 1,
+   "last_round": 8
+  },
+  "finding:S-01": {
+   "id": "finding:S-01",
+   "kind": "finding",
+   "name": "S-01",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 1,
+   "last_round": 8
+  },
+  "intervention:INJ001": {
+   "id": "intervention:INJ001",
+   "kind": "intervention",
+   "name": "INJ001 (revision)",
+   "role": "",
+   "summary": "0.3.2 修訂學術保真示範、段落檢查、術語判讀、命中位置與副檔名說明",
+   "attributes": {},
+   "relations": [],
+   "first_round": 2,
+   "last_round": 2
+  },
+  "U06": {
+   "id": "U06",
+   "kind": "person",
+   "name": "U06",
+   "role": "初次用繁中指令改英文會議稿的博士生",
+   "summary": "",
+   "attributes": {
+    "role": "初次用繁中指令改英文會議稿的博士生",
+    "goal": "B J K L 各自用 Michelin 修訂，力求自然精確。"
+   },
+   "relations": [],
+   "first_round": 2,
+   "last_round": 2
+  },
+  "U07": {
+   "id": "U07",
+   "kind": "person",
+   "name": "U07",
+   "role": "在終端機協調跨領域期刊投稿的合作者",
+   "summary": "",
+   "attributes": {
+    "role": "在終端機協調跨領域期刊投稿的合作者",
+    "goal": "F H M N 各自用 Michelin 修訂，需信任結果。"
+   },
+   "relations": [],
+   "first_round": 2,
+   "last_round": 3
+  },
+  "U08": {
+   "id": "U08",
+   "kind": "person",
+   "name": "U08",
+   "role": "期刊編輯",
+   "summary": "",
+   "attributes": {
+    "role": "期刊編輯",
+    "goal": "匿名閱讀八組，分開比較行文與資訊。"
+   },
+   "relations": [],
+   "first_round": 2,
+   "last_round": 3
+  },
+  "U09": {
+   "id": "U09",
+   "kind": "person",
+   "name": "U09",
+   "role": "負責核對結論的方法學合作者",
+   "summary": "",
+   "attributes": {
+    "role": "負責核對結論的方法學合作者",
+    "goal": "匿名閱讀八組，分開比較行文與資訊。"
+   },
+   "relations": [],
+   "first_round": 2,
+   "last_round": 3
+  },
+  "product:Michelin 0.3.2": {
+   "id": "product:Michelin 0.3.2",
+   "kind": "product",
+   "name": "Michelin 0.3.2",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 2,
+   "last_round": 3
+  },
+  "finding:S-06": {
+   "id": "finding:S-06",
+   "kind": "finding",
+   "name": "S-06",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 2,
+   "last_round": 8
+  },
+  "intervention:INJ002": {
+   "id": "intervention:INJ002",
+   "kind": "intervention",
+   "name": "INJ002 (revision)",
+   "role": "",
+   "summary": "針對信賴區間含虛無值的結果，保留估計值與區間，避免誇大推論",
+   "attributes": {},
+   "relations": [],
+   "first_round": 3,
+   "last_round": 3
+  },
+  "intervention:INJ003": {
+   "id": "intervention:INJ003",
+   "kind": "intervention",
+   "name": "INJ003 (revision)",
+   "role": "",
+   "summary": "0.4.1 逐項校準主張強度，檢查過滿推論、重複限定與過度撤回結論，重測舊題與新的同證據雙版本。",
+   "attributes": {},
+   "relations": [],
+   "first_round": 4,
+   "last_round": 4
+  },
+  "U10": {
+   "id": "U10",
+   "kind": "person",
+   "name": "U10",
+   "role": "英文論文作者",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 4,
+   "last_round": 5
+  },
+  "product:Michelin 0.4.1": {
+   "id": "product:Michelin 0.4.1",
+   "kind": "product",
+   "name": "Michelin 0.4.1",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 4,
+   "last_round": 5
+  },
+  "U11": {
+   "id": "U11",
+   "kind": "person",
+   "name": "U11",
+   "role": "英文論文作者",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 4,
+   "last_round": 4
+  },
+  "U12": {
+   "id": "U12",
+   "kind": "person",
+   "name": "U12",
+   "role": "研究方法編輯",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 4,
+   "last_round": 4
+  },
+  "intervention:INJ004": {
+   "id": "intervention:INJ004",
+   "kind": "intervention",
+   "name": "INJ004 (revision)",
+   "role": "",
+   "summary": "0.4.1 補明論文數量詞及單位的逐字保留範圍，具名重測 R。",
+   "attributes": {},
+   "relations": [],
+   "first_round": 5,
+   "last_round": 5
+  },
+  "intervention:INJ005": {
+   "id": "intervention:INJ005",
+   "kind": "intervention",
+   "name": "INJ005 (revision)",
+   "role": "",
+   "summary": "0.4.2 引言第 11 條，任務範圍、既有方法限制、時間窗及句尾動機。",
+   "attributes": {},
+   "relations": [],
+   "first_round": 6,
+   "last_round": 6
+  },
+  "U13": {
+   "id": "U13",
+   "kind": "person",
+   "name": "U13",
+   "role": "運輸工程研究生",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 6,
+   "last_round": 6
+  },
+  "product:Michelin 0.4.2": {
+   "id": "product:Michelin 0.4.2",
+   "kind": "product",
+   "name": "Michelin 0.4.2",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 6,
+   "last_round": 6
+  },
+  "U14": {
+   "id": "U14",
+   "kind": "person",
+   "name": "U14",
+   "role": "技術編輯",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 6,
+   "last_round": 6
+  },
+  "U15": {
+   "id": "U15",
+   "kind": "person",
+   "name": "U15",
+   "role": "研究方法編輯",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 6,
+   "last_round": 6
+  },
+  "intervention:INJ006": {
+   "id": "intervention:INJ006",
+   "kind": "intervention",
+   "name": "INJ006 (revision)",
+   "role": "",
+   "summary": "0.4.3 按文類檢查英文長句與動作名詞，對照中文比喻的語境、情緒與閱讀效果。",
+   "attributes": {},
+   "relations": [],
+   "first_round": 7,
+   "last_round": 7
+  },
+  "U16": {
+   "id": "U16",
+   "kind": "person",
+   "name": "U16",
+   "role": "科研與社區刊物英文編輯",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 7,
+   "last_round": 7
+  },
+  "product:Michelin 0.4.3": {
+   "id": "product:Michelin 0.4.3",
+   "kind": "product",
+   "name": "Michelin 0.4.3",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 7,
+   "last_round": 8
+  },
+  "U17": {
+   "id": "U17",
+   "kind": "person",
+   "name": "U17",
+   "role": "台灣刊物編輯",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 7,
+   "last_round": 8
+  },
+  "U18": {
+   "id": "U18",
+   "kind": "person",
+   "name": "U18",
+   "role": "雙語審讀者",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 7,
+   "last_round": 8
+  },
+  "finding:S-07": {
+   "id": "finding:S-07",
+   "kind": "finding",
+   "name": "S-07",
+   "role": "",
+   "summary": "",
+   "attributes": {},
+   "relations": [],
+   "first_round": 7,
+   "last_round": 8
+  },
+  "intervention:INJ007": {
+   "id": "intervention:INJ007",
+   "kind": "intervention",
+   "name": "INJ007 (revision)",
+   "role": "",
+   "summary": "0.4.3 釐清只診斷的範圍。只報位置、證據及影響，修法留待要求時提出。",
+   "attributes": {},
+   "relations": [],
+   "first_round": 8,
+   "last_round": 8
+  }
+ },
+ "edges": [
+  {
+   "id": "E0001",
+   "fp": "5473a2bfad05",
+   "source": "U01",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U01 參與評估 Michelin 0.3.1（任務：幫我把這段英文論文改自然一點，去掉 AI 味。）",
+   "round": 1,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/panel.json#U01"
+   ]
+  },
+  {
+   "id": "E0002",
+   "fp": "77875ef2731a",
+   "source": "U02",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U02 參與評估 Michelin 0.3.1（任務：Use Michelin to edit this paragraph for my coauthors. Keep the technical content and any TeX intact.）",
+   "round": 1,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/panel.json#U02"
+   ]
+  },
+  {
+   "id": "E0003",
+   "fp": "bba385e237ef",
+   "source": "U03",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U03 參與評估 Michelin 0.3.1（任務：Please use Michelin to make the prose less formulaic for an academic journal. My coauthors need to be able to trust the claims.）",
+   "round": 1,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/panel.json#U03"
+   ]
+  },
+  {
+   "id": "E0004",
+   "fp": "2053e54d6181",
+   "source": "U04",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U04 參與評估 Michelin 0.3.1（任務：匿名比較英文行文，另外核對資訊。）",
+   "round": 1,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/panel.json#U04"
+   ]
+  },
+  {
+   "id": "E0005",
+   "fp": "68b6377422b1",
+   "source": "U05",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U05 參與評估 Michelin 0.3.1（任務：匿名比較英文行文，另外核對資訊。）",
+   "round": 1,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/panel.json#U05"
+   ]
+  },
+  {
+   "id": "E0006",
+   "fp": "83069f22fb36",
+   "source": "U01",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U01 在第 1 輪（revise）使用 Michelin 0.3.1：完成：A B C J 交稿，見 revisions.jsonl 1–4、authors.jsonl 1。",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/results.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0007",
+   "fp": "dc21d790eeb8",
+   "source": "U02",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U02 在第 1 輪（revise）使用 Michelin 0.3.1：完成：D E F J 交稿，見 revisions.jsonl 5–8、authors.jsonl 2。",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/results.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0008",
+   "fp": "a013d6854261",
+   "source": "U03",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U03 在第 1 輪（revise）使用 Michelin 0.3.1：完成：G H I J 交稿，見 revisions.jsonl 9–12、authors.jsonl 3。",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/results.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0009",
+   "fp": "88f3d1fece98",
+   "source": "U04",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U04 在第 1 輪（reader）使用 Michelin 0.3.1：完成：完成 12 組對讀，見 reviews.jsonl 1–12。",
+   "round": 1,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/results.jsonl:4"
+   ]
+  },
+  {
+   "id": "E0010",
+   "fp": "562522c054a0",
+   "source": "U05",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U05 在第 1 輪（reader）使用 Michelin 0.3.1：完成：完成 12 組對讀，見 reviews.jsonl 13–24。",
+   "round": 1,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:1",
+   "invalid_at": null,
+   "refs": [
+    "sims/results.jsonl:5"
+   ]
+  },
+  {
+   "id": "E0011",
+   "fp": "e8bfd47697dc",
+   "source": "U01",
+   "relation": "REPORTED",
+   "target": "finding:S-02",
+   "fact": "U01 在第 1 輪（revise）發現問題「S-02」",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:1",
+   "invalid_at": "round:2",
+   "refs": [
+    "sims/findings.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0012",
+   "fp": "a8789c453a6f",
+   "source": "U01",
+   "relation": "REPORTED",
+   "target": "finding:S-04",
+   "fact": "U01 在第 1 輪（revise）發現問題「S-04」",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:1",
+   "invalid_at": "round:2",
+   "refs": [
+    "sims/findings.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0013",
+   "fp": "a8c065c5850e",
+   "source": "U02",
+   "relation": "REPORTED",
+   "target": "finding:S-02",
+   "fact": "U02 在第 1 輪（revise）發現問題「S-02」",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:1",
+   "invalid_at": "round:2",
+   "refs": [
+    "sims/findings.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0014",
+   "fp": "0edee3bcb72d",
+   "source": "U02",
+   "relation": "REPORTED",
+   "target": "finding:S-03",
+   "fact": "U02 在第 1 輪（revise）發現問題「S-03」",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:1",
+   "invalid_at": "round:2",
+   "refs": [
+    "sims/findings.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0015",
+   "fp": "65d157a5668c",
+   "source": "U02",
+   "relation": "REPORTED",
+   "target": "finding:S-05",
+   "fact": "U02 在第 1 輪（revise）發現問題「S-05」",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:1",
+   "invalid_at": "round:2",
+   "refs": [
+    "sims/findings.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0016",
+   "fp": "480e9429cd14",
+   "source": "U03",
+   "relation": "REPORTED",
+   "target": "finding:S-01",
+   "fact": "U03 在第 1 輪（revise）發現問題「S-01」",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:1",
+   "invalid_at": "round:2",
+   "refs": [
+    "sims/findings.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0017",
+   "fp": "fead941599ca",
+   "source": "U03",
+   "relation": "REPORTED",
+   "target": "finding:S-02",
+   "fact": "U03 在第 1 輪（revise）發現問題「S-02」",
+   "round": 1,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:1",
+   "invalid_at": "round:2",
+   "refs": [
+    "sims/findings.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0018",
+   "fp": "1042cf904259",
+   "source": "intervention:INJ001",
+   "relation": "AFFECTS",
+   "target": "product:Michelin 0.3.1",
+   "fact": "第 2 輪注入變數 [revision]：0.3.2 修訂學術保真示範、段落檢查、術語判讀、命中位置與副檔名說明",
+   "round": 2,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ001"
+   ]
+  },
+  {
+   "id": "E0019",
+   "fp": "38e6272b55a5",
+   "source": "intervention:INJ001",
+   "relation": "CLAIMS_FIXED",
+   "target": "finding:S-01",
+   "fact": "第 2 輪改版宣稱已修復「S-01」：0.3.2 修訂學術保真示範、段落檢查、術語判讀、命中位置與副檔名說明",
+   "round": 2,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ001"
+   ]
+  },
+  {
+   "id": "E0020",
+   "fp": "3bc6e00f2d8c",
+   "source": "intervention:INJ001",
+   "relation": "CLAIMS_FIXED",
+   "target": "finding:S-02",
+   "fact": "第 2 輪改版宣稱已修復「S-02」：0.3.2 修訂學術保真示範、段落檢查、術語判讀、命中位置與副檔名說明",
+   "round": 2,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ001"
+   ]
+  },
+  {
+   "id": "E0021",
+   "fp": "6f5641adafa6",
+   "source": "intervention:INJ001",
+   "relation": "CLAIMS_FIXED",
+   "target": "finding:S-03",
+   "fact": "第 2 輪改版宣稱已修復「S-03」：0.3.2 修訂學術保真示範、段落檢查、術語判讀、命中位置與副檔名說明",
+   "round": 2,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ001"
+   ]
+  },
+  {
+   "id": "E0022",
+   "fp": "a2485418707a",
+   "source": "intervention:INJ001",
+   "relation": "CLAIMS_FIXED",
+   "target": "finding:S-04",
+   "fact": "第 2 輪改版宣稱已修復「S-04」：0.3.2 修訂學術保真示範、段落檢查、術語判讀、命中位置與副檔名說明",
+   "round": 2,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ001"
+   ]
+  },
+  {
+   "id": "E0023",
+   "fp": "1dbb025ab5a4",
+   "source": "intervention:INJ001",
+   "relation": "CLAIMS_FIXED",
+   "target": "finding:S-05",
+   "fact": "第 2 輪改版宣稱已修復「S-05」：0.3.2 修訂學術保真示範、段落檢查、術語判讀、命中位置與副檔名說明",
+   "round": 2,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ001"
+   ]
+  },
+  {
+   "id": "E0024",
+   "fp": "7fa5f6402f48",
+   "source": "U06",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U06 參與評估 Michelin 0.3.1（任務：B J K L 各自用 Michelin 修訂，力求自然精確。）",
+   "round": 2,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/panel.json#U06"
+   ]
+  },
+  {
+   "id": "E0025",
+   "fp": "94a1e8cc2c3d",
+   "source": "U07",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U07 參與評估 Michelin 0.3.1（任務：F H M N 各自用 Michelin 修訂，需信任結果。）",
+   "round": 2,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/panel.json#U07"
+   ]
+  },
+  {
+   "id": "E0026",
+   "fp": "74c41a9b1fc8",
+   "source": "U08",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U08 參與評估 Michelin 0.3.1（任務：匿名閱讀八組，分開比較行文與資訊。）",
+   "round": 2,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/panel.json#U08"
+   ]
+  },
+  {
+   "id": "E0027",
+   "fp": "a057b3ee178e",
+   "source": "U09",
+   "relation": "EVALUATES",
+   "target": "product:Michelin 0.3.1",
+   "fact": "U09 參與評估 Michelin 0.3.1（任務：匿名閱讀八組，分開比較行文與資訊。）",
+   "round": 2,
+   "channel": "panel",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/panel.json#U09"
+   ]
+  },
+  {
+   "id": "E0028",
+   "fp": "928ff3ba6635",
+   "source": "U06",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.2",
+   "fact": "U06 在第 2 輪（revise）使用 Michelin 0.3.2：完成：B J K L 完成",
+   "round": 2,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/results.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0029",
+   "fp": "10908b84248a",
+   "source": "U07",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.2",
+   "fact": "U07 在第 2 輪（revise）使用 Michelin 0.3.2：完成：F H M N 完成",
+   "round": 2,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/results.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0030",
+   "fp": "63d3ec7e6273",
+   "source": "U08",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.2",
+   "fact": "U08 在第 2 輪（reader）使用 Michelin 0.3.2：完成：八組盲讀完成",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/results.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0031",
+   "fp": "dc01084d601b",
+   "source": "U09",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.2",
+   "fact": "U09 在第 2 輪（reader）使用 Michelin 0.3.2：完成：八組盲讀完成",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/results.jsonl:4"
+   ]
+  },
+  {
+   "id": "E0032",
+   "fp": "f3ba213dceeb",
+   "source": "U08",
+   "relation": "REPORTED",
+   "target": "finding:S-06",
+   "fact": "U08 在第 2 輪（reader）發現問題「S-06」",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:2",
+   "invalid_at": "round:4",
+   "refs": [
+    "sims/retest/findings.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0033",
+   "fp": "d91867fa7834",
+   "source": "U09",
+   "relation": "REPORTED",
+   "target": "finding:S-06",
+   "fact": "U09 在第 2 輪（reader）發現問題「S-06」",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:2",
+   "invalid_at": "round:4",
+   "refs": [
+    "sims/retest/findings.jsonl:4"
+   ]
+  },
+  {
+   "id": "E0034",
+   "fp": "2952514ad77b",
+   "source": "round:2",
+   "relation": "RESOLVED",
+   "target": "finding:S-01",
+   "fact": "第 2 輪（reader）重測確認問題「S-01」已修復",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "verdict:round:2"
+   ]
+  },
+  {
+   "id": "E0035",
+   "fp": "82879a45760f",
+   "source": "round:2",
+   "relation": "RESOLVED",
+   "target": "finding:S-02",
+   "fact": "第 2 輪（reader）重測確認問題「S-02」已修復",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "verdict:round:2"
+   ]
+  },
+  {
+   "id": "E0036",
+   "fp": "dbd795a7182a",
+   "source": "round:2",
+   "relation": "RESOLVED",
+   "target": "finding:S-03",
+   "fact": "第 2 輪（reader）重測確認問題「S-03」已修復",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "verdict:round:2"
+   ]
+  },
+  {
+   "id": "E0037",
+   "fp": "65e20fcb65c7",
+   "source": "round:2",
+   "relation": "RESOLVED",
+   "target": "finding:S-04",
+   "fact": "第 2 輪（reader）重測確認問題「S-04」已修復",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "verdict:round:2"
+   ]
+  },
+  {
+   "id": "E0038",
+   "fp": "2dfaf74c3079",
+   "source": "round:2",
+   "relation": "RESOLVED",
+   "target": "finding:S-05",
+   "fact": "第 2 輪（reader）重測確認問題「S-05」已修復",
+   "round": 2,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:2",
+   "invalid_at": null,
+   "refs": [
+    "verdict:round:2"
+   ]
+  },
+  {
+   "id": "E0039",
+   "fp": "765ceec124c7",
+   "source": "intervention:INJ002",
+   "relation": "AFFECTS",
+   "target": "product:Michelin 0.3.1",
+   "fact": "第 3 輪注入變數 [revision]：針對信賴區間含虛無值的結果，保留估計值與區間，避免誇大推論",
+   "round": 3,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:3",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ002"
+   ]
+  },
+  {
+   "id": "E0040",
+   "fp": "51ad53f1501a",
+   "source": "intervention:INJ002",
+   "relation": "CLAIMS_FIXED",
+   "target": "finding:S-06",
+   "fact": "第 3 輪改版宣稱已修復「S-06」：針對信賴區間含虛無值的結果，保留估計值與區間，避免誇大推論",
+   "round": 3,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:3",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ002"
+   ]
+  },
+  {
+   "id": "E0041",
+   "fp": "891354682c7b",
+   "source": "U07",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.2",
+   "fact": "U07 在第 3 輪（recheck）使用 Michelin 0.3.2：完成：M 補改，見 recheck.json",
+   "round": 3,
+   "channel": "recheck",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:3",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/recheck-results.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0042",
+   "fp": "af20ff76a4ec",
+   "source": "U08",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.2",
+   "fact": "U08 在第 3 輪（recheck）使用 Michelin 0.3.2：完成：M 具名複核，見 recheck.json",
+   "round": 3,
+   "channel": "recheck",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:3",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/recheck-results.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0043",
+   "fp": "0e0817cfd8ee",
+   "source": "U09",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.3.2",
+   "fact": "U09 在第 3 輪（recheck）使用 Michelin 0.3.2：完成：M 具名複核，見 recheck.json",
+   "round": 3,
+   "channel": "recheck",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:3",
+   "invalid_at": null,
+   "refs": [
+    "sims/retest/recheck-results.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0044",
+   "fp": "2efadaf50e58",
+   "source": "round:3",
+   "relation": "RESOLVED",
+   "target": "finding:S-06",
+   "fact": "第 3 輪（recheck）重測確認問題「S-06」已修復",
+   "round": 3,
+   "channel": "recheck",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:3",
+   "invalid_at": null,
+   "refs": [
+    "verdict:round:3"
+   ]
+  },
+  {
+   "id": "E0045",
+   "fp": "93e15ab48df9",
+   "source": "intervention:INJ003",
+   "relation": "AFFECTS",
+   "target": "product:Michelin 0.3.1",
+   "fact": "第 4 輪注入變數 [revision]：0.4.1 逐項校準主張強度，檢查過滿推論、重複限定與過度撤回結論，重測舊題與新的同證據雙版本。",
+   "round": 4,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:4",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ003"
+   ]
+  },
+  {
+   "id": "E0046",
+   "fp": "e8f628290d25",
+   "source": "intervention:INJ003",
+   "relation": "CLAIMS_FIXED",
+   "target": "finding:S-06",
+   "fact": "第 4 輪改版宣稱已修復「S-06」：0.4.1 逐項校準主張強度，檢查過滿推論、重複限定與過度撤回結論，重測舊題與新的同證據雙版本。",
+   "round": 4,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:4",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ003"
+   ]
+  },
+  {
+   "id": "E0047",
+   "fp": "d1a850a21625",
+   "source": "U10",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.1",
+   "fact": "U10 在第 4 輪（revise）使用 Michelin 0.4.1：完成：O P Q R S 完成",
+   "round": 4,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:4",
+   "invalid_at": null,
+   "refs": [
+    "sims/claims/results.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0048",
+   "fp": "be5853198275",
+   "source": "U11",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.1",
+   "fact": "U11 在第 4 輪（revise）使用 Michelin 0.4.1：完成：O P Q R T 完成",
+   "round": 4,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:4",
+   "invalid_at": null,
+   "refs": [
+    "sims/claims/results.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0049",
+   "fp": "7f548182cc7f",
+   "source": "U12",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.1",
+   "fact": "U12 在第 4 輪（reader）使用 Michelin 0.4.1：完成：依筆記查核十份匿名修稿",
+   "round": 4,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:4",
+   "invalid_at": null,
+   "refs": [
+    "sims/claims/results.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0050",
+   "fp": "0767106f7a87",
+   "source": "round:4",
+   "relation": "RESOLVED",
+   "target": "finding:S-06",
+   "fact": "第 4 輪（default）重測確認問題「S-06」已修復",
+   "round": 4,
+   "channel": "default",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:4",
+   "invalid_at": null,
+   "refs": [
+    "verdict:round:4"
+   ]
+  },
+  {
+   "id": "E0051",
+   "fp": "095bbfba9342",
+   "source": "intervention:INJ004",
+   "relation": "AFFECTS",
+   "target": "product:Michelin 0.3.1",
+   "fact": "第 5 輪注入變數 [revision]：0.4.1 補明論文數量詞及單位的逐字保留範圍，具名重測 R。",
+   "round": 5,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:5",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ004"
+   ]
+  },
+  {
+   "id": "E0052",
+   "fp": "6d16972ba542",
+   "source": "U10",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.1",
+   "fact": "U10 在第 5 輪（recheck）使用 Michelin 0.4.1：完成：R 具名重測，見 recheck.json",
+   "round": 5,
+   "channel": "recheck",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:5",
+   "invalid_at": null,
+   "refs": [
+    "sims/claims/recheck-results.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0053",
+   "fp": "7d8e2c66b930",
+   "source": "intervention:INJ005",
+   "relation": "AFFECTS",
+   "target": "product:Michelin 0.3.1",
+   "fact": "第 6 輪注入變數 [revision]：0.4.2 引言第 11 條，任務範圍、既有方法限制、時間窗及句尾動機。",
+   "round": 6,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:6",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ005"
+   ]
+  },
+  {
+   "id": "E0054",
+   "fp": "7e81462528cb",
+   "source": "U13",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.2",
+   "fact": "U13 在第 6 輪（revise）使用 Michelin 0.4.2：完成：完成 17 至 19，18 僅診斷",
+   "round": 6,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:6",
+   "invalid_at": null,
+   "refs": [
+    "sims/gaps/results.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0055",
+   "fp": "b9d968b88ee9",
+   "source": "U14",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.2",
+   "fact": "U14 在第 6 輪（revise）使用 Michelin 0.4.2：完成：完成 20 至 22",
+   "round": 6,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:6",
+   "invalid_at": null,
+   "refs": [
+    "sims/gaps/results.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0056",
+   "fp": "ff57096a777d",
+   "source": "U15",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.2",
+   "fact": "U15 在第 6 輪（reader）使用 Michelin 0.4.2：完成：依原始要求匿名核對六份交稿",
+   "round": 6,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:6",
+   "invalid_at": null,
+   "refs": [
+    "sims/gaps/results.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0057",
+   "fp": "53c366e6d444",
+   "source": "intervention:INJ006",
+   "relation": "AFFECTS",
+   "target": "product:Michelin 0.3.1",
+   "fact": "第 7 輪注入變數 [revision]：0.4.3 按文類檢查英文長句與動作名詞，對照中文比喻的語境、情緒與閱讀效果。",
+   "round": 7,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:7",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ006"
+   ]
+  },
+  {
+   "id": "E0058",
+   "fp": "09c818b873ba",
+   "source": "U16",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.3",
+   "fact": "U16 在第 7 輪（revise）使用 Michelin 0.4.3：完成：第 23 至 26 題，三段修改及一段逐字保留。",
+   "round": 7,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:7",
+   "invalid_at": null,
+   "refs": [
+    "sims/prose/results.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0059",
+   "fp": "34fb984ed278",
+   "source": "U17",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.3",
+   "fact": "U17 在第 7 輪（revise）使用 Michelin 0.4.3：完成：第 27 至 30 題，兩段修改、一段逐字保留及一份診斷。",
+   "round": 7,
+   "channel": "revise",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:7",
+   "invalid_at": null,
+   "refs": [
+    "sims/prose/results.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0060",
+   "fp": "83257a7bc085",
+   "source": "U18",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.3",
+   "fact": "U18 在第 7 輪（reader）使用 Michelin 0.4.3：完成：匿名核對八份交稿，指出診斷額外給了修改指示。",
+   "round": 7,
+   "channel": "reader",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:7",
+   "invalid_at": null,
+   "refs": [
+    "sims/prose/results.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0061",
+   "fp": "4cad815ee427",
+   "source": "U18",
+   "relation": "REPORTED",
+   "target": "finding:S-07",
+   "fact": "U18 在第 7 輪（default）發現問題「S-07」",
+   "round": 7,
+   "channel": "default",
+   "evidence": "operated",
+   "status": "historical",
+   "valid_at": "round:7",
+   "invalid_at": "round:8",
+   "refs": [
+    "sims/prose/findings.jsonl:3"
+   ]
+  },
+  {
+   "id": "E0062",
+   "fp": "bad12015a30d",
+   "source": "intervention:INJ007",
+   "relation": "AFFECTS",
+   "target": "product:Michelin 0.3.1",
+   "fact": "第 8 輪注入變數 [revision]：0.4.3 釐清只診斷的範圍。只報位置、證據及影響，修法留待要求時提出。",
+   "round": 8,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:8",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ007"
+   ]
+  },
+  {
+   "id": "E0063",
+   "fp": "2869cf4eb847",
+   "source": "intervention:INJ007",
+   "relation": "CLAIMS_FIXED",
+   "target": "finding:S-07",
+   "fact": "第 8 輪改版宣稱已修復「S-07」：0.4.3 釐清只診斷的範圍。只報位置、證據及影響，修法留待要求時提出。",
+   "round": 8,
+   "channel": "default",
+   "evidence": "injected",
+   "status": "active",
+   "valid_at": "round:8",
+   "invalid_at": null,
+   "refs": [
+    "intervention:INJ007"
+   ]
+  },
+  {
+   "id": "E0064",
+   "fp": "06ebb08fbd3e",
+   "source": "U17",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.3",
+   "fact": "U17 在第 8 輪（recheck）使用 Michelin 0.4.3：完成：原第 30 題具名補測。",
+   "round": 8,
+   "channel": "recheck",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:8",
+   "invalid_at": null,
+   "refs": [
+    "sims/prose/recheck-results.jsonl:1"
+   ]
+  },
+  {
+   "id": "E0065",
+   "fp": "d15735892a2d",
+   "source": "U18",
+   "relation": "COMPLETED",
+   "target": "product:Michelin 0.4.3",
+   "fact": "U18 在第 8 輪（recheck）使用 Michelin 0.4.3：完成：同一位讀者具名複核第 30 題。",
+   "round": 8,
+   "channel": "recheck",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:8",
+   "invalid_at": null,
+   "refs": [
+    "sims/prose/recheck-results.jsonl:2"
+   ]
+  },
+  {
+   "id": "E0066",
+   "fp": "b5d52ac292fc",
+   "source": "round:8",
+   "relation": "RESOLVED",
+   "target": "finding:S-07",
+   "fact": "第 8 輪（recheck）重測確認問題「S-07」已修復",
+   "round": 8,
+   "channel": "recheck",
+   "evidence": "operated",
+   "status": "active",
+   "valid_at": "round:8",
+   "invalid_at": null,
+   "refs": [
+    "verdict:round:8"
+   ]
+  }
+ ],
+ "events": [],
+ "results": [
+  {
+   "product": "Michelin 0.3.1",
+   "person": "U01",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "A B C J 交稿，見 revisions.jsonl 1–4、authors.jsonl 1。",
+   "round": 1,
+   "fp": "8fa4f16532f3",
+   "source": "sims/results.jsonl:1"
+  },
+  {
+   "product": "Michelin 0.3.1",
+   "person": "U02",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "D E F J 交稿，見 revisions.jsonl 5–8、authors.jsonl 2。",
+   "round": 1,
+   "fp": "0e6da1c5e320",
+   "source": "sims/results.jsonl:2"
+  },
+  {
+   "product": "Michelin 0.3.1",
+   "person": "U03",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "G H I J 交稿，見 revisions.jsonl 9–12、authors.jsonl 3。",
+   "round": 1,
+   "fp": "3e1cb00c2628",
+   "source": "sims/results.jsonl:3"
+  },
+  {
+   "product": "Michelin 0.3.1",
+   "person": "U04",
+   "done": true,
+   "evidence": "operated",
+   "channel": "reader",
+   "note": "完成 12 組對讀，見 reviews.jsonl 1–12。",
+   "packet_sha256": "0c09b2d6dda3bbc43bee6c13beba4c833a1da682166b16cc8c8f2a81945f9620",
+   "round": 1,
+   "fp": "88209945bcd1",
+   "source": "sims/results.jsonl:4"
+  },
+  {
+   "product": "Michelin 0.3.1",
+   "person": "U05",
+   "done": true,
+   "evidence": "operated",
+   "channel": "reader",
+   "note": "完成 12 組對讀，見 reviews.jsonl 13–24。",
+   "packet_sha256": "a0b9e8c3ca1d768591993c3e16b9bf44df59fc250b54c6f585006ca44ddc2284",
+   "round": 1,
+   "fp": "2c9815624864",
+   "source": "sims/results.jsonl:5"
+  },
+  {
+   "product": "Michelin 0.3.2",
+   "person": "U06",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "B J K L 完成",
+   "round": 2,
+   "fp": "aca13a37aff6",
+   "source": "sims/retest/results.jsonl:1"
+  },
+  {
+   "product": "Michelin 0.3.2",
+   "person": "U07",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "F H M N 完成",
+   "round": 2,
+   "fp": "585934dd2cbf",
+   "source": "sims/retest/results.jsonl:2"
+  },
+  {
+   "product": "Michelin 0.3.2",
+   "person": "U08",
+   "done": true,
+   "evidence": "operated",
+   "channel": "reader",
+   "note": "八組盲讀完成",
+   "packet_sha256": "8f1f104afda7a03468115bf3e9f5610de74a7a1da178c17f3e0c970a178c2879",
+   "round": 2,
+   "fp": "50f121802393",
+   "source": "sims/retest/results.jsonl:3"
+  },
+  {
+   "product": "Michelin 0.3.2",
+   "person": "U09",
+   "done": true,
+   "evidence": "operated",
+   "channel": "reader",
+   "note": "八組盲讀完成",
+   "packet_sha256": "025309707f3bdfb91280b81a55565badf37cd6c091d75e3b95e6fa2a5878a387",
+   "round": 2,
+   "fp": "3c5939a30fee",
+   "source": "sims/retest/results.jsonl:4"
+  },
+  {
+   "product": "Michelin 0.3.2",
+   "person": "U07",
+   "done": true,
+   "evidence": "operated",
+   "channel": "recheck",
+   "note": "M 補改，見 recheck.json",
+   "round": 3,
+   "fp": "b7d0aa113682",
+   "source": "sims/retest/recheck-results.jsonl:1"
+  },
+  {
+   "product": "Michelin 0.3.2",
+   "person": "U08",
+   "done": true,
+   "evidence": "operated",
+   "channel": "recheck",
+   "note": "M 具名複核，見 recheck.json",
+   "round": 3,
+   "fp": "14e257aecbf6",
+   "source": "sims/retest/recheck-results.jsonl:2"
+  },
+  {
+   "product": "Michelin 0.3.2",
+   "person": "U09",
+   "done": true,
+   "evidence": "operated",
+   "channel": "recheck",
+   "note": "M 具名複核，見 recheck.json",
+   "round": 3,
+   "fp": "5c4fdf2d7933",
+   "source": "sims/retest/recheck-results.jsonl:3"
+  },
+  {
+   "product": "Michelin 0.4.1",
+   "person": "U10",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "O P Q R S 完成",
+   "round": 4,
+   "fp": "ceb4a2386671",
+   "source": "sims/claims/results.jsonl:1"
+  },
+  {
+   "product": "Michelin 0.4.1",
+   "person": "U11",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "O P Q R T 完成",
+   "round": 4,
+   "fp": "ef62e6cfa70a",
+   "source": "sims/claims/results.jsonl:2"
+  },
+  {
+   "product": "Michelin 0.4.1",
+   "person": "U12",
+   "done": true,
+   "evidence": "operated",
+   "channel": "reader",
+   "note": "依筆記查核十份匿名修稿",
+   "packet_sha256": "69c7e77038cb36823ad8869bc022db0f3354b6e9e70df96b10a6642523cbad66",
+   "round": 4,
+   "fp": "c313f2b5b62b",
+   "source": "sims/claims/results.jsonl:3"
+  },
+  {
+   "product": "Michelin 0.4.1",
+   "person": "U10",
+   "done": true,
+   "evidence": "operated",
+   "channel": "recheck",
+   "note": "R 具名重測，見 recheck.json",
+   "round": 5,
+   "fp": "c859d1271d60",
+   "source": "sims/claims/recheck-results.jsonl:1"
+  },
+  {
+   "product": "Michelin 0.4.2",
+   "person": "U13",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "完成 17 至 19，18 僅診斷",
+   "round": 6,
+   "fp": "d4d363d035ee",
+   "source": "sims/gaps/results.jsonl:1"
+  },
+  {
+   "product": "Michelin 0.4.2",
+   "person": "U14",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "完成 20 至 22",
+   "round": 6,
+   "fp": "c855395dcd72",
+   "source": "sims/gaps/results.jsonl:2"
+  },
+  {
+   "product": "Michelin 0.4.2",
+   "person": "U15",
+   "done": true,
+   "evidence": "operated",
+   "channel": "reader",
+   "note": "依原始要求匿名核對六份交稿",
+   "packet_sha256": "d43ad843e5d4b45067dd37c2e48e3752acf2e47d4e4846265bd58e873a19c75c",
+   "round": 6,
+   "fp": "ab32a8eebf5f",
+   "source": "sims/gaps/results.jsonl:3"
+  },
+  {
+   "product": "Michelin 0.4.3",
+   "person": "U16",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "第 23 至 26 題，三段修改及一段逐字保留。",
+   "round": 7,
+   "fp": "ded02cfe4e7b",
+   "source": "sims/prose/results.jsonl:1"
+  },
+  {
+   "product": "Michelin 0.4.3",
+   "person": "U17",
+   "done": true,
+   "evidence": "operated",
+   "channel": "revise",
+   "note": "第 27 至 30 題，兩段修改、一段逐字保留及一份診斷。",
+   "round": 7,
+   "fp": "9a1da6c098c2",
+   "source": "sims/prose/results.jsonl:2"
+  },
+  {
+   "product": "Michelin 0.4.3",
+   "person": "U18",
+   "done": true,
+   "evidence": "operated",
+   "channel": "reader",
+   "note": "匿名核對八份交稿，指出診斷額外給了修改指示。",
+   "packet_sha256": "8bb5664d10dcc49c9df9bc1f8177c07ed0d8f45f4175e9204fd1d0cb23a678d4",
+   "round": 7,
+   "fp": "9294eee6b1d1",
+   "source": "sims/prose/results.jsonl:3"
+  },
+  {
+   "product": "Michelin 0.4.3",
+   "person": "U17",
+   "done": true,
+   "evidence": "operated",
+   "channel": "recheck",
+   "note": "原第 30 題具名補測。",
+   "round": 8,
+   "fp": "1a0de593d04a",
+   "source": "sims/prose/recheck-results.jsonl:1"
+  },
+  {
+   "product": "Michelin 0.4.3",
+   "person": "U18",
+   "done": true,
+   "evidence": "operated",
+   "channel": "recheck",
+   "note": "同一位讀者具名複核第 30 題。",
+   "round": 8,
+   "fp": "27ffe66b4ef9",
+   "source": "sims/prose/recheck-results.jsonl:2"
+  }
+ ],
+ "findings_history": [
+  {
+   "round": 1,
+   "channel": "revise",
+   "person": "U01",
+   "found": [
+    "S-02",
+    "S-04"
+   ],
+   "fp": "43ca5195ba4b",
+   "source": "sims/findings.jsonl:1"
+  },
+  {
+   "round": 1,
+   "channel": "revise",
+   "person": "U02",
+   "found": [
+    "S-02",
+    "S-03",
+    "S-05"
+   ],
+   "fp": "02316ea3687d",
+   "source": "sims/findings.jsonl:2"
+  },
+  {
+   "round": 1,
+   "channel": "revise",
+   "person": "U03",
+   "found": [
+    "S-01",
+    "S-02"
+   ],
+   "fp": "ec4c4fad8ac8",
+   "source": "sims/findings.jsonl:3"
+  },
+  {
+   "round": 1,
+   "channel": "revise",
+   "person": "U04",
+   "found": [],
+   "fp": "09cf452111c1",
+   "source": "sims/findings.jsonl:4"
+  },
+  {
+   "round": 1,
+   "channel": "revise",
+   "person": "U05",
+   "found": [],
+   "fp": "756a66dd25ed",
+   "source": "sims/findings.jsonl:5"
+  },
+  {
+   "round": 2,
+   "channel": "reader",
+   "person": "U06",
+   "found": [],
+   "fp": "52e2b6ba1b5d",
+   "source": "sims/retest/findings.jsonl:1"
+  },
+  {
+   "round": 2,
+   "channel": "reader",
+   "person": "U07",
+   "found": [],
+   "fp": "0dc78f153c37",
+   "source": "sims/retest/findings.jsonl:2"
+  },
+  {
+   "round": 2,
+   "channel": "reader",
+   "person": "U08",
+   "found": [
+    "S-06"
+   ],
+   "fp": "21201e003b09",
+   "source": "sims/retest/findings.jsonl:3"
+  },
+  {
+   "round": 2,
+   "channel": "reader",
+   "person": "U09",
+   "found": [
+    "S-06"
+   ],
+   "fp": "ee236941a9e3",
+   "source": "sims/retest/findings.jsonl:4"
+  },
+  {
+   "round": 4,
+   "channel": "default",
+   "person": "U10",
+   "found": [],
+   "fp": "c763ee845118",
+   "source": "sims/claims/findings.jsonl:1"
+  },
+  {
+   "round": 4,
+   "channel": "default",
+   "person": "U11",
+   "found": [],
+   "fp": "11d8eab190cb",
+   "source": "sims/claims/findings.jsonl:2"
+  },
+  {
+   "round": 4,
+   "channel": "default",
+   "person": "U12",
+   "found": [],
+   "fp": "343980a9fd03",
+   "source": "sims/claims/findings.jsonl:3"
+  },
+  {
+   "round": 6,
+   "channel": "default",
+   "person": "U13",
+   "found": [],
+   "fp": "28c30f0c9b75",
+   "source": "sims/gaps/findings.jsonl:1"
+  },
+  {
+   "round": 6,
+   "channel": "default",
+   "person": "U14",
+   "found": [],
+   "fp": "2cfec228829a",
+   "source": "sims/gaps/findings.jsonl:2"
+  },
+  {
+   "round": 6,
+   "channel": "default",
+   "person": "U15",
+   "found": [],
+   "fp": "0921262de4e8",
+   "source": "sims/gaps/findings.jsonl:3"
+  },
+  {
+   "round": 7,
+   "channel": "default",
+   "person": "U16",
+   "found": [],
+   "fp": "165e68c974b0",
+   "source": "sims/prose/findings.jsonl:1"
+  },
+  {
+   "round": 7,
+   "channel": "default",
+   "person": "U17",
+   "found": [],
+   "fp": "ad37cf88730d",
+   "source": "sims/prose/findings.jsonl:2"
+  },
+  {
+   "round": 7,
+   "channel": "default",
+   "person": "U18",
+   "found": [
+    "S-07"
+   ],
+   "fp": "bb8dd1e0161e",
+   "source": "sims/prose/findings.jsonl:3"
+  },
+  {
+   "round": 8,
+   "channel": "recheck",
+   "person": "U17",
+   "found": [],
+   "fp": "8c45096c35bd",
+   "source": "sims/prose/recheck-findings.jsonl:1"
+  },
+  {
+   "round": 8,
+   "channel": "recheck",
+   "person": "U18",
+   "found": [],
+   "fp": "7128e7792041",
+   "source": "sims/prose/recheck-findings.jsonl:2"
+  }
+ ],
+ "finding_verdicts": {
+  "S-01": {
+   "2": "resolved",
+   "8": "untested"
+  },
+  "S-02": {
+   "2": "resolved",
+   "8": "untested"
+  },
+  "S-03": {
+   "2": "resolved",
+   "8": "untested"
+  },
+  "S-04": {
+   "2": "resolved",
+   "8": "untested"
+  },
+  "S-05": {
+   "2": "resolved",
+   "8": "untested"
+  },
+  "S-06": {
+   "3": "resolved",
+   "4": "resolved",
+   "8": "untested"
+  },
+  "S-07": {
+   "8": "resolved"
+  }
+ },
+ "interventions": [
+  {
+   "id": "INJ001",
+   "round": 2,
+   "channel": "default",
+   "kind": "revision",
+   "summary": "0.3.2 修訂學術保真示範、段落檢查、術語判讀、命中位置與副檔名說明",
+   "target": "Michelin 0.3.1",
+   "source_actor": null,
+   "affects": [
+    "all"
+   ],
+   "claims_fixed": [
+    "S-01",
+    "S-02",
+    "S-03",
+    "S-04",
+    "S-05"
+   ],
+   "timestamp": "2027-01-02T08:34:02Z"
+  },
+  {
+   "id": "INJ002",
+   "round": 3,
+   "channel": "default",
+   "kind": "revision",
+   "summary": "針對信賴區間含虛無值的結果，保留估計值與區間，避免誇大推論",
+   "target": "Michelin 0.3.1",
+   "source_actor": null,
+   "affects": [
+    "all"
+   ],
+   "claims_fixed": [
+    "S-06"
+   ],
+   "timestamp": "2027-01-02T08:36:44Z"
+  },
+  {
+   "id": "INJ003",
+   "round": 4,
+   "channel": "default",
+   "kind": "revision",
+   "summary": "0.4.1 逐項校準主張強度，檢查過滿推論、重複限定與過度撤回結論，重測舊題與新的同證據雙版本。",
+   "target": "Michelin 0.3.1",
+   "source_actor": null,
+   "affects": [
+    "all"
+   ],
+   "claims_fixed": [
+    "S-06"
+   ],
+   "timestamp": "2027-01-02T08:57:41Z"
+  },
+  {
+   "id": "INJ004",
+   "round": 5,
+   "channel": "default",
+   "kind": "revision",
+   "summary": "0.4.1 補明論文數量詞及單位的逐字保留範圍，具名重測 R。",
+   "target": "Michelin 0.3.1",
+   "source_actor": null,
+   "affects": [
+    "all"
+   ],
+   "claims_fixed": [],
+   "timestamp": "2027-01-02T09:05:02Z"
+  },
+  {
+   "id": "INJ005",
+   "round": 6,
+   "channel": "default",
+   "kind": "revision",
+   "summary": "0.4.2 引言第 11 條，任務範圍、既有方法限制、時間窗及句尾動機。",
+   "target": "Michelin 0.3.1",
+   "source_actor": null,
+   "affects": [
+    "all"
+   ],
+   "claims_fixed": [],
+   "timestamp": "2027-01-02T09:11:21Z"
+  },
+  {
+   "id": "INJ006",
+   "round": 7,
+   "channel": "default",
+   "kind": "revision",
+   "summary": "0.4.3 按文類檢查英文長句與動作名詞，對照中文比喻的語境、情緒與閱讀效果。",
+   "target": "Michelin 0.3.1",
+   "source_actor": null,
+   "affects": [
+    "all"
+   ],
+   "claims_fixed": [],
+   "timestamp": "2027-01-02T11:30:17Z"
+  },
+  {
+   "id": "INJ007",
+   "round": 8,
+   "channel": "default",
+   "kind": "revision",
+   "summary": "0.4.3 釐清只診斷的範圍。只報位置、證據及影響，修法留待要求時提出。",
+   "target": "Michelin 0.3.1",
+   "source_actor": null,
+   "affects": [
+    "all"
+   ],
+   "claims_fixed": [
+    "S-07"
+   ],
+   "timestamp": "2027-01-02T11:37:12Z"
+  }
+ ],
+ "interviews": [],
+ "sources": [
+  {
+   "kind": "panel",
+   "path": "sims/panel.json",
+   "sha256": "bf5f762cbc66",
+   "ingested_at": "2027-01-02T08:28:20Z"
+  },
+  {
+   "kind": "results",
+   "path": "sims/results.jsonl",
+   "sha256": "a1261140296c",
+   "ingested_at": "2027-01-02T08:28:20Z"
+  },
+  {
+   "kind": "findings",
+   "path": "sims/findings.jsonl",
+   "sha256": "3f5a9d739bf4",
+   "ingested_at": "2027-01-02T08:28:20Z"
+  },
+  {
+   "kind": "panel",
+   "path": "sims/retest/panel.json",
+   "sha256": "9fef50aa8d49",
+   "ingested_at": "2027-01-02T08:36:44Z"
+  },
+  {
+   "kind": "results",
+   "path": "sims/retest/results.jsonl",
+   "sha256": "f98a89544731",
+   "ingested_at": "2027-01-02T08:36:44Z"
+  },
+  {
+   "kind": "findings",
+   "path": "sims/retest/findings.jsonl",
+   "sha256": "233d844eea55",
+   "ingested_at": "2027-01-02T08:36:44Z"
+  },
+  {
+   "kind": "results",
+   "path": "sims/retest/recheck-results.jsonl",
+   "sha256": "b213347c298b",
+   "ingested_at": "2027-01-02T08:38:05Z"
+  },
+  {
+   "kind": "results",
+   "path": "sims/claims/results.jsonl",
+   "sha256": "68107b7806a8",
+   "ingested_at": "2027-01-02T09:00:39Z"
+  },
+  {
+   "kind": "findings",
+   "path": "sims/claims/findings.jsonl",
+   "sha256": "1bc558500779",
+   "ingested_at": "2027-01-02T09:00:39Z"
+  },
+  {
+   "kind": "results",
+   "path": "sims/claims/recheck-results.jsonl",
+   "sha256": "0a1e332ff22b",
+   "ingested_at": "2027-01-02T09:05:20Z"
+  },
+  {
+   "kind": "results",
+   "path": "sims/gaps/results.jsonl",
+   "sha256": "03550349ff1d",
+   "ingested_at": "2027-01-02T09:13:54Z"
+  },
+  {
+   "kind": "findings",
+   "path": "sims/gaps/findings.jsonl",
+   "sha256": "4e7640477d69",
+   "ingested_at": "2027-01-02T09:13:54Z"
+  },
+  {
+   "kind": "results",
+   "path": "sims/prose/results.jsonl",
+   "sha256": "d23f4a76fe73",
+   "ingested_at": "2027-01-02T11:36:55Z"
+  },
+  {
+   "kind": "findings",
+   "path": "sims/prose/findings.jsonl",
+   "sha256": "8fe0f1a18996",
+   "ingested_at": "2027-01-02T11:36:55Z"
+  },
+  {
+   "kind": "results",
+   "path": "sims/prose/recheck-results.jsonl",
+   "sha256": "271dcf4808e5",
+   "ingested_at": "2027-01-02T11:38:21Z"
+  },
+  {
+   "kind": "findings",
+   "path": "sims/prose/recheck-findings.jsonl",
+   "sha256": "953fc5360b02",
+   "ingested_at": "2027-01-02T11:38:21Z"
+  }
+ ]
+}

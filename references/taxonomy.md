@@ -9,16 +9,16 @@ Run `python3 scripts/michelin_lint.py --list-rules` to inspect every determinist
 | Code | English | 中文 |
 |---|---|---|
 | `C01` | Ceremonial opening, meta-commentary, sycophancy | 儀式性開場、元評論與客服式承接 |
-| `C02` | Inflated significance | 意義膨脹 |
+| `C02` | Inflated significance or misplaced uncertainty | 意義膨脹或不當弱化 |
 | `C03` | Hype & generic transformation jargon | 宣傳腔與通用利益 |
 | `C04` | Vague authority / unsourced attribution | 無來源權威與假精確 |
 | `C05` | False contrast / reversal template | 二分對照與假揭露 |
 | `C06` | Tricolon & over-symmetry | 三段式與過度工整 |
-| `C07` | Metronomic rhythm, em-dash spam, empty closing | 均勻節奏與空泛收束 |
+| `C07` | Metronomic rhythm, unclear joins, empty closing | 均勻節奏、關係不清與空泛收束 |
 | `C08` | Fake subject / hidden responsibility | 虛假主語與遮責任 |
 | `C09` | Abstract noun stacking | 抽象名詞堆疊 |
 | `C10` | Translationese, zh-TW locale drift, half-width CJK punctuation | 翻譯腔、地區用語漂移與半形標點 |
-| `C11` | Fake personality, slogans, social-coaching clichés | 假個性與社群雞湯口頭禪 |
+| `C11` | Forced voice or imagery, slogans, clichés | 假個性、突兀意象與社群口頭禪 |
 | `C12` | Over-formatting (headings, bold, lists, emoji spam) | 過度格式化與 emoji 轟炸 |
 | `D01` | AI palette, glow, glass stack, gradient text, shifting 2026 defaults | AI 預設視覺堆疊與漸層字 |
 | `D02` | Centered hero default | 置中 hero 預設 |
@@ -52,7 +52,9 @@ Run `python3 scripts/michelin_lint.py --list-rules` to inspect every determinist
 
 **修法**：直接進入事實、判斷或動作。
 
-### C02. 意義膨脹
+### C02. 意義膨脹或不當弱化
+
+論文同時檢查兩個方向。用實驗結果保證所有場景都有效時，縮小到實際比較範圍。反覆說「無法下結論」卻漏掉已量到的差異時，把差異寫回來。依[主張強度指南](claim-calibration.md)分開判斷觀察和解釋。
 
 **訊號**：把普通事件描述成關鍵轉折、時代浪潮、深遠影響或革命。
 
@@ -80,13 +82,13 @@ Run `python3 scripts/michelin_lint.py --list-rules` to inspect every determinist
 
 **訊號**：所有列表都三項；每段都是觀點、解釋、結論；每節都有同樣長度。
 
-**修法**：依資訊量決定一、二、四或更多項。讓段落功能不同。
+**修法**：逐項找出不同資訊。有三項實質內容就留三項。讓段落功能不同。
 
-### C07. 均勻節奏與異常標點
+### C07. 節奏與句間關係
 
-**訊號**：句長標準差過小；段落等厚；相同轉場重複；每段用短金句收尾；英文正文濫用破折號（`—`）、句中冒號（`The problem: ...`）、分號（`;`）串接子句，或生硬括號注釋（如 `(50 = equal)`、`(1 = low, 5 = high)`）。
+**訊號**　每段用短金句收尾，或一句用多個 and 把不同人的動作、實測差異和推測串起來。英文標點單獨不能判斷來源。
 
-**修法**：調整資訊單位而非隨機拆句；以句號、逗號或自然連接詞取代句中冒號、分號與破折號；量尺與補充說明改寫成自然正文或移入表註，括號只留給引用、首次縮寫、精確統計值與圖表編號。
+**修法**　按條件、觀察和解釋分句，保留必要並列、共用條件及直接引語。一般文章依功能判斷。英文論文正文採[第 12 條](academic-en.md)的標點偏好。
 
 ### C08. 虛假主語與遮責任
 
@@ -98,7 +100,7 @@ Run `python3 scripts/michelin_lint.py --list-rules` to inspect every determinist
 
 **訊號**：能力建設、價值實現、體驗提升、策略落地、協作賦能。
 
-**修法**：改成可看到的動作與結果。
+**修法**：改成可看到的動作與結果。英文若有多個動作名詞，先核對各自的施事，保留已定義的流程與術語。
 
 ### C10. 翻譯腔與地區漂移
 
@@ -106,11 +108,11 @@ Run `python3 scripts/michelin_lint.py --list-rules` to inspect every determinist
 
 **修法**：縮短主語，提前動詞，按目標地區重寫而非逐字替換。
 
-### C11. 假個性
+### C11. 假個性與突兀意象
 
 **訊號**：硬塞第一人稱、未發生的親身經驗、刻意髒話、網路梗、錯字或語病。
 
-**修法**：個性來自選擇、觀點與細節，不來自表演性瑕疵。
+**修法**：查[中文譬喻對照](copy-zh-TW.md)。連前後句說出具體畫面與人物視角，保留有作用的跳接。只改換了場景卻沒增加意思、代替讀者決定感受或遮蔽任務的部分。
 
 ### C12. 過度格式化
 

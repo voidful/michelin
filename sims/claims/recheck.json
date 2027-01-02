@@ -1,0 +1,1 @@
+{"id":"R","person":"U10","output":"We froze the encoder so we could train the model on one GPU. We did not test whether freezing the encoder improved accuracy.","note":"依作者備註直接寫出凍結編碼器的做法與目的，保留原文的「one GPU」，並交代未測試凍結編碼器是否能提高準確率。","tools":"Michelin 的 --academic 標出原稿中的「might perhaps」。依更新後的指南，用 --require 核對「one GPU」、已採取的做法與未測試的項目。三項均通過，修訂稿未出現警示。"}

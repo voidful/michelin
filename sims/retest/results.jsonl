@@ -1,0 +1,4 @@
+{"product": "Michelin 0.3.2", "person": "U06", "done": true, "evidence": "operated", "channel": "revise", "note": "B J K L 完成"}
+{"product": "Michelin 0.3.2", "person": "U07", "done": true, "evidence": "operated", "channel": "revise", "note": "F H M N 完成"}
+{"product": "Michelin 0.3.2", "person": "U08", "done": true, "evidence": "operated", "channel": "reader", "note": "八組盲讀完成", "packet_sha256": "8f1f104afda7a03468115bf3e9f5610de74a7a1da178c17f3e0c970a178c2879"}
+{"product": "Michelin 0.3.2", "person": "U09", "done": true, "evidence": "operated", "channel": "reader", "note": "八組盲讀完成", "packet_sha256": "025309707f3bdfb91280b81a55565badf37cd6c091d75e3b95e6fa2a5878a387"}

@@ -4,6 +4,14 @@
 
 本文件記錄 `michelin` 的方法來源。它只做摘要與再設計，不複製各專案完整規則。使用時仍應查看原專案授權與最新版本。
 
+## 0.4.3 的英文句法與中文譬喻
+
+[公開引文、二手整理與譬喻研究](economist-reading.md)逐一標記查讀範圍。下方早期社群專案對英文標點的建議是設計沿革。現行版依文類與語意判斷，不依分號或破折號推論作者身分。中文譬喻另看語境、聲音與情緒，不能拿英文新聞的統計來套用。
+
+## 0.4.1 的英文論文實例
+
+[查讀紀錄](claim-sources.md)逐篇列出七份 GPT-4 前的論文版本、證據位置，以及小紅書、Threads 和 X 可取得的公開存檔或二手筆記。這次未直接存取原貼。下方舊版的社群摘要留作設計沿革。[主張強度指南](claim-calibration.md)以稿件本身的比較、條件及推論依據決定語氣。
+
 ## 2026–2027 社群與開源專案綜合（Threads、X 與 GitHub）
 
 | 來源／專案 | 採用的核心想法 | Michelin 的調整 |
@@ -14,8 +22,8 @@
 | `samber/cc-skills`（`frontend-design-deslop`） | 指出 AI 設計指紋會隨年份漂移（2022–2025 紫藍漸層 → 2026 暖米色＋斜體襯線體 hero），核心是對抗無理由的統計平均 | 納入 `SKILL.md`、`references/design.md` 與 `templates/design-brief.yaml` |
 | `Krirox/anti-ai-slop-skills` 與 `LeoStehlik/no-slop-ui` | 完整 UI 狀態覆蓋（empty／loading／error／zero-data）、將反模板檢驗延伸到 dashboard、表單與表格 | 納入設計正向目標、`D12` 定義與 `design-brief.yaml` |
 | 台灣 Threads 2026 AI 文討論與朱宥勳「AI 腔」分析 | 點出「穩、撐、懂」「接住」「底層邏輯」等社群雞湯口頭禪、過度破折號與「假對照」濫用 | 採聚集門檻（`>= 2` 類口頭禪才觸發 `C11.zh.threads_cliche`）降低誤殺 |
-| 英文反 AI 標點與學術實證（`harshaneel/humanize`、`Aboudjem/humanizer-skill`、`conorbronsdon/avoid-ai-writing`、`OmShiv/39-humanizer`） | 系統整理英文句中冒號（`:`）、分號（`;`）、破折號（`—`）與生硬括號注釋（如 `(50 = equal)`）對讀者造成的機械感，並強調保留原始數字、引用與論證強度 | 納入 `references/copy-en.md`、`references/academic-en.md` 與 `michelin_lint.py` 低誤殺靜態檢查（排除引用與 `(p = 0.01)` 統計記法） |
-| 2024–2026 學術論文實證研究（Kobak et al. *Science Advances* 2025、Liang et al. 2024、Geng & Trotta Findings of ACL 2025、Russell/Karpinska/Iyyer ACL 2025、ICLR 2017–2025 修辭分析、arXiv:2610.11355 防禦性寫作、So 2026） | 對照 GPT-4 前（2017–2022）ACL／NAACL／ICML／ICLR／NeurIPS 論文慣例，揭示 2023–2024 過量風格詞、2025–2026 假對照與修辭膨脹，以及過度防禦性緩衝語 | 彙整為 [references/academic-en.md](academic-en.md) 供研究論文審稿與改寫使用，並嚴格保留非母語學者聲音 |
+| 早期英文標點編輯建議（`harshaneel/humanize`、`Aboudjem/humanizer-skill`、`conorbronsdon/avoid-ai-writing`、`OmShiv/39-humanizer`） | 系統整理英文句中冒號（`:`）、分號（`;`）、破折號（`—`）與生硬括號注釋（如 `(50 = equal)`）對讀者造成的機械感，並強調保留原始數字、引用與論證強度 | 納入 `references/copy-en.md`、`references/academic-en.md` 與 `michelin_lint.py` 低誤殺靜態檢查（排除引用與 `(p = 0.01)` 統計記法） |
+| 學術英文用語與句法的參考線索 | [Kobak 等人的摘要研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC12219543/)、[Reinhart 等人的語體研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC11874169/) 與 [Geng 和 Trotta 的用詞變化研究](https://aclanthology.org/2025.findings-acl.657/) 可供追查。這些是提供的閱讀線索，本版未獨立核實各研究的比率或效果量。 | 語料層級的趨勢不能判定單篇文章的作者。學術編修的 18 條是實務建議，數值門檻不當作通過條件。 |
 | 小紅書論文投稿社群與 `adongwanai/adong-skills`（`vibe-paper-deai`） | 先用 Area Chair 視角拿掉膨脹主張與空泛消融再潤色；禁止機械同義詞替換破壞專有名詞；三步減法（刪無數據空評、拆過長嵌套從句與多餘被動、朗讀刪掉順口卻無資訊的句子）；避免「改得更高級」這類模糊 prompt | 納入 [references/academic-en.md](academic-en.md) 實作流程與 `SKILL.md` 學術英文校準，並明訂不得更動任何實驗事實與引用 |
 
 原始連結：

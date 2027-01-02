@@ -10,6 +10,7 @@ You are an independent validator. You did not generate or edit either draft. Eva
 - Complete Step 1 (origin forced choice) BEFORE Step 2 (quality scoring).
 - Origin and quality are separate questions: do not automatically lower quality scores because you guessed AI.
 - Cite only observable evidence. Do not speculate about author intent.
+- Explain what an image contributes to this scene. Check what each conjunction connects. Do not penalize rarity, a punctuation mark or a three-item list in isolation.
 - For `zh-TW`, evaluate natural Taiwan usage (Simplified-to-Traditional conversion alone is not localization).
 - Treat clear non-native English as a valid human voice; do not equate simple vocabulary with AI.
 
@@ -40,7 +41,7 @@ Flags:
 
 ## Failure family codes (quick reference)
 
-- Copy: `C01` ceremonial opening/meta · `C02` inflated significance · `C03` hype/jargon · `C04` vague authority · `C05` false contrast · `C06` tricolon/over-symmetry · `C07` uniform rhythm/empty closing · `C08` fake subject/hidden actor · `C09` abstract noun stack · `C10` translationese/locale drift · `C11` fake personality/clichés · `C12` over-formatting/emoji spam
+- Copy: `C01` ceremonial opening/meta · `C02` inflated significance · `C03` hype/jargon · `C04` vague authority · `C05` false contrast · `C06` tricolon/over-symmetry · `C07` uniform rhythm/empty closing · `C08` fake subject/hidden actor · `C09` abstract noun stack · `C10` translationese/locale drift · `C11` forced voice or imagery/clichés · `C12` over-formatting/emoji spam
 - Design: `D01` AI palette/glow/gradient text · `D02` centered hero default · `D03` equal feature cards · `D04` card nesting · `D05` flat hierarchy · `D06` token monotony · `D07` default typography · `D08` decorative icon tiles · `D09` motion soup · `D10` fake proof · `D11` library residue · `D12` responsive/accessibility failure
 - Fidelity: `F01` missing required text/constraint
 

@@ -130,13 +130,144 @@ EN_RULES = [
     ("C01.en.meta", "moderate", r"\b(?:it is important to note|it is worth noting|let(?:'s| us) (?:explore|delve|dive)|here(?:'s| is) what|in this (?:article|section),? we will)\b", "The sentence manages the response instead of delivering content.", "Remove the preview and state the point."),
     ("C02.en.role_inflation", "moderate", r"\bplays?\s+a\s+(?:vital|crucial|pivotal)\s+(?:role|part)\b", "Role-inflation phrasing claims importance instead of showing mechanism or effect.", "State what the component actually changes, controls, or improves."),
     ("C03.en.jargon", "moderate", r"\b(?:empower(?:s|ed|ing)?|unlock(?:s|ed|ing)?|unleash(?:es|ed|ing)?|seamless(?:ly)?|cutting-edge|game-changer|revolutioni[sz](?:e|es|ed|ing)|revolutionary|holistic|leverage(?:s|d)?|leveraging|transformative)\b", "Generic transformation language needs a concrete object and evidence.", "Name the workflow, actor, measurable result, or constraint."),
-    ("C03.en.academic_ai_vocab", "moderate", r"\b(?:delve(?:s|d|ing)?|tapestry|pivotal|intricate(?:ly)?|meticulous(?:ly)?|underscore(?:s|d|ing)?|showcase(?:s|d|ing)?|commendable|multifaceted|ever-evolving|testament to)\b", "Post-2023 excess academic style word (rare in pre-GPT-4 ACL/ICML/NeurIPS papers).", "Replace with a plain, specific scholarly verb or concrete measurement."),
+    ("C03.en.academic_ai_vocab", "minor", r"\b(?:delve(?:s|d|ing)?|rich\s+tapestry\s+of|pivotal|intricate(?:ly)?|meticulous(?:ly)?|underscore(?:s|d|ing)?|showcase(?:s|d|ing)?|commendable|multifaceted|ever-evolving|testament to)\b", "Check for empty emphasis. A single word cannot identify authorship.", "Keep the technical sense. For empty emphasis, state the supported finding directly."),
     ("C04.en.vague_authority", "major", r"\b(?:studies show|research (?:shows|suggests|indicates)|experts (?:say|believe|agree)|industry leaders (?:say|believe))\b", "The authority claim may be unsourced.", "Cite a source or recast it as a bounded judgment."),
     ("C05.en.false_contrast", "moderate", r"\b(?:it|this|the (?:problem|answer|question))\s+(?:is not|isn'?t)\b[\s\S]{0,80}\b(?:it is|it'?s|but rather|instead)\b", "The sentence may use a predictable reversal template.", "State the substantive claim directly unless the contrast is analytically necessary."),
-    ("C05.en.not_only", "minor", r"\bnot only\b.{1,100}\bbut also\b", "Repeated additive contrast can become formulaic.", "Keep only when both clauses need explicit contrast."),
+    ("C05.en.not_only", "minor", r"\bnot (?:only|just|merely)\b[^.!?。！？\n]{1,100}?\bbut (?:also|even)\b", "Repeated additive contrast can become formulaic.", "Remove redundant praise. Preserve distinctions, negation and supported additions."),
     ("C07.en.closing", "moderate", r"\b(?:in conclusion|to sum up|at the end of the day|ultimately|all things considered)\b", "The ending may be a generic conclusion template.", "End on a result, limitation, action, or specific implication."),
     ("C07.punctuation.parenthetical_shorthand", "moderate", r"\([^()\n]{0,40}\b\d+(?:\.\d+)?\s*=\s*[A-Za-z][^()\n]{0,60}\)", "Compressed parenthetical scale or key-value gloss (e.g. '(50 = equal)') reads unnatural in prose.", "Write the scale or meaning in plain prose (e.g. 'where 50 indicates parity') or move it to a table caption."),
     ("C11.en.quotable", "minor", r"\b(?:the future of|the key to success|more than just|not just a .{1,30} but a)\b", "The phrase may be manufacturing a slogan.", "Replace with the concrete claim the slogan is hiding."),
+]
+
+# Flag framing phrases, not individual words such as "limitations" or "insight".
+# Keep the match narrow so a substantive clause can be retained.
+EN_FRAMING_RULES = [
+    (
+        "C01.en.empty_framing", "moderate",
+        r"\b(?:"
+        r"(?:previous|prior|existing|earlier)\s+(?:work|research|studies)\s+(?:has|have)\s+"
+        r"laid\s+(?:a\s+)?(?:solid|strong|firm)\s+foundation\s+for\s+(?:this|our|future|further)\s+(?:work|research|study|line\s+of\s+inquiry)"
+        r"|as\s+with\s+any\s+(?:study|research|investigation),?\s+(?:there\s+are|we\s+acknowledge|this\s+study\s+has)\s+"
+        r"(?:(?:a\s+number\s+of|several|some|certain)\s+)?limitations"
+        r"|a\s+(?:closer|more\s+detailed)\s+look\s+at\s+(?:the|our|these)\s+(?:data|results|findings)\s+"
+        r"(?:offers|provides|yields)\s+(?:additional|further|valuable|deeper)\s+insights?"
+        r")\b",
+        "This introduction may delay the finding or limitation.",
+        "Start with the specific result, difference or constraint. Keep any evidence in the same sentence.",
+    ),
+    (
+        "C07.en.empty_summary", "moderate",
+        r"\b(?:"
+        r"(?:provides?|offers?)\s+a\s+valuable\s+perspective\s+on\s+the\s+(?:problem|issue|topic)\s+at\s+hand"
+        r"|(?:advance|advancing)\s+the\s+field\s+as\s+a\s+whole"
+        r"|(?:bring|brings)\s+into\s+focus\s+the\s+importance\s+of\s+considering\s+(?:multiple|various|different)\s+aspects"
+        r"|paves?\s+the\s+way\s+for\s+(?:future\s+(?:research|work|breakthroughs)|a\s+(?:deeper|better)\s+understanding)"
+        r")\b",
+        "A broad takeaway may repeat the result without adding evidence.",
+        "Keep the specific implication or limit. Cut the summary if it adds neither.",
+    ),
+]
+
+# Optional prompts for paper editing. These are review targets, never automatic edits.
+ACADEMIC_RULES = [
+    (
+        "C01.en.paper_opening", "moderate",
+        r"\b(?:as\s+[\w-]+(?:\s+[\w-]+){0,5}\s+becomes?\s+increasingly\b"
+        r"|with\s+the\s+rapid\s+(?:development|growth|evolution)\s+of\b"
+        r"|in\s+recent\s+years,?\s+[^.!?\n]{1,80}\s+attracted\s+(?:increasing|considerable|growing)\s+attention\b)",
+        "Generic background can hide the setting.",
+        "Name the actor, task and obstacle. Keep context needed to understand the consequence.",
+    ),
+    (
+        "C01.en.gap_scope", "minor",
+        r"\b(?:whether\s+and\s+to\s+what\s+extent\b(?=[^.!?]{1,180}\bremains?\s+unclear\b)"
+        r"|in\s+this\s+paper,?\s+we\s+ask\s+how\b(?=\s+(?:to\b|(?:[\w-]+\s+){1,8}should\b)))",
+        "Check whether the reader can identify the open question and its scope.",
+        "Keep a motivated question. Otherwise check what each approach misses and what remains unknown in this task.",
+    ),
+    (
+        "C02.en.evidence_scope", "moderate",
+        r"\b(?:(?:extensive|comprehensive)\s+(?:experiments|evaluations|testing)"
+        r"|(?:significant|far-reaching|important)\s+(?:(?:theoretical|practical)\s+and\s+)?(?:(?:theoretical|practical)\s+)?(?:implications|significance)"
+        r"|(?:meaningful|important|significant|substantial)\s+contribution\s+to\s+(?:the|an)\s+"
+        r"(?:ongoing\s+)?(?:conversation|dialogue|debate|literature)\b"
+        r"|(?:considerable|great|immense)\s+importance\s+(?:for|to)\s+[\w-]+\s+(?:everywhere|worldwide)"
+        r"|(?:broad|wide-ranging)\s+implications\s+for\s+the\s+future\s+of"
+        r"|a\s+wide\s+range\s+of\s+(?:datasets|benchmarks|tasks)"
+        r"|(?:many|numerous)\s+studies\s+have\s+(?:shown|demonstrated)"
+        r"|significantly\s+(?:outperform\w*|improv\w*|better|worse))\b",
+        "Check that the scope and strength of this claim match the evidence.",
+        "Locate the comparator, controls, source or test. Ask for missing evidence outside the paper.",
+    ),
+    # Bind strong verbs to empirical subjects. A theorem can legitimately prove a result.
+    (
+        "C02.en.overclaim", "moderate",
+        r"\b(?:(?:experiments?|results?|observations?|findings?|correlations?|associations?|"
+        r"ablations?|benchmarks?|surveys?|choices?|stud(?:y|ies)|data)\s+(?:(?:clearly|conclusively)\s+)?"
+        r"(?:proves?(?!\s+(?:useful|helpful|valuable|difficult|to\s+be)\b)|guarantees?)"
+        r"|(?:correlations?|associations?)\s+(?:establish(?:es)?|demonstrates?)\s+"
+        r"(?:causation|causality|a\s+causal\s+(?:effect|relationship|link))"
+        r"|(?:method|model|approach|system)\s+guarantees\s+(?:(?:robust|universal)\s+)?generalization"
+        r"|(?:no\s+(?:statistically\s+)?significant\s+difference|(?:non-?significant|null)\s+results?)"
+        r"(?:\s+(?:proves?|establish(?:es)?|impl(?:y|ies)|means?)\s+(?:equivalence|no\s+effect)"
+        r"|,?\s+(?:so|therefore|thus)\s+(?:the\s+)?(?:[\w-]+\s+){0,4}(?:are|were)\s+equivalent)"
+        r"|(?:outperforms|outperformed|surpasses|surpassed)\s+all\s+(?:prior|previous|existing)\s+"
+        r"(?:methods|models|systems|approaches))\b",
+        "This conclusion may extend beyond the comparison or study design.",
+        "Report the measured difference and exceptions. Check support for universality, causation or proof.",
+    ),
+    (
+        "C02.en.hedge_stack", "minor",
+        # A modal plus "potentially" is common in proposals for future work.
+        r"\b(?:(?:may|might|could)\s+(?:possibly|perhaps|conceivably|potentially\s+(?:suggest|indicate|imply))"
+        r"|(?:appear|seem)s?\s+to\s+(?:suggest|indicate|imply|(?:have\s+)?possibly)"
+        r"|it\s+(?:is|seems|appears)\s+possible\s+that(?:\s+[\w-]+){1,8}\s+(?:may|might|could)"
+        r"|it\s+(?:may|might|could)\s+be\s+(?:possible|plausible)\s+that)\b",
+        "Several qualifiers may express the same uncertainty.",
+        "State a recorded value or action directly. Keep each qualifier that changes the inference or scope.",
+    ),
+    (
+        "C02.en.defensive_scope", "minor",
+        r"\b(?:we\s+(?:do\s+not|make\s+no)\s+claim\s+(?:that\s+)?"
+        r"(?:[\w-]+\s+){0,6}(?:universally\s+(?:superior|applicable|valid)|"
+        r"(?:all|every)\s+(?:possible|conceivable)\s+[\w-]+)"
+        r"|no\s+conclusions?\s+can\s+be\s+drawn\s+from\s+(?:these|our|the)\s+(?:results|findings|data))"
+        r"(?=\s*(?:[.!?]|\Z))",
+        "A blanket disclaimer may obscure a bounded result.",
+        "Name what the study resolves. Keep limitations that change its interpretation or are required.",
+    ),
+    (
+        "C04.en.time_window", "minor",
+        r"\b(?:within|before\s+the\s+end\s+of)\s+the\s+allotted\s+time\b"
+        r"(?!\s+(?:of\b|for\b|per\b|defined\b|specified\b|\(\s*\d))",
+        "The deadline may be unclear to a reader at this point.",
+        "Use the documented end event or duration. Check the protocol and figure before changing the wording.",
+    ),
+    (
+        "C04.en.preference_baseline", "minor",
+        r"\b(?:judges|raters|readers|reviewers|participants|users)\s+prefer(?:red)?\s+"
+        r"(?![^.!?]*\b(?:to|over|than)\b)(?:the|our|these|those)\s+[\w-]+",
+        "A preference needs a comparison that readers can identify.",
+        "Check both alternatives and the criterion. Keep a clear comparison supplied in context.",
+    ),
+    (
+        "C07.en.participle_tail", "moderate",
+        r",\s+(?:(?:thereby|thus|further)\s+)?(?:highlighting|underscoring|showcasing|emphasizing|"
+        r"motivating(?!\s+(?:examples?|questions?|cases?|factors?)\b)|potentially\s+reinforcing|"
+        r"demonstrating\s+the\s+(?:effectiveness|importance|superiority)|paving\s+the\s+way)\b",
+        "A trailing interpretation may add only emphasis.",
+        "Remove empty praise. Give a supported motivation or consequence its own subject and preserve uncertainty.",
+    ),
+    (
+        "C09.en.nominalization", "minor",
+        r"\b(?:the\s+utili[sz]ation\s+of|(?:(?:conduct|perform)(?:s|ed)?|(?:carry|carries|carried)\s+out)\s+an\s+analysis\s+of)\b",
+        "A noun phrase may obscure the action.",
+        "Try a precise verb. Retain fixed method names and preserve who did the work.",
+    ),
+    (
+        "C07.en.paper_dash", "minor", r"—",
+        "Check this prose aside.", "Split the thought or integrate the condition. Keep literal notation.",
+    ),
 ]
 
 WEB_RULES = [
@@ -180,11 +311,18 @@ THREADS_ZH_CLICHES = [
 ]
 
 STRUCTURAL_RULE_CATALOG = [
+    ("C01.en.transition_run", "minor", "academic", "Consecutive sentence-initial transitions."),
+    ("C07.en.repeated_start", "minor", "academic", "Three successive sentences with the same opening word."),
+    ("C07.en.repeated_clause", "minor", "academic", "Repeated therefore or supplementary which in a paragraph."),
+    ("C10.en.term_alias", "moderate", "text", "A variant supplied via --alias appears in the text."),
     ("C07.structure.uniform_sentences", "moderate", "copy", "Sentence lengths are unusually uniform (metronomic rhythm)."),
     ("C07.structure.uniform_paragraphs", "moderate", "copy", "Paragraph lengths are nearly identical."),
-    ("C07.punctuation.em_dash_density", "minor", "copy", "Repeated em dashes (U+2014) create a mechanical rhythm."),
-    ("C07.punctuation.semicolon_prose", "moderate", "copy (en)", "Prose semicolons joining clauses outside citations or complex lists."),
-    ("C07.punctuation.colon_prose", "moderate", "copy (en)", "Mid-sentence colons used as punchy restatement shortcuts in English prose."),
+    ("C07.punctuation.em_dash_density", "minor", "copy", "Review the function of repeated em dashes (U+2014)."),
+    ("C07.punctuation.semicolon_prose", "minor", "copy (en)", "Check a semicolon's function against the selected genre."),
+    ("C07.en.and_chain", "minor", "copy (en)", "Repeated and in long, lightly punctuated clauses."),
+    ("C09.en.action_stack", "minor", "copy (en)", "Nearby action nouns may hide actors."),
+    ("C11.zh.image_stack", "minor", "copy (zh-TW)", "同句更換意象，需回到語境判讀。 / Review nearby images in context."),
+    ("C07.punctuation.colon_prose", "minor", "copy (en)", "Mid-sentence colons used as punchy restatement shortcuts in English prose."),
     ("C07.punctuation.parentheses_density", "minor", "copy (en)", "Dense non-citation parenthetical asides in English prose."),
     ("C10.tw.halfwidth_punct", "minor", "locale (zh-TW)", "繁體中文正文重複夾雜半形標點 / Repeated half-width punctuation in zh-TW prose."),
     ("C11.zh.threads_cliche", "moderate", "copy (zh-TW)", "聚集社群 AI 雞湯口頭禪 / Clustered social-coaching AI clichés."),
@@ -263,6 +401,37 @@ def line_context(text: str, lineno: int | None, limit: int = 120) -> str | None:
     return snippet if len(snippet) <= limit else snippet[: limit - 1] + "…"
 
 
+def match_context(raw_text: str, start: int, end: int, limit: int = 120) -> str:
+    """Show the match and nearby prose. Masking preserves raw character offsets."""
+    first = raw_text.rfind("\n", 0, start) + 1
+    last = raw_text.find("\n", end)
+    if last < 0:
+        last = len(raw_text)
+    if last - first <= limit:
+        return re.sub(r"\s+", " ", raw_text[first:last]).strip()
+    width = limit - 2  # room for ellipses
+    left = max(first, start - max(0, width - (end - start)) // 2)
+    left = min(left, last - width)
+    right = left + width
+    snippet = re.sub(r"\s+", " ", raw_text[left:right]).strip()
+    return ("…" if left > first else "") + snippet + ("…" if right < last else "")
+
+
+def is_leverage_noun(text: str, match: re.Match[str]) -> bool:
+    """Use local grammatical cues. The same sentence can also contain the verb."""
+    if match.group().lower() != "leverage":
+        return False
+    before = text[max(0, match.start() - 60):match.start()]
+    after = text[match.end():match.end() + 60]
+    if re.search(r"\b(?:we|they|to|can|could|will|would|should)\s+$", before, re.I):
+        return False
+    return bool(
+        re.search(r"\b(?:the|its|their|high|higher|highest|low|lower|lowest|mean|average|"
+                  r"statistical|financial|maximum|minimum|excessive|extreme|comput(?:e|ed)|measur(?:e|ed)|estimat(?:e|ed))[\s-]+$", before, re.I)
+        or re.match(r"[\s-]+(?:of|is|was|scores?|values?|points?|ratios?|statistics?|diagnostics?)\b", after, re.I)
+    )
+
+
 def excerpt_for(text: str, start: int, end: int, limit: int = 140) -> str:
     excerpt = re.sub(r"\s+", " ", text[start:end]).strip()
     return excerpt if len(excerpt) <= limit else excerpt[: limit - 1] + "…"
@@ -294,6 +463,20 @@ def rule_matches_ignore(rule_id: str, patterns: Iterable[str]) -> bool:
     return False
 
 
+def is_qualified_claim(text: str, match: re.Match[str]) -> bool:
+    """Ignore an explicitly disavowed claim or a named formal result."""
+    before = text[max(0, match.start() - 150):match.start()]
+    if match.group().lower().startswith("significantly"):
+        return bool(re.search(r"\bnot\s+$", before, re.I))
+    return bool(re.search(
+        r"\b(?:(?:formal|theoretical|mathematical|analytic|analytical)\s+"
+        r"|(?:(?:do|does|did)\s+not|never|cannot)\s+"
+        r"(?:claim|assume|mean|imply|conclude|assert|infer|show|establish)\s+(?:[\w-]+\s+){0,6}"
+        r"|make\s+no\s+claim\s+(?:[\w-]+\s+){0,6})$",
+        before, re.I,
+    ))
+
+
 def regex_findings(
     text: str,
     raw_text: str,
@@ -310,6 +493,12 @@ def regex_findings(
         if modality == "design":
             message, suggestion = localized_web(rule_id, message, suggestion, lang)
         for match in iterator:
+            if rule_id == "C03.en.jargon" and is_leverage_noun(text, match):
+                continue
+            if (rule_id.startswith("C02.en.") or rule_id == "C05.en.false_contrast") and re.search(r"\n[ \t]*\n", match.group()):
+                continue
+            if rule_id in {"C02.en.overclaim", "C02.en.evidence_scope"} and is_qualified_claim(text, match):
+                continue
             lineno = line_number(text, match.start())
             out.append(
                 Finding(
@@ -320,7 +509,7 @@ def regex_findings(
                     message,
                     suggestion,
                     modality,
-                    line_context(raw_text, lineno),
+                    match_context(raw_text, match.start(), match.end()),
                 )
             )
     return out
@@ -391,9 +580,9 @@ def copy_structure_findings(text: str, raw_text: str, locale: str, lang: str) ->
     if em_dash_count >= 3:
         lineno = line_number(text, text.index(em_dash))
         msg, sug = (
-            ("破折號出現密度偏高，容易形成機械式轉折節奏。", "只在真正需要補充說明處保留，其餘改用句號、逗號或冒號。")
+            ("文中多次使用破折號。", "依文類檢查每一處插敘或停頓。保留能幫助理解的寫法，英文論文正文依編修規則拆句。")
             if lang == "zh-TW"
-            else ("Repeated em dashes may create a mechanical rhythm.", "Keep them where the relation is clear; vary the sentence structure instead of replacing punctuation mechanically.")
+            else ("Review the function of repeated em dashes.", "Respect the genre. Preserve useful pauses in general prose. Split asides in paper prose.")
         )
         findings.append(Finding("C07.punctuation.em_dash_density", "minor", lineno, f"{em_dash_count} U+2014 EM DASH characters", msg, sug, "copy", line_context(raw_text, lineno)))
 
@@ -490,6 +679,7 @@ def _clean_english_prose(prose: str) -> str:
     """Mask URLs, Markdown link targets, LaTeX math, and LaTeX citation/ref commands."""
     cleaned = re.sub(r"\$\$[\s\S]*?\$\$", _blank_keep_newlines, prose)
     cleaned = re.sub(r"\\\[[\s\S]*?\\\]", _blank_keep_newlines, cleaned)
+    cleaned = re.sub(r"\\\([\s\S]*?\\\)", _blank_keep_newlines, cleaned)
     cleaned = re.sub(
         r"\\begin\{(?:equation|align|gather|multline|eqnarray)\*?\}[\s\S]*?\\end\{(?:equation|align|gather|multline|eqnarray)\*?\}",
         _blank_keep_newlines,
@@ -497,7 +687,7 @@ def _clean_english_prose(prose: str) -> str:
     )
     cleaned = re.sub(r"\$([^\s$](?:[^$\n]*?[^\s$])?)\$", _mask_inline_math, cleaned)
     cleaned = re.sub(
-        r"\\(?:cite[a-z*]*|ref|eqref|autoref|cref|Cref|label|url|href|texttt|includegraphics|bibliography|bibliographystyle|usepackage|documentclass)\*?(?:\[[^\]]*\])?\{[^}]*\}",
+        r"\\(?:[cC]ite[a-z]*|parencite|textcite|autocite|nocite|ref|eqref|autoref|cref|Cref|label|url|href|texttt|includegraphics|bibliography|bibliographystyle|usepackage|documentclass)\*?(?:\[[^\]]*\]){0,2}\{[^}]*\}",
         _blank_keep_newlines,
         cleaned,
     )
@@ -507,33 +697,191 @@ def _clean_english_prose(prose: str) -> str:
     return cleaned
 
 
-def english_punctuation_findings(prose: str, raw_text: str) -> list[Finding]:
-    """Flag AI-typical English prose semicolons, mid-sentence colons, and dense parenthetical asides."""
+def academic_structure_findings(prose: str, raw_text: str) -> list[Finding]:
+    """Inspect local clusters within a paragraph, preserving offsets in masked prose."""
     findings: list[Finding] = []
-    cleaned = _clean_english_prose(prose)
 
-    # 1. Prose semicolons outside parentheses (preserves citations like '(A, 2020; B, 2021)')
-    no_parens = re.sub(r"\([^()\n]*\)", _blank_keep_newlines, cleaned)
+    def note(rule: str, start: int, end: int, message: str, suggestion: str) -> None:
+        findings.append(Finding(
+            rule, "minor", line_number(prose, start), excerpt_for(prose, start, end),
+            message, suggestion, "copy", match_context(raw_text, start, end),
+        ))
+
+    transitions = {"moreover", "furthermore", "additionally", "notably", "importantly"}
+    # Wrapped lines are not sentence boundaries. Blank lines reset all counts.
+    for paragraph in re.finditer(r"[^\n]+(?:\n(?![ \t]*\n)[^\n]+)*", prose):
+        body = paragraph.group()
+        offset = paragraph.start()
+        previous = ""
+        repeated = linked = 0
+        for m in re.finditer(r"(?:^\s*|(?<=[.!?])\s+)([A-Za-z]+)\b", body):
+            if re.search(r"\b(?:et al|Fig|Eq|Dr|Prof|e\.g|i\.e)\.\s*$", body[max(0, m.start()-12):m.start()]):
+                continue
+            word = m.group(1).lower()
+            repeated = repeated + 1 if word == previous else 1
+            linked = linked + 1 if word in transitions else 0
+            previous = word
+            start, end = offset + m.start(1), offset + m.end(1)
+            if linked == 2:
+                note("C01.en.transition_run", start, end, "Consecutive sentences start with signposts.",
+                     "Keep the logical link only where it helps the reader.")
+            if repeated == 3 and not linked:
+                note("C07.en.repeated_start", start, end, "Three sentences start with the same word.",
+                     "Try a different subject for one sentence. Preserve useful parallel steps and terminology.")
+
+        for pattern in (r"\btherefore\b", r",\s*which\b"):
+            matches = re.finditer(pattern, body, re.I)
+            if next(matches, None) and (second := next(matches, None)):
+                note("C07.en.repeated_clause", offset + second.start(), offset + second.end(),
+                     "Repeated connective or supplementary clause in one paragraph.",
+                     "Keep necessary inference and scope. Give important evidence its own sentence.")
+    return findings
+
+
+def alias_findings(prose: str, raw_text: str, aliases: Sequence[Sequence[str]]) -> list[Finding]:
+    """Look up only explicitly supplied variants. Never rewrite technical terms."""
+    findings = []
+    mapping = {}
+    for variant, canonical in aliases:
+        if not variant.strip() or not canonical.strip() or variant == canonical:
+            raise ValueError("--alias needs two different non-blank terms")
+        if mapping.setdefault(variant, canonical) != canonical:
+            raise ValueError(f"conflicting canonical terms for {variant!r}")
+        # Match the long form first so 'score' does not flag 'sequence score'.
+        forms = sorted((canonical, variant), key=len, reverse=True)
+        pattern = r"(?<!\w)(?:" + "|".join(map(re.escape, forms)) + r")(?!\w)"
+        for match in re.finditer(pattern, prose):
+            if match.group() == canonical:
+                continue
+            findings.append(Finding(
+                "C10.en.term_alias", "moderate", line_number(prose, match.start()), variant,
+                f"Check this variant against the supplied canonical term {canonical!r}.",
+                "Verify that the concepts match before editing. Keep approved definitions and quotations.",
+                "copy", match_context(raw_text, match.start(), match.end()),
+            ))
+    return findings
+
+
+def mask_quotations(prose: str) -> str:
+    """Keep offsets for prose around quoted speech, excerpts and Markdown block quotes."""
+    return re.sub(
+        r'^[ \t]*>[^\n]*|“[^”\n]*”|"[^"\n]*"|「[^」\n]*」|『[^』\n]*』|‘[^’\n]*’',
+        _blank_keep_newlines, prose, flags=re.MULTILINE,
+    )
+
+
+# Local prompts for an editor. The thresholds are heuristics, not corpus estimates.
+CLAUSE_RE = re.compile(
+    r"^\s*(?:we|they|he|she|it|i|you|this|these|those|the|a|an)\b|"
+    r"\b(?:is|are|was|were|has|have|had|will|may|might|can|could|would|"
+    r"took|rose|fell|found|saw|[a-z]{3,}ed)\b", re.I,
+)
+ACTION_NOUN_RE = re.compile(
+    r"\b(?:implementation|completion|introduction|expansion|evaluation|assessment|"
+    r"publication|deployment|preparation|execution|development|improvement|"
+    r"utili[sz]ation|establishment|provision|verification)\s+of\b", re.I,
+)
+# Two concrete images in figurative frames are worth reading together. Avoid
+# treating an isolated metaphor or a literal list of objects as a defect.
+IMAGE_RE = re.compile(
+    r"(?P<frame>像|宛如|如同|是|化作|成為|點燃|啟動|點亮|揚起|開啟|築起)"
+    r"(?:[\u3400-\u9fff]{0,10}?(?P<image>燈塔|引擎|火炬|翅膀|鑰匙|橋樑|航船|風帆|種子|星辰|閃電|火花|羅盤|堡壘)"
+    r"|一[把扇條朵張片面艘盞座棵道顆雙場](?P<noun>[\u3400-\u9fff]{1,6})(?![\u3400-\u9fff]))"
+)
+SIMILE_FRAMES = {"像", "如同", "宛如", "化作", "成為"}
+
+
+def prose_cluster_findings(prose: str, raw_text: str, locale: str, lang: str) -> list[Finding]:
+    """Read adjacent phrases in a single sentence, even across soft line breaks."""
+    findings: list[Finding] = []
+
+    def note(rule: str, start: int, end: int, zh: tuple[str, str], en: tuple[str, str]) -> None:
+        message, suggestion = zh if lang == "zh-TW" else en
+        findings.append(Finding(
+            rule, "minor", line_number(prose, start), excerpt_for(prose, start, end),
+            message, suggestion, "copy", match_context(raw_text, start, end),
+        ))
+
+    # Ignore lists and headings as well as citations. Keep the offset of every character.
+    body = re.sub(r"^[ \t]*(?:[-*+#]+[ \t]+|\d+[.)][ \t]+|\|)[^\n]*",
+                  _blank_keep_newlines, prose, flags=re.M)
+    body = re.sub(r"\([^()\n]*\)", _blank_keep_newlines, body)
+    body = re.sub(r"\n(?=[ \t]*\n)", ".", body)  # same-width paragraph break
+    # Do not split a result at its decimal point.
+    body = re.sub(r"(?<=\d)\.(?=\d)", "_", body)
+    for part in re.finditer(r"[^.!?。！？;；:：—]+", body):
+        span = part.group()
+        offset = part.start()
+        if locale in {"zh-TW", "bilingual"}:
+            images = list(IMAGE_RE.finditer(span))
+            for first, second in zip(images, images[1:]):
+                frames = {first["frame"], second["frame"]}
+                # Unlisted objects need an explicit comparison. A literal pair
+                # of actions such as starting an engine and raising a sail can stay.
+                if not (frames & SIMILE_FRAMES or ("是" in frames and first["image"] and second["image"])):
+                    continue
+                left = first["image"] or first["noun"]
+                right = second["image"] or second["noun"]
+                if left != right and second.start() - first.end() <= 40:
+                    note("C11.zh.image_stack", offset + first.start(), offset + second.end(),
+                         ("同一句接連換了畫面。", "回看上下文，說出每個畫面讓讀者多看見什麼。保留有呼應的比喻，只刪空泛的拔高。"),
+                         ("The image changes within a sentence.", "Read the surrounding scene. Preserve images that add detail or feeling. Cut only unsupported embellishment."))
+                    break
+        if locale not in {"en", "bilingual"}:
+            continue
+        nouns = list(ACTION_NOUN_RE.finditer(span))
+        for first, second in zip(nouns, nouns[1:]):
+            if second.start() - first.end() <= 90:
+                note("C09.en.action_stack", offset + first.start(), offset + second.end(),
+                     ("相鄰的動作名詞可能遮住了誰做什麼。", "只還原已知的施事與動作，保留術語、先後關係與不確定性。"),
+                     ("Several action nouns may hide who did what.", "Restore documented actors and verbs. Keep named procedures, timing and uncertainty intact."))
+                break
+        if span.count(",") > 1:
+            continue
+        joins = list(re.finditer(r"\band\b", span, re.I))
+        if len(joins) < 3 or len(re.findall(r"\b[A-Za-z][\w'-]*", span)) < 30:
+            continue
+        # "Training and development" and "evaluate and compare" are pairs,
+        # even when the phrases around them are long. Look for a new subject
+        # or verb in at least two of the continuations.
+        pieces = re.split(r"\band\b", span, flags=re.I)
+        if sum(len(piece.split()) >= 4 for piece in pieces) < 4:
+            continue
+        if sum(bool(CLAUSE_RE.search(piece)) for piece in pieces[1:]) >= 2:
+            note("C07.en.and_chain", offset + joins[0].start(), offset + joins[-1].end(),
+                 ("長句以多個 and 串接不同資訊。", "分清條件、實測結果和解釋。保留共用範圍及真正並列，不要把先後改成因果。"),
+                 ("Repeated 'and' may blur the relation between clauses.", "Separate conditions, observations and interpretation where useful. Preserve shared scope and real lists. Do not infer causality from order."))
+    return findings
+
+
+def english_punctuation_findings(cleaned: str, raw_text: str, academic: bool = False) -> list[Finding]:
+    """Check punctuation in masked prose. Paper punctuation is a house style."""
+    findings: list[Finding] = []
+
+    # 1. Look outside parentheses to protect parenthetical citations.
+    no_parens = re.sub(r"\([^()]*\)|\[[\d,\s;–-]+\]", _blank_keep_newlines, cleaned)
     semi_hits = [m.start() for m in re.finditer(r";\s+[a-zA-Z]", no_parens)]
     if semi_hits:
-        semi_lines = sorted({line_number(prose, pos) for pos in semi_hits})
+        semi_lines = sorted({line_number(raw_text, pos) for pos in semi_hits})
         lineno = semi_lines[0]
         lines_note = ", ".join(str(n) for n in semi_lines[:6])
         findings.append(
             Finding(
                 "C07.punctuation.semicolon_prose",
-                "moderate",
+                "minor",
                 lineno,
                 f"{len(semi_hits)} prose semicolon(s) on line(s) {lines_note}",
-                "Prose semicolons joining independent clauses are a frequent LLM tell in English and academic drafts.",
-                "Split into two sentences with a period, or use 'and', 'but', or 'while'. Keep semicolons for citations or lists with internal commas.",
+                "Paper style avoids joining sentences with semicolons." if academic else
+                "Check whether the semicolon clarifies the relation between clauses.",
+                "Split independent sentences. Preserve citations and complex lists." if academic else
+                "Keep a clear connection or complex list. Split only if the reader loses the thread.",
                 "copy",
-                line_context(raw_text, lineno),
+                match_context(raw_text, semi_hits[0], semi_hits[0] + 1),
             )
         )
 
     # 2. Mid-sentence colons used as punchy restatement shortcuts (e.g. 'The problem: ...', 'Key finding: ...')
-    colon_hits: list[tuple[int, str]] = []
+    colon_hits: list[tuple[int, str, int]] = []
     for idx, line in enumerate(cleaned.splitlines(), start=1):
         stripped = line.strip()
         if not stripped or stripped.startswith(("#", "-", "*", ">", "|")) or re.match(r"^\d+[.)]\s", stripped):
@@ -541,32 +889,36 @@ def english_punctuation_findings(prose: str, raw_text: str) -> list[Finding]:
         # Ignore formal labels like 'Figure 1:', 'Table 2:', 'Note:', 'Example:', 'Section 3:'
         for m in re.finditer(r"([A-Za-z][A-Za-z0-9\s\-']{2,45}):\s+([A-Za-z0-9][^\n]{3,})", stripped):
             head = m.group(1).strip()
-            if re.match(
+            if head.lower() in {"top", "bottom", "left", "right"} or re.match(
                 r"^(?:Table|Figure|Fig\.?|Section|Sec\.?|Theorem|Lemma|Proposition|Definition|Proof|Remark|Note|Example|Step|Appendix|Algorithm|Abstract|Keywords|Author|Title|Venue|Date|License|RQ\d+)\b",
                 head,
                 flags=re.IGNORECASE,
             ):
                 continue
-            colon_hits.append((idx, f"{head}: {m.group(2)[:40]}"))
+            column = len(line) - len(line.lstrip()) + m.end(1)
+            colon_hits.append((idx, f"{head}: {m.group(2)[:40]}", column))
             break
     if colon_hits:
-        lines_note = ", ".join(str(ln) for ln, _ in colon_hits[:6])
-        first_line, first_excerpt = colon_hits[0]
+        lines_note = ", ".join(str(ln) for ln, _, _ in colon_hits[:6])
+        first_line, first_excerpt, column = colon_hits[0]
+        raw_line = raw_text.splitlines()[first_line - 1]
         findings.append(
             Finding(
                 "C07.punctuation.colon_prose",
-                "moderate",
+                "minor",
                 first_line,
                 f"{len(colon_hits)} mid-sentence colon(s) on line(s) {lines_note} (e.g. {first_excerpt.strip()})",
-                "Mid-sentence colons used as punchy labels or restatement shortcuts make English prose feel templated.",
-                "Write a full sentence with a normal verb instead of inserting a mid-sentence colon.",
+                "Paper style avoids joining sentences with colons." if academic else
+                "Check whether a label is taking the place of a sentence.",
+                "Split independent claims. Keep formal labels, ratios and notation." if academic else
+                "Keep a useful introduction or label. Give a vague claim a subject and a verb.",
                 "copy",
-                line_context(raw_text, first_line),
+                match_context(raw_line, column, column + 1),
             )
         )
 
     # 3. Dense non-scholarly parenthetical asides in running prose
-    aside_lines: list[int] = []
+    aside_hits: list[tuple[int, int]] = []
     for m in re.finditer(r"\(([^()\n]{6,120})\)", cleaned):
         inner = m.group(1).strip()
         if len(inner) < 6:
@@ -576,20 +928,20 @@ def english_punctuation_findings(prose: str, raw_text: str) -> list[Finding]:
         # Ignore items already caught by parenthetical_shorthand so we don't double-count
         if re.search(r"\b\d+(?:\.\d+)?\s*=\s*[A-Za-z]", inner):
             continue
-        aside_lines.append(line_number(prose, m.start()))
-    if len(aside_lines) >= 3:
-        unique_lines = sorted(set(aside_lines))
+        aside_hits.append(m.span())
+    if len(aside_hits) >= 3:
+        unique_lines = sorted({line_number(raw_text, start) for start, _ in aside_hits})
         lines_note = ", ".join(str(n) for n in unique_lines[:6])
         findings.append(
             Finding(
                 "C07.punctuation.parentheses_density",
                 "minor",
                 unique_lines[0],
-                f"{len(aside_lines)} parenthetical asides on line(s) {lines_note}",
+                f"{len(aside_hits)} parenthetical asides on line(s) {lines_note}",
                 "Frequent parenthetical side-remarks clutter English and academic prose.",
                 "Integrate essential explanations into normal sentences or drop side remarks; keep parentheses for citations, acronyms, stats, and figure/table references.",
                 "copy",
-                line_context(raw_text, unique_lines[0]),
+                match_context(raw_text, *aside_hits[0]),
             )
         )
     return findings
@@ -783,19 +1135,30 @@ def build_report(
     required: Sequence[str] = (),
     ignore: Sequence[str] = (),
     lang: str = "auto",
+    academic: bool = False,
+    aliases: Sequence[Sequence[str]] = (),
 ) -> dict:
     report_lang = resolve_report_lang(lang, locale)
     findings: list[Finding] = []
     prose = mask_nonprose(text)
+    cleaned = _clean_english_prose(prose) if modality == "text" else prose
+    style_prose = mask_quotations(cleaned) if modality == "text" else prose
     if locale in {"zh-TW", "bilingual"}:
-        findings.extend(regex_findings(prose, text, ZH_RULES, "copy", report_lang))
-        findings.extend(regex_findings(prose, text, TW_RULES, "locale", report_lang))
+        findings.extend(regex_findings(style_prose, text, ZH_RULES, "copy", report_lang))
+        findings.extend(regex_findings(style_prose, text, TW_RULES, "locale", report_lang))
+    if modality == "text":
+        findings.extend(prose_cluster_findings(style_prose, text, locale, report_lang))
+    if aliases and modality == "text":
+        findings.extend(alias_findings(cleaned, text, aliases))
     if locale in {"en", "bilingual"}:
-        en_prose = _clean_english_prose(prose) if modality == "text" else prose
-        findings.extend(regex_findings(en_prose, text, EN_RULES, "copy", report_lang))
+        findings.extend(regex_findings(style_prose, text, EN_RULES, "copy", report_lang))
         if modality == "text":
-            findings.extend(english_punctuation_findings(en_prose, text))
-    findings.extend(copy_structure_findings(prose, text, locale, report_lang))
+            findings.extend(regex_findings(style_prose, text, EN_FRAMING_RULES, "copy", report_lang))
+            findings.extend(english_punctuation_findings(style_prose, text, academic))
+            if academic:
+                findings.extend(regex_findings(style_prose, text, ACADEMIC_RULES, "copy", report_lang))
+                findings.extend(academic_structure_findings(style_prose, text))
+    findings.extend(copy_structure_findings(style_prose, text, locale, report_lang))
     if modality == "web":
         findings.extend(regex_findings(text, text, WEB_RULES, "design", report_lang))
         findings.extend(detect_nested_cards(text, report_lang))
@@ -841,6 +1204,24 @@ def build_report(
         if report_lang == "zh-TW"
         else "Findings are review prompts, not proof of AI authorship."
     )
+    if academic and modality == "text":
+        notice += (
+            " 請人工核對首尾句、首次定義、比較基準、單位、圖表與引文支持範圍。"
+            if report_lang == "zh-TW"
+            else " Review opening and closing sentences, first uses, baselines, units, figures and citation support."
+        )
+    elif not findings and modality == "text" and locale in {"en", "bilingual"}:
+        notice += (
+            " 試刪首尾句，確認是否會失去證據、限制或推理步驟。"
+            if report_lang == "zh-TW"
+            else " Check whether removing the opening or closing sentence would lose evidence, a limitation or a step in the argument."
+        )
+    if modality == "text" and locale in {"zh-TW", "bilingual"} and not findings:
+        notice += (
+            " 如有比喻，讀回上下文，確認畫面或感受有何依據。"
+            if report_lang == "zh-TW"
+            else " For figurative language, check what anchors the image or feeling in its context."
+        )
     report: dict = {
         "file": str(path),
         "locale": locale,
@@ -932,7 +1313,7 @@ def render_multi_text(bundle: dict) -> str:
 def all_known_rule_ids() -> set[str]:
     ids = {r[0] for r in ZH_RULES}
     ids.update(r[0] for r in TW_RULES)
-    ids.update(r[0] for r in EN_RULES)
+    ids.update(r[0] for r in EN_RULES + EN_FRAMING_RULES + ACADEMIC_RULES)
     ids.update(r[0] for r in WEB_RULES)
     ids.update(r[0] for r in STRUCTURAL_RULE_CATALOG)
     return ids
@@ -944,8 +1325,10 @@ def render_rule_catalog() -> str:
         rows.append((rid, sev, "copy (zh-TW)", msg))
     for rid, sev, _, msg, _ in TW_RULES:
         rows.append((rid, sev, "locale (zh-TW)", msg))
-    for rid, sev, _, msg, _ in EN_RULES:
+    for rid, sev, _, msg, _ in EN_RULES + EN_FRAMING_RULES:
         rows.append((rid, sev, "copy (en)", msg))
+    for rid, sev, _, msg, _ in ACADEMIC_RULES:
+        rows.append((rid, sev, "academic", msg))
     for rid, sev, _, msg, _ in WEB_RULES:
         rows.append((rid, sev, "design (web)", msg))
     for rid, sev, mod, msg in STRUCTURAL_RULE_CATALOG:
@@ -976,7 +1359,7 @@ def expand_targets(raw_targets: Sequence[str]) -> list[Path | str]:
                 and not any(part in IGNORED_DIR_NAMES for part in child.relative_to(p).parts)
             )
             if not found:
-                raise ValueError(f"no supported text/web files found under directory: {p}")
+                raise ValueError(f"no supported text/web files found under directory: {p}. Pass a UTF-8 file directly or see --help for extensions")
             targets.extend(found)
         else:
             targets.append(p)
@@ -985,6 +1368,8 @@ def expand_targets(raw_targets: Sequence[str]) -> list[Path | str]:
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     epilog = (
+        f"Directory scanning includes {', '.join(sorted(SCAN_SUFFIXES))}.\n"
+        "For other UTF-8 extensions such as .out, pass the file path explicitly or use stdin.\n"
         "Directory scanning skips: .git, __pycache__, node_modules, dist, build, .next, .venv, venv.\n"
         "JSON shape: single file -> {\"file\", \"counts\", \"findings\", ...}; multiple files -> {\"files\", \"counts\", \"reports\": [...]}.\n\n"
         "Exit codes:\n"
@@ -1043,6 +1428,14 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Require a literal, case-sensitive string in the file (repeatable; use single quotes around $ in bash)",
     )
     parser.add_argument(
+        "--academic", action="store_true",
+        help="Review English paper prose for research questions, deadlines, claim strength and sentence patterns (text only)",
+    )
+    parser.add_argument(
+        "--alias", nargs=2, action="append", default=[], metavar=("VARIANT", "CANONICAL"),
+        help="Flag a case-sensitive term variant in prose without rewriting (repeatable, text only)",
+    )
+    parser.add_argument(
         "--ignore",
         action="append",
         default=[],
@@ -1065,6 +1458,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.modality == "web" and (args.alias or args.academic):
+        print("error: --academic and --alias require text input", file=sys.stderr)
+        return 2
     if args.list_rules:
         print(render_rule_catalog())
         return 0
@@ -1128,8 +1524,11 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         locale = infer_locale(text) if args.locale == "auto" else args.locale
         modality = infer_modality(path, text) if args.modality == "auto" else args.modality
+        if modality == "web" and (args.alias or args.academic):
+            print(f"warning: skipped paper checks for web input {path}. Use --modality text for prose.", file=sys.stderr)
         try:
-            reports.append(build_report(path, text, locale, modality, args.require, args.ignore, args.lang))
+            reports.append(build_report(path, text, locale, modality, args.require, args.ignore, args.lang,
+                                        academic=args.academic, aliases=args.alias))
         except ValueError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2

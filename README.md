@@ -7,7 +7,8 @@
 它支援：
 
 - 台灣繁體中文與英文文案（含社群、行銷、銷售頁、技術文件、產品介面與英文學術論文）
-- 英文學術寫作去 AI 味：整合 GPT-4 發布前（2017–2022）ACL／NAACL／EMNLP／ICML／ICLR／NeurIPS 論文慣例與 Threads／X／小紅書實戰經驗（見 [references/academic-en.md](references/academic-en.md)）
+- [中文譬喻與英文長句](references/economist-reading.md)，用上下文判斷修辭要不要留，按證據分清觀察和解釋。
+- [英文論文編修 18 條](references/academic-en.md)，先檢查 11 項內容，再處理 7 項句子問題。
 - 網站、產品介面、後台儀表板、表單、簡報與行銷素材的視覺審稿
 - 既有稿件的 audit、改寫與 redesign
 - 從真實樣本建立 voice / design profile（[templates/voice-profile.yaml](templates/voice-profile.yaml)、[templates/design-brief.yaml](templates/design-brief.yaml)）
@@ -84,7 +85,7 @@ Use michelin to audit this English product announcement. Keep the technical tone
 ```
 
 ```text
-用 michelin 改寫這段 ACL／ICLR 英文論文摘要：對齊 GPT-4 前頂會寫法，移除句中冒號、分號與 `(50 = equal)` 類生硬括號，保留所有數據、引用與非母語研究者的清楚表達。
+用 Michelin 改寫這段英文論文摘要。刪掉空泛鋪陳和缺乏證據的評語。逐項保留比較條件、數值、單位、變化方向、研究限制與引用。術語和清楚的原句請保留，缺少的資料另列在稿外。
 ```
 
 ```text
@@ -139,6 +140,33 @@ python3 scripts/michelin_lint.py draft.md --output /tmp/lint-report.json \
 若改稿把「每日最多 3 GB」寫成「每日 3 GB」，報告會把 `F01.required` 置頂列出，並同時在摘要呈現已核對通過與缺少的必留字串。判定採全檔字面比對（區分大小寫與空白，容許 CRLF/LF 換行差異）；字串出現也可能被否定或放錯上下文，仍要讀回原句確認。
 
 請把 `--output` 指向與原稿分開的報告檔。輸出若指回任一輸入檔（含 symlink / hardlink），工具會在寫入前以狀態碼 2 停止。
+
+### 英文論文改稿
+
+讀引言時，先停在作者提出解法的前一句。讀者能否說出誰遇到什麼障礙、各種做法各漏了什麼，以及這個任務還有哪件事不確定？其他任務已採用的做法，要把問題限於本文的情境。若缺少比較或證據，請在稿外提出。
+
+把草稿和能提供的表格、實驗筆記一起交給 Michelin。用[主張強度指南](references/claim-calibration.md)分開檢查已知結果和解釋，再讀[七篇論文實例與社群來源](references/claim-sources.md)。
+
+> 請依筆記改稿。把實際量到的差異寫清楚，保留相反結果與必要限制。原因只是假說時，請標明是哪個解釋尚未驗證。刪除重複的自我辯護。資料不足時，把問題留在稿外。
+
+`C01.en.gap_scope` 提醒核對問題的任務範圍，`C04.en.time_window` 提醒確認何時必須完成。`C07.en.participle_tail` 也會標出句尾的 motivating。這些提示不能判定文獻是否已解答問題。參見[引言改稿與匿名核對](sims/report-2027-01-02-4.md)。
+
+`--academic` 的三種主張提示分別檢查推論過強（`C02.en.overclaim`）、重複限定（`C02.en.hedge_stack`）和過度撤回結論（`C02.en.defensive_scope`）。先核對原始證據，再決定是否改動。參見 [Sims 實測](sims/report-2027-01-02-3.md)。
+
+一般文字模式也會提示英文的 `C07.en.and_chain`、`C09.en.action_stack` 和中文的 `C11.zh.image_stack`。第一次看到提示時，先讀前後句。英文要看不同動作是否有不同主語，推測是否被寫成了事實。中文要看意象和現場怎麼相通，詳見[中文對照例](references/copy-zh-TW.md)。這些低強度提示不會自動改稿，也不能替意象打分。
+
+目錄掃描支援 `.tex`、`.txt`、`.md`、`.markdown`、`.rst` 和 `--help` 列出的網頁格式。其他 UTF-8 文字檔如 `revision.out` 請直接指定檔案。若要鎖定數值順序，可以保留整個片語。
+
+```bash
+python3 scripts/michelin_lint.py manuscript/ --academic --locale en --alias 'SeqScore' 'sequence score'
+python3 scripts/michelin_lint.py revision.out --academic --locale en --require 'from 42 ms to 37 ms'
+```
+
+`--academic` 額外檢查英文論文的空泛背景、比較對象、證據強度、連續轉折詞、連續三句同樣開頭、反覆使用 therefore 或逗號加 which、句尾分詞、名詞化和破折號。提示需要讀回上下文。沒有硬性的句長、第一人稱或被動語態配額。
+
+`--alias 別名 標準詞` 可重複指定，按大小寫和完整詞組搜尋文字，保留原稿。先確認為同一概念，再檢查摘要、正文、圖說與附錄。工具不能識別所有 LaTeX 巨集，也看不到圖檔中的標籤。首次定義、圖表內容、量尺、數據方向和引用是否支持原句需另外核對。
+
+若分開檢查 `42 ms` 和 `37 ms`，兩者對調仍會通過。請讀回原句，確認指標、方向與比較組。`C01.en.empty_framing` 和 `C07.en.empty_summary` 會提示常見的空泛開場與結尾。即使零提示，仍要看首尾句是否提供證據、必要轉折或研究限制。統計學的 `leverage` 等專業術語應保留。詳見[學術英文指南](references/academic-en.md)。
 
 ## 建立品牌聲音檔（Voice Profile）
 
@@ -209,7 +237,10 @@ michelin/
 │   ├── taxonomy.md
 │   ├── copy-zh-TW.md
 │   ├── copy-en.md
+│   ├── economist-reading.md
 │   ├── academic-en.md
+│   ├── claim-calibration.md
+│   ├── claim-sources.md
 │   ├── design.md
 │   ├── voice-and-brief.md
 │   ├── validation.md

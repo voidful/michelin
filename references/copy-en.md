@@ -15,6 +15,8 @@ The goal is authored, context-specific English. The goal is not to make every te
 
 ## High-impact patterns
 
+The examples assume the stated editorial notes are available. Use only the facts in the actual brief.
+
 ### Ceremonial openings
 
 Avoid openings that announce relevance instead of showing it:
@@ -25,7 +27,7 @@ Avoid openings that announce relevance instead of showing it:
 - Let us explore
 - Here is what you need to know
 
-Start with the event, constraint, decision, scene, or evidence.
+Give readers enough context to understand the event, constraint, decision, scene or evidence.
 
 ### Generic transformation language
 
@@ -35,7 +37,7 @@ Before:
 
 > Our cutting-edge platform empowers teams to unlock seamless collaboration.
 
-After:
+The product brief confirms what stays attached to a thread.
 
 > Put a decision in the thread. The owner, deadline, and open questions stay attached to it.
 
@@ -45,7 +47,7 @@ Before:
 
 > The problem is not a lack of data. It is a lack of clarity.
 
-After:
+The audit documents five competing definitions.
 
 > Five dashboards use different definitions of an active account.
 
@@ -57,17 +59,15 @@ Before:
 
 > Studies show that users prefer intuitive experiences.
 
-After with a source:
+If the June study recorded search behavior, report that behavior. It cannot establish preference.
 
 > In the June usability study, 9 of 12 participants searched before opening a category.
 
-After without a source:
-
-> We are placing search first in this version. The decision still needs usability testing.
+If no source is available, flag the missing study outside the draft. Do not substitute a product decision or claim about users.
 
 ### Tricolon habit
 
-A three-item list is useful when the content has three parts. It becomes a tell when every claim arrives in threes. Let the information determine the count.
+A three-item list is useful when the content has three parts. Check repeated triples for filler or an omitted fourth item. Let the information determine the count.
 
 ### Metronomic rhythm
 
@@ -77,18 +77,34 @@ Do not vary sentence length by adding random fragments. Vary the unit of thought
 
 Avoid ending every section with a slogan, universal lesson, or restated thesis. End on a result, limitation, action, image, quotation, or unresolved tradeoff when appropriate.
 
-### Punctuation and parenthetical discipline
+### What does the join mean?
 
-Community audits on X and Threads, alongside empirical studies of LLM writing, show that punctuation habits quickly make English prose feel synthetic:
+Read a long run of “and” aloud. Mark where the subject, population, time window or kind of evidence changes. Distinguish actions performed together, events in sequence and explanations. A new sentence can give a result room to stand alone. Carry over the shared condition if splitting would broaden a claim. Never infer causation or chronology from a conjunction.
 
-- **Mid-sentence colons (`:`)**: Avoid using colons as punchy restatement shortcuts (`The problem: nobody checks edge cases.`, `Key finding: latency doubled.`). Write a normal sentence with a verb instead. Keep colons for vertical list lead-ins after a complete sentence, ratios, or formal labels.
-- **Prose semicolons (`;`)**: Avoid joining ordinary clauses with semicolons. Split into two sentences with a period, or use `and`, `but`, or `while`. Keep semicolons for multi-author citations `(A, 2020; B, 2021)` and lists whose items contain internal commas.
-- **Awkward parentheses `()` and shorthand glosses**: Do not insert compressed key-value glosses such as `(50 = equal)` or `(1 = poor, 5 = excellent)` or stack side-comments inside parentheses. State scales and explanations in plain prose (`where 50 indicates parity`, `on a 1-to-5 scale`). Reserve parentheses for citations, first-use acronyms, exact statistics like `(p < 0.01)`, and table or figure pointers.
-- **Em dashes (`—`)**: Avoid using em dashes for dramatic mid-sentence asides in every paragraph. Prefer commas, periods, or cleaner clause order.
+> Draft. The island ferry ran twice a day and foot traffic at the dock rose in June and the warmer weather may explain the rise and we have no temperature records for the island.
+>
+> Revision. The island ferry ran twice a day. Foot traffic at the dock rose in June. Warmer weather may explain the rise, but we have no temperature records for the island.
 
-### Academic and research papers (pre-GPT-4 conventions)
+Keep coordinated pairs and real lists. Test each item for a distinct job. In “not only X but also Y”, check whether Y adds a result. In a correction, name the mistaken reading the negative clause rules out. Keep a negation that changes the endpoint, denominator, attribution or scope. Cut a rebuttal to an objection nobody made. Give conflicting evidence its actual weight.
 
-For ACL, NAACL, EMNLP, ICML, ICLR, NeurIPS, and journal prose, follow pre-2023 scholarly conventions: open directly with the technical problem, use plain verbs (`compute`, `measure`, `train`, `evaluate`), avoid post-2023 excess style words (`delve`, `underscore`, `intricate`, `meticulous`, `pivotal`, `showcase`, `tapestry`), and place evidence-backed limitations in a dedicated Limitations section instead of adding defensive hedges to every sentence. See [references/academic-en.md](academic-en.md) for section-by-section conventions, before/after examples, and a prompting checklist.
+### When an action disappears
+
+Read “the implementation of … the evaluation of …” as actions. Who did each? If the notes say operators installed the patch and auditors tested it, name both. If the record only confirms installation, do not assign it to anyone. Keep a technical noun that names a method, observable, intervention or field. Word length, rarity and Latin endings never settle the choice. A “tapestry” may be a textile.
+
+### Punctuation and quotations
+
+Punctuation patterns vary across models and genres. The [reading notes](economist-reading.md) separate public excerpts from editorial decisions.
+
+- In general prose, keep a semicolon that connects two closely related claims, a colon that introduces a useful explanation or a dash that carries a speaker's timing. If a label hides the action, write a sentence with a verb. Never automatically replace punctuation with “and”.
+- A short sentence works when its subject and scope are clear. Keep a long one when it holds a necessary condition together with its result.
+- Unpack cryptic scales such as “(50 = equal)” only when the definition is known. Preserve citations, statistics and complex lists. The paper guide has a specific house style for running manuscript prose.
+- Preserve direct quotations and their attribution. Keep paraphrases distinct from direct speech. If an expert opinion needs support, request the source outside the draft. Never invent a voice, quote, personal detail or reference to liven up a passage.
+
+### Academic and research papers
+
+Use the [claim calibration guide](claim-calibration.md) to check for overstatement and excessive caution. State a verified observation directly and put uncertainty on the inference that needs it.
+
+Apply the [18 academic editing checks](academic-en.md) before changing the prose. An introduction can start with concrete background that establishes who is affected and why. Explain what existing approaches miss, then state the open question at the scale the evidence supports. Keep a proposal distinct from a study of existing work. Technical terms such as statistical leverage, a necessary limitation or a meaningful passive can be the clearest choice. Never use invented specifics to replace a generic sentence. Examples here illustrate possible writing contexts and supply no evidence for a paper.
 
 ## Active voice without dogma
 
@@ -124,7 +140,7 @@ Do not define voice by a list of signature phrases. Repeated catchphrases turn a
 - Does every claim have an actor, evidence, or explicit status as judgment?
 - Did the revision change facts, certainty, or responsibility?
 - Are the opening and ending doing content work?
-- Did you remove mid-sentence colons, prose semicolons, em-dash clutter, and awkward `(50 = equal)` parenthetical glosses?
+- Does each join make the relation clear? Did you preserve the genre, quotes, statistics and real distinctions?
 - Do paragraphs differ because their functions differ?
 - Is the voice appropriate for this publication and audience?
 - Did any local rewrite create a new cliché elsewhere?

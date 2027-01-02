@@ -1,10 +1,10 @@
 ---
 name: michelin
-description: Audit, rewrite, redesign, and validate Traditional Chinese for Taiwan and English copy or visual design so the result feels specific, intentional, and authored rather than templated. Use for 去 AI 味, 說人話, 台灣用語, anti-slop, natural copy, design critique, redesign, voice calibration, or blind human-versus-AI validation. Diagnose the AI-flavor cues first, preserve facts and constraints, revise only the failed families, then run an independent validation loop.
+description: Audit, rewrite, redesign, and validate Traditional Chinese for Taiwan and English copy or visual design. Use for 去 AI 味, 說人話, 台灣用語, 中文比喻生硬, English academic editing, 英文論文潤稿, research gaps, 防禦性寫作, overclaiming, excessive hedging, anti-slop, natural copy, design critique, redesign, voice calibration, or blind human-versus-AI validation. Diagnose specific issues, preserve facts and constraints, calibrate claims to evidence, revise only the affected passages, then validate independently.
 license: MIT
 compatibility: Works with skill-compatible agents that can read Markdown. Optional Python scripts use only the standard library.
 metadata:
-  version: "0.3.1"
+  version: "0.4.3"
   languages: "zh-TW,en"
   modalities: "copy,visual-design,mixed"
 ---
@@ -19,10 +19,10 @@ Michelin 處理的是模板感、表演感、預設美學與語域漂移。它�
 
 > Full English docs: [README.en.md](README.en.md) · English copy guide: [references/copy-en.md](references/copy-en.md) · Blind validator prompt: [templates/validator-prompt.en.md](templates/validator-prompt.en.md) · Taxonomy codes: [references/taxonomy.md](references/taxonomy.md)
 
-- **Modes**: `audit` (diagnose 1–5 high-impact issues only, no rewrite), `revise` (diagnose then targeted edit), `create` (brief + anti-defaults first), `calibrate` (build [templates/voice-profile.yaml](templates/voice-profile.yaml) or [templates/design-brief.yaml](templates/design-brief.yaml) from real samples), `validate` (independent blinded A/B evaluation).
+- **Modes**: `audit` (report up to five supported issues, no rewrite. For diagnosis alone, omit recommendations), `revise` (diagnose then targeted edit), `create` (brief + anti-defaults first), `calibrate` (build [templates/voice-profile.yaml](templates/voice-profile.yaml) or [templates/design-brief.yaml](templates/design-brief.yaml) from real samples), `validate` (independent blinded A/B evaluation).
 - **Workflow**: 1) Brief read → 2) Lock protected spans (numbers, prices, limits, code, terms, attribution) → 3) Diagnose observable cues (never just "sounds like AI") → 4) Revise only failed families in order (structure/task → actor/evidence → tone/hierarchy → sentence/component → wording/tokens); if the draft lacks concrete facts, flag what is missing instead of inventing details → 5) Locale calibration (`zh-TW` or `en`; preserve clear non-native English and legitimate sales-page CTAs) → 6) Fidelity gate → 7) Light residual audit → 8) Optional independent blind validation (never self-judge in the same context).
 - **Delivery statuses**: `audit only` | `delivery pass / validation not run` | `pilot pass` | `benchmark pass` | `unresolved`.
-- **Output contract (`revise`/`create`)**: Diagnosis summary (<=5) → Single recommended version → Status label → Decision list of choices made on the user's behalf (`1 Audience: a ... (chosen) / b ...`, omit if none or user asked for final copy only). Never help evade academic/recruitment detectors or fabricate human authorship.
+- **Output contract (`revise`/`create`)**: For paper edits put the revision first, followed by changes and author queries. Otherwise use this order. Diagnosis summary (<=5) → Single recommended version → Status label → Decision list of choices made on the user's behalf (`1 Audience: a ... (chosen) / b ...`, omit if none or user asked for final copy only). Never help evade academic/recruitment detectors or fabricate human authorship.
 
 ## 交付門檻與狀態
 
@@ -49,11 +49,13 @@ Michelin 處理的是模板感、表演感、預設美學與語域漂移。它�
 
 先判斷模式，再開始工作：
 
-- `audit`：只定位 AI 味，不改稿。
+- `audit`：只定位具體問題，不改稿。明說「只診斷」或「只列問題」時，報告原詞、位置和影響後就停。
 - `revise`：先診斷，再改寫或重設計。
 - `create`：從零生成，但仍先建立 brief 與反預設條件。
 - `calibrate`：從真實樣本建立 voice profile 或 design profile。
 - `validate`：執行匿名盲測與品質門檻。
+
+論文的 audit、revise、create 先讀[學術寫作 18 條](references/academic-en.md)及[主張強度指南](references/claim-calibration.md)。先完成 11 條內容檢查，再用 7 條句子規則。引言先交代誰碰到什麼障礙，再用現有方法各自的限制，說清楚這個任務還有哪些問題沒解決。已做的選擇和實測差異直接寫。原因、外推與因果各自查證。保留會改變結論的限制，刪除重複的自我辯護。改稿以作者提供的證據與明確更正為準。
 
 再判斷媒介：`copy`、`visual-design` 或 `mixed`。
 
@@ -81,7 +83,7 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 
 改動前先保護：
 
-- 事實、數字、日期、版本、價格與衡量指標
+- 事實、數字、日期、版本、價格與衡量指標。論文中的文字數量與單位也按原樣保留
 - 人名、組織名、引用、來源與責任歸屬
 - 指令、路徑、程式碼、介面名稱、錯誤訊息與專業術語
 - 法律、醫療、財務與安全聲明
@@ -100,10 +102,10 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 - `問題族`：從下方 taxonomy 選擇
 - `證據`：實際詞語、結構或視覺決策
 - `影響`：為何破壞可信度、清楚度或辨識度
-- `動作`：刪除、具體化、換主語、重排、降調、建立層級或保留
+- `動作`（只診斷時省略）：刪除、具體化、換主語、重排、校準主張強度、建立層級或保留
 - `嚴重度`：`major / moderate / minor`
 
-只列最重要的 1 至 5 個問題。先抓模式，再看詞表。
+只列最重要的 1 至 5 個問題。先抓模式，再看詞表。原文已清楚時，說明無需修改，原樣保留，不為湊數而改。
 
 #### 文案問題族
 
@@ -115,7 +117,7 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 6. 虛假主語、被動遮責任與抽象名詞堆疊
 7. 商業黑話、AI 高頻詞與同義詞輪替
 8. 翻譯腔、地區用語錯置與中英語域混搭
-9. 假個性、假經歷、刻意金句與過量第一人稱
+9. 假個性、假經歷、刻意金句、無來由的比喻與替讀者決定情緒
 10. Markdown 過度格式化、標題過密與卡片式寫作
 
 #### 設計問題族
@@ -178,18 +180,23 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 - 避免把中國大陸慣用語直接套進台灣文本，例如：軟件、硬件、服務器、默認、視頻、在線、信息化、通過某方法來完成。依語境改成台灣常用表達。
 - 不要為了「台味」亂塞語助詞、網路梗、注音或過度口語。
 
-詳見 [references/copy-zh-TW.md](references/copy-zh-TW.md)。
+遇到「比喻生硬」「用力過猛」「沒有生命力」等回饋，先讀[中文文案的譬喻對照](references/copy-zh-TW.md)。連前後文找出在寫什麼、借了什麼形象、哪個細節讓兩者相通。試拿掉它，說出會損失的感受或視角。保留有作用的陌生寫法，點出哪個詞讓畫面跳掉或擅自替讀者下結論。只修失去依據的部分。缺少上下文時保留歧義，不杜撰細節。
 
-#### English & Academic Writing
+#### English & academic writing
 
-- Prefer direct subjects, concrete verbs (`compute`, `measure`, `compare`, `train`), specific evidence, and varied but controlled rhythm.
-- Remove ceremonial openings (`In recent years, rapid advancements...`), generic significance claims, vague attribution, false reversals, tricolon habits, conclusion templates, and post-2023 excess academic vocabulary (`delve`, `underscore`, `intricate`, `meticulous`, `pivotal`, `showcase`, `tapestry`, `plays a vital/crucial role`).
-- **Punctuation & parenthetical discipline**: Do not use mid-sentence colons (`:`) as restatement shortcuts (`The problem: ...`), avoid stitching prose clauses with semicolons (`;`), avoid em-dash (`—`) clutter, and never insert awkward parenthetical shorthand glosses like `(50 = equal)` or `(1 = low, 5 = high)`. Write scales and explanations in plain prose, and reserve `()` in papers for citations, first-use acronyms, exact statistics like `(p < 0.01)`, and figure/table references.
-- **Pre-GPT-4 conference style (ACL / NAACL / EMNLP / ICML / ICLR / NeurIPS)**: Open directly with the problem, keep abstracts concrete and quantitative, put evidence-grounded limits in a dedicated Limitations section rather than adding defensive hedges to every sentence, and preserve clear non-native scholarly English.
-- **Academic revision discipline**: Apply an Area Chair lens before polishing prose (cut inflated claims and empty evaluative summaries first without altering facts), never do blind synonym swapping on fixed domain terms, verify every citation and figure/table number against the text, and read aloud to delete "too-smooth, zero-information" sentences.
-- Match the genre. Legal, academic, technical, product, editorial, and conversational English need different levels of compression and personality. Do not add slang, contractions, fragments, profanity, anecdotes, or first-person claims unless the voice and setting support them.
-
-See [references/copy-en.md](references/copy-en.md) and [references/academic-en.md](references/academic-en.md).
+- Match the genre and author's register. Use specific subjects, plain verbs and evidence. Cut empty framing and inflated praise. Preserve clear non-native writing. Never infer authorship from style.
+- In a long chain of “and”, locate changes of actor, condition or evidence. Split where the reader could confuse a result with its explanation. Restore verbs behind layers of nouns when the record supports the actors. Keep real contrasts, coordinated terms, true lists and quotations. Word length, punctuation and novelty alone never justify an edit.
+- **For papers, read [the 18 academic editing checks](references/academic-en.md) before diagnosing.** At each sentence, ask what a reader knows so far. Check standalone abstracts and captions separately. Apply the eleven content checks before the seven sentence checks. An explicit author correction takes precedence over an inferred preference.
+- Establish an evidence record and a canonical term per concept. Define first uses. Check every available occurrence in text, headings, tables, captions, figure labels and appendices. Preserve equations and citation keys. Flag missing assets. Confirm aliases before standardizing them.
+- Name both sides of a comparison, the measured event, controls, scope, denominator, ordered values and units. Distinguish percentage points from percent change. Retain unsupported or contextless numbers in the evidence record and flag them. Only move a number out of the abstract when it remains traceable in the body and retention constraints allow it.
+- Identify whether the authors propose a task, method or dataset, investigate an existing one or report a finding. Keep “we propose” when justified. Match the contribution across sections. Explain a documented choice before the method when it aids comprehension. Captions name the display, its contents and how to read it. Move interpretation to the body.
+- **Introductions.** Give the setting, obstacle and consequence for a named actor. For each relevant approach, identify its documented limitation. Connect those limitations to the specific open question in the target task. Check if other settings already use the proposed practice. A question alone cannot establish a field-wide gap. If evidence is missing, ask outside the draft. Keep a clear question when the preceding text already motivates it.
+- Distinguish when an event occurs, what counts as success and when the window closes. Replace a vague deadline with the documented boundary. Give a trailing motivation or consequence its own subject and keep its modality.
+- Reverse-outline paragraphs and read the first and last sentences even when lint is silent. Review repeated openings, stacked connectors, “therefore”, supplementary “which” clauses and trailing participles. Preserve meaningful logic and technical uses. In running paper prose avoid em dashes, clause-joining colons and semicolons, and compressed parentheticals. Keep formal notation, citations, statistics and panel labels.
+- Apply [claim calibration](references/claim-calibration.md) clause by clause. Write verified actions, measurements and proved statements directly within their conditions. Separate interpretation from observation. Narrow overclaims to the supported comparison. Restore results buried under defensive language. Never hedge an entire paragraph to repair one speculative clause.
+- Remove a hedge only if the uncertainty and meaning survive. Retain exceptions, relevant limitations and the author's judgment. Report estimates and intervals without turning inconclusive evidence into equivalence. Never supply missing mechanisms, causal claims, significance, data, releases or citations. Verify bibliographic identity and passage support separately. Mark unavailable sources as unverified outside the paper.
+- Protect the draft and keep the edit history. Check the target venue's current disclosure requirements when relevant. A style check cannot establish compliance.
+- For other English genres, follow [the English copy guide](references/copy-en.md). Do not apply manuscript conventions to a product interface or conversational copy.
 
 ### 6. Fidelity gate
 
@@ -198,6 +205,7 @@ See [references/copy-en.md](references/copy-en.md) and [references/academic-en.m
 - 每個 protected span 是否仍可追溯
 - 是否新增原文沒有的事實、承諾、案例或證據
 - 是否刪掉關鍵限制、風險或責任主體
+- 論文修稿有沒有把推論寫成事實，或反過來把已知結果寫成猜測
 - 語域與品牌聲音是否一致
 - 設計是否仍完成原本任務
 - 無障礙、響應式、可讀性與平台規則是否通過
@@ -261,8 +269,10 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 
 ## 輔助工具
 
-- `python3 scripts/michelin_lint.py <file|dir|->`：找出文字與 HTML/CSS/TSX 的常見模板訊號（支援多檔、目錄、`-` stdin、`--ignore`、`--list-rules`、`--lang zh-TW|en`）。Lint 不是 AI 身分證明；exit code 1 代表命中 `--fail-on` 門檻（預設 `major`），不是程式崩潰。
-- 每個不可改動的字串可加一次 `--require`，含 `$`（例如價格）時在 bash 務必用單引號：`--require 'NT$299' --require '每日最多 3 GB'`。逐字比對後仍須核對上下文。報告、題目及答案請與原稿分開存放。
+- 英文論文可用 `python3 scripts/michelin_lint.py paper.tex --academic`。已確認別名時加 `--alias 'SeqScore' 'sequence score'`，可重複指定。只提示位置，不自動改名。
+
+- `python3 scripts/michelin_lint.py <file|dir|->`：找出文字與 HTML/CSS/TSX 的常見模板訊號（支援多檔、目錄、`-` stdin、`--ignore`、`--list-rules`、`--lang zh-TW|en`）。目錄掃描的副檔名見 `--help`，其他 UTF-8 文字檔如 `.out` 請直接指定檔名。Lint 不是 AI 身分證明；exit code 1 代表命中 `--fail-on` 門檻（預設 `major`），不是程式崩潰。
+- 每個不可改動的字串可加一次 `--require`，含 `$`（例如價格）時在 bash 務必用單引號：`--require 'NT$299' --require '每日最多 3 GB'`。英文結果若須保留變化方向，鎖定整段，例如 `--require 'from 42 ms to 37 ms'`。個別數字存在無法排除前後對調，仍須核對指標、比較組與上下文。報告、題目及答案請與原稿分開存放。
 - `python3 scripts/blind_eval.py prepare ...`：匿名、亂序 A/B 題目（`--seed` 選填）。
 - `python3 scripts/blind_eval.py score ...`：計算 origin、品質、保真與通過條件（可加 `--lang zh-TW` 輸出繁中報告）。
 
@@ -270,9 +280,11 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 
 ### `audit`
 
-輸出 1 至 5 個高影響問題。每項包含位置、問題族、證據、影響與建議動作。不要偷偷附上全文重寫。
+若沒有具體問題，明說無需修改。否則輸出 1 至 5 個高影響問題。每項列位置、問題族、證據、影響與嚴重度。一般檢查可附建議動作。若讀者明確只要診斷或原因，省略動作及所有刪改或保留建議。不要附替代稿。
 
 ### `revise` 或 `create`
+
+論文改稿預設先給一份完成稿，再列簡短修改理由、缺少的證據及待作者確認事項。驗證狀態與代決事項留在稿外。使用者指定格式時依其要求。其他情境沿用下列順序。
 
 預設輸出：
 
@@ -313,7 +325,9 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 - [AI 味 taxonomy](references/taxonomy.md)
 - [台灣繁體中文](references/copy-zh-TW.md)
 - [English copy](references/copy-en.md)
-- [Academic English（pre-GPT-4 論文慣例）](references/academic-en.md)
+- [《經濟學人》公開引文、讀書筆記與譬喻研究](references/economist-reading.md)
+- [Academic English（論文編修 18 條）](references/academic-en.md)
+- [Claim calibration（主張強度）](references/claim-calibration.md) · [論文與社群查讀紀錄](references/claim-sources.md)
 - [設計與前端](references/design.md)
 - [Voice 與 brief](references/voice-and-brief.md)
 - [Validation protocol](references/validation.md)

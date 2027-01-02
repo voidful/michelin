@@ -7,7 +7,8 @@
 It supports:
 
 - English and Traditional Chinese (Taiwan) copywriting, including technical docs and academic papers
-- Pre-GPT-4 (2017–2022) ACL / NAACL / EMNLP / ICML / ICLR / NeurIPS paper conventions and English punctuation discipline (`:`, `;`, `()`, `—`) — see [references/academic-en.md](references/academic-en.md)
+- [English sentence structure](references/copy-en.md) and [Chinese figurative language](references/copy-zh-TW.md) with [sources and examples in Chinese](references/economist-reading.md)
+- [18 academic editing checks](references/academic-en.md) cover eleven content checks and seven sentence checks
 - Visual and frontend design critique for websites, product UI, dashboards, forms, docs, and slides
 - Auditing, targeted rewriting, and redesigning existing drafts
 - Building brand voice and design profiles from real samples (`templates/voice-profile.yaml`, `templates/design-brief.yaml`)
@@ -78,7 +79,7 @@ Use michelin to revise this release note. Keep the technical tone and preserve `
 ```
 
 ```text
-Use michelin with references/academic-en.md to revise this ACL/ICLR abstract. Match pre-GPT-4 paper style, remove mid-sentence colons, prose semicolons, and shorthand glosses like `(50 = equal)`, and keep all numbers, citations, and fixed terms verbatim.
+Use Michelin to revise this research abstract. Cut generic framing and unsupported praise. Preserve each result with its condition, units, direction, uncertainty and citations. Keep technical terms and clear sentences. List any missing evidence outside the abstract.
 ```
 
 ```text
@@ -125,6 +126,33 @@ Key behaviors:
 - **Inline suppression & `--ignore`**: Add `michelin-ignore` or `michelin-ignore: D04.web.nested_cards` in a comment on the same or preceding line. Unknown `--ignore` rule names emit a warning on stderr.
 - **Report language**: `--lang auto|en|zh-TW` controls report labels (`auto` uses `zh-TW` for `zh-TW`/`bilingual` files and `en` for `en` files; pass `--lang en` for English labels on bilingual docs).
 - **Voice/design YAML templates**: `templates/voice-profile.yaml` and `templates/design-brief.yaml` are consumed by AI agents in `calibrate`/`revise`/`create` modes; `michelin_lint.py` does not load YAML config files automatically.
+
+### Editing a paper
+
+Read the introduction up to the proposed solution. Can the reader say who is affected, what each approach misses and which decision remains open in this task? Keep the scope local when other tasks already use the practice. Request missing evidence outside the manuscript.
+
+Include the table or author notes where available. Use the [claim calibration guide](references/claim-calibration.md) to check what is known and where uncertainty begins. The [reading notes](references/claim-sources.md) trace these distinctions to seven pre-GPT-4 papers.
+
+> State the observed comparison directly. Keep reversals and necessary limitations. Distinguish an untested explanation from a recorded result. Remove redundant disclaimers and list evidence gaps outside the draft.
+
+Review `C01.en.gap_scope` against the preceding account of existing approaches. Check `C04.en.time_window` against the actual deadline. `C07.en.participle_tail` also covers trailing “motivating” clauses. These cues cannot establish a gap in the literature. See the [introduction retest](sims/report-2027-01-02-4.md).
+
+`--academic` flags possible overclaims (`C02.en.overclaim`), stacked qualifiers (`C02.en.hedge_stack`) and blanket disclaimers (`C02.en.defensive_scope`). Each needs a reading of the evidence. See the [Sims retest](sims/report-2027-01-02-3.md).
+
+Ordinary text checks include `C07.en.and_chain`, `C09.en.action_stack` and `C11.zh.image_stack`. Inspect changes of subject, scope or certainty. For Chinese imagery, read the scene before deciding what a literal paraphrase would lose. These minor prompts cannot assess literary quality. General punctuation guidance is separate from paper house style.
+
+Directory scans include `.tex`, `.txt`, `.md`, `.markdown`, `.rst` and the web formats listed by `--help`. Pass other UTF-8 files such as `revision.out` directly. Use a complete phrase to guard an ordered change.
+
+```bash
+python3 scripts/michelin_lint.py manuscript/ --academic --locale en --alias 'SeqScore' 'sequence score'
+python3 scripts/michelin_lint.py revision.out --academic --locale en --require 'from 42 ms to 37 ms'
+```
+
+`--academic` adds English text prompts for generic settings, preference comparisons, claim strength, consecutive transitions, three identical sentence openings, repeated “therefore” or “, which”, trailing commentary, nominalizations and em dashes. Assess each in context. Parallel steps and precise passives can be useful.
+
+Repeat `--alias VARIANT CANONICAL` for confirmed variants. It searches text for exact, case-sensitive terms without changing them. Inspect first definitions, figures, units and citations yourself. The linter cannot parse every LaTeX macro, read text embedded in graphics or establish support from the original papers.
+
+Separate checks for `42 ms` and `37 ms` pass even if the endpoints are reversed. Read the result with its metric and comparison groups. The English text rules `C01.en.empty_framing` and `C07.en.empty_summary` flag common phrases. Even with no findings, check whether the first and last sentences add evidence, a necessary transition or a limitation. Keep the statistical noun `leverage` when appropriate. See the [academic guide](references/academic-en.md).
 
 ## Blind A/B evaluation (`scripts/blind_eval.py`)
 
@@ -181,7 +209,10 @@ michelin/
 ├── references/
 │   ├── taxonomy.md              # Failure family codes (English quick table + zh-TW details)
 │   ├── copy-en.md               # English copy guidelines & examples
-│   ├── academic-en.md           # Pre-GPT-4 ACL/ICML/ICLR/NeurIPS conventions & punctuation rules
+│   ├── economist-reading.md     # Source limits and bilingual examples (zh-TW)
+│   ├── academic-en.md           # Content checks and sentence editing for academic papers
+│   ├── claim-calibration.md     # Observations, inferences and scope
+│   ├── claim-sources.md         # Annotated source passages and evidence limits
 │   ├── copy-zh-TW.md            # Taiwan Traditional Chinese guidelines
 │   ├── design.md                # Anti-slop UI/frontend guidelines
 │   ├── voice-and-brief.md       # Voice & design profile calibration

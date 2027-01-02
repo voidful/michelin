@@ -1,0 +1,10 @@
+{
+  "product": "Michelin 0.3.1",
+  "people": [
+    {"id":"U01","role":"語音研究生","goal":"幫我把這段英文論文改自然一點，去掉 AI 味。"},
+    {"id":"U02","role":"使用 LaTeX 的工程師","goal":"Use Michelin to edit this paragraph for my coauthors. Keep the technical content and any TeX intact."},
+    {"id":"U03","role":"跨領域合作者","goal":"Please use Michelin to make the prose less formulaic for an academic journal. My coauthors need to be able to trust the claims."},
+    {"id":"U04","role":"期刊文字編輯","goal":"匿名比較英文行文，另外核對資訊。"},
+    {"id":"U05","role":"負責核對結果的合作者","goal":"匿名比較英文行文，另外核對資訊。"}
+  ]
+}

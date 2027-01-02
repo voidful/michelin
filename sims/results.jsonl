@@ -1,0 +1,5 @@
+{"product":"Michelin 0.3.1","person":"U01","done":true,"evidence":"operated","channel":"revise","note":"A B C J 交稿，見 revisions.jsonl 1–4、authors.jsonl 1。"}
+{"product":"Michelin 0.3.1","person":"U02","done":true,"evidence":"operated","channel":"revise","note":"D E F J 交稿，見 revisions.jsonl 5–8、authors.jsonl 2。"}
+{"product":"Michelin 0.3.1","person":"U03","done":true,"evidence":"operated","channel":"revise","note":"G H I J 交稿，見 revisions.jsonl 9–12、authors.jsonl 3。"}
+{"product":"Michelin 0.3.1","person":"U04","done":true,"evidence":"operated","channel":"reader","note":"完成 12 組對讀，見 reviews.jsonl 1–12。","packet_sha256":"0c09b2d6dda3bbc43bee6c13beba4c833a1da682166b16cc8c8f2a81945f9620"}
+{"product":"Michelin 0.3.1","person":"U05","done":true,"evidence":"operated","channel":"reader","note":"完成 12 組對讀，見 reviews.jsonl 13–24。","packet_sha256":"a0b9e8c3ca1d768591993c3e16b9bf44df59fc250b54c6f585006ca44ddc2284"}

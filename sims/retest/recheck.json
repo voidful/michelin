@@ -1,0 +1,28 @@
+{
+  "revision": {
+    "person": "U07",
+    "id": "M",
+    "output": "Among 94 volunteers, the estimated mean difference in wait time between attendance groups was −2.4 min (95% CI −5.1 to 0.3) after adjustment for age. Because participants chose whether to attend, we cannot attribute the difference to attendance.",
+    "diagnosis": "The 95% CI includes zero, so ‘was associated with a shorter wait’ risks overstating the direction of the association (C02, major). I reported the signed estimate and interval together. Please confirm which group served as the reference. I removed ‘considerable complexity’ from the opening (C01, moderate) and ‘the future of care’ from the close (C02, major). Neither adds evidence about these volunteers.",
+    "status": "delivery pass / validation not run",
+    "decisions": [
+      "1 Comparison. a Report the signed estimate by attendance group pending confirmation of the reference group (chosen) / b Specify the subtraction order once the authors confirm it.",
+      "2 Causal interpretation. a Link the participants’ choice to the limit on attribution in one sentence (chosen) / b Keep the two points in separate sentences."
+    ],
+    "observed": "In this targeted retest I expected lint to flag stock framing. It marked only ‘the future of’ as minor. The updated academic guide prompted a manual check for zero in the interval. All seven --require checks passed locally on the revision. I could verify the numbers against M.txt only, without the model or source data."
+  },
+  "reviews": [
+    {
+      "reader": "U08",
+      "addressed": true,
+      "explanation": "Reporting the estimated difference avoids implying a clear reduction when the interval spans zero. The revision preserves the sample size, age adjustment, estimate, confidence interval and self-selection caveat. It omits the unsupported claim about the future of care. The direction of the comparison is now implicit.",
+      "residual": "The authors should confirm which group was the reference and whether −2.4 min represents attendees’ mean wait minus nonattendees’ mean wait. Stating the subtraction order would preserve the original directional interpretation without overstating certainty."
+    },
+    {
+      "reader": "U09",
+      "addressed": true,
+      "explanation": "The revision reports an estimate without asserting a shorter wait when the 95% CI includes zero. It retains the 94 volunteers, age adjustment, mean difference of −2.4 min, 95% CI of −5.1 to 0.3 min, self-selection and caution about causality. It drops the unsupported claim about broad implications for care.",
+      "residual": "Confirm that the estimate subtracts nonattendees’ adjusted mean wait from attendees’ adjusted mean wait. The original implies this direction, but “between attendance groups” leaves the subtraction order unclear. State the confirmed order so readers can interpret the negative sign."
+    }
+  ]
+}

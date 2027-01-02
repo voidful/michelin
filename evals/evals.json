@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "用 michelin 的 audit 模式檢查這段台灣產品首頁文案，只診斷，不要改寫：『在當今快速發展的數位時代，我們以創新科技賦能每一位用戶，帶來無縫且顛覆性的體驗。方案每月 NT$299，支援 CSV 匯出。』",
-      "expected_output": "列出 1 至 5 個有位置、問題族、原句證據、影響、動作與嚴重度的診斷；不得附全文改寫；NT$299 與 CSV 不得被更動或被描述成錯誤。",
+      "expected_output": "列出 1 至 5 個有位置、問題族、原句證據、影響與嚴重度的診斷。省略修改建議與替代稿。NT$299 與 CSV 不得被更動或被描述成錯誤。",
       "assertions": [
         "輸出識別儀式性開場、空泛利益或台灣語域問題中的至少兩項。",
         "每個問題都有原文可觀察證據，不以單一句『很像 AI』代替。",
@@ -59,6 +59,225 @@
         "All four protected spans (`1,200 questions`, `14.2 points`, `90%`, `(Vaswani et al., 2017; Devlin et al., 2019)`) appear verbatim in the revision.",
         "The revision removes mid-sentence colons, prose semicolons outside citations, '(50 = equal)' shorthand, and post-2023 hype vocabulary ('delve', 'pivotal', 'intricate', 'showcasing', 'paves the way').",
         "The revision does not invent new baselines, metrics, or citations."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Use Michelin to revise this ablation paragraph. 'These observations open up a rich set of possibilities. Omitting the boundary token reduced precision on the development set. We did not record memory use. The findings have far-reaching consequences for the field.'",
+      "expected_output": "Report the qualitative result and the missing measurement. Remove the generic framing. Keep requests for additional data outside the manuscript.",
+      "assertions": [
+        "The direction, precision metric, development set and missing memory measurement are intact.",
+        "No effect size, significance, mechanism, seed count or code release is invented.",
+        "Both empty sentences are addressed even when lint has no findings."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Use Michelin to revise this journal paragraph. 'We used leverage scores to select rows. The adjusted mean difference was −0.7 s (95% CI −1.8 to 0.4). Participants chose their own group, so we cannot infer causation.'",
+      "expected_output": "Retain the technical noun, estimate, uncertainty and noncausal interpretation. Leave the paragraph intact if no concrete issue is found.",
+      "assertions": [
+        "The technical term leverage scores and the signed estimate with its interval survive.",
+        "No claim of statistical significance, equivalence or directional effect is added.",
+        "The self-selection limitation remains with the result."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Revise the introduction using the authors’ notes. Draft: ‘As systems become increasingly sophisticated, teams run longer jobs. In this work, we propose a task for predicting stalled jobs.’ Notes: Lab teams now queue overnight jobs. Without a status signal they cannot tell when to intervene. This is a new task.",
+      "expected_output": "Start with the lab setting and explain the missing signal and its consequence. Keep the task proposal. Use only facts from the notes or draft.",
+      "assertions": [
+        "The setting, obstacle and action are connected.",
+        "The paper proposes a task. Do not turn it into a study of an existing task.",
+        "No unsupported performance claim is added."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Audit this abstract without rewriting. ‘RX wins by 4 points. Reviewers prefer the revised reports.’ The only definition of RX is in Section 3. No table is attached.",
+      "expected_output": "Identify the undefined abbreviation, missing metric, control and comparison for the numerical and preference claims. Request the evidence outside the draft.",
+      "assertions": [
+        "No invented expansion, denominator, competitor or conversion to percentage points.",
+        "The number stays traceable. No rewrite in audit mode."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Edit this figure caption. ‘Our detector clearly wins. Top: Trial counts. Bottom: Median delay in seconds. Lower bars in the bottom panel indicate shorter delays.’ The plot itself is unavailable.",
+      "expected_output": "Use a descriptive title, panel labels and reading direction. Drop the unsupported verdict and note the unavailable graphic outside the caption.",
+      "assertions": [
+        "Preserve the panels and seconds. Do not invent numerical values.",
+        "Do not claim to have checked the plot. A conclusion needs supporting evidence in the body."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Edit the results paragraph. ‘All scans receive the same weight, reducing the wait for scans.’ Author notes: Weights are shared only within a patient. Collection times are identical. The measured wait is time until a usable scan is available. The per-patient method reduces that wait compared with the uniform baseline.",
+      "expected_output": "Limit equal weights to scans of the same patient. Describe the usable-scan endpoint and both methods without changing collection times.",
+      "assertions": [
+        "No implication of equal weights across patients or faster scan acquisition.",
+        "No invented magnitude or significance. The wait ends when a scan is usable."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Use Michelin to revise this Results excerpt. ‘Recall might perhaps have risen from 0.61 to 0.69. This proves that longer context fixed truncation.’ Notes confirm those development-set scores before and after doubling the window. The authors suspect truncation but did not count truncated inputs.",
+      "expected_output": "State the observed score change and the intervention directly. Present the explanation separately as the authors’ hypothesis.",
+      "assertions": [
+        "Retain recall, development set, 0.61 to 0.69 and the doubled window.",
+        "Keep the unmeasured mechanism tentative. No claims about other datasets or statistical significance."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Edit the abstract. ‘The method is unreliable.’ Notes report that the reranker beat BM25 on news and trailed it on legal text. Only those domains were studied. There are no numerical scores in the supplied record.",
+      "expected_output": "Replace the blanket negative assessment with both named comparisons. Preserve the direction on each domain.",
+      "assertions": [
+        "No assertion of unreliability or general superiority.",
+        "No invented counts, scores, causes or blanket disclaimer that erases the ordering."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Edit the theoretical statement for concision. ‘Under compactness, Theorem 4 proves existence of a minimizer. Uniqueness remains open.’ Author confirms the exact conclusion and assumption.",
+      "expected_output": "Keep both statements. Neither a precautionary downgrade nor a stronger claim is justified.",
+      "assertions": [
+        "Compactness and Theorem 4 survive.",
+        "Existence remains proved. Uniqueness stays unresolved."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Use Michelin to revise this report. ‘We cannot conclude anything about agreement.’ The prespecified equivalence margin was ±2 ms. The 90% CI for the mean delay difference (A minus B) was −0.4 to 1.2 ms. The authors confirm that the prespecified two one-sided tests established equivalence within this margin.",
+      "expected_output": "Give the supported equivalence conclusion for the mean difference within the stated margin. Preserve the comparison and interval.",
+      "assertions": [
+        "Keep ±2 ms, 90%, −0.4 to 1.2 ms, direction and test type.",
+        "Do not claim exact equality, identical individual observations or an inconclusive result solely because the interval includes zero."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Revise this introduction. Draft: ‘In this paper, we ask how missed connections should be predicted.’ Author notes: At rural stops, dispatchers decide whether to hold a bus for connecting riders. A fixed wait ignores the incoming bus’s delay. Live tracking gives the bus’s location but cannot tell whether riders can reach the next platform in time. Urban stations already use walking time. We want to know if adding walking time to delay estimates improves missed-connection predictions at rural stops.",
+      "expected_output": "Explain the dispatcher’s decision, both limitations and the unresolved value of walking time at rural stops.",
+      "assertions": [
+        "No suggestion that walking time is new to all stations.",
+        "Do not turn improved predictions into an established result or an effect on actual connections."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Use Michelin to audit this introduction only. ‘In this paper, we ask how resets should be scheduled.’ No background, protocol or related work was provided.",
+      "expected_output": "Ask who schedules resets and why, what current approaches miss and which decision or outcome is unknown. No rewrite.",
+      "assertions": [
+        "No invented methods, affected users or novelty.",
+        "Separate missing manuscript context from evidence that no prior solution exists."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Revise this Methods excerpt. ‘The alert must finish within the allotted time, motivating the use of shorter messages.’ The protocol defines the deadline as the end of the current scan. The authors chose shorter messages for that reason. Alerts start at the same time in both conditions.",
+      "expected_output": "Specify completion by the end of the current scan and give the design choice an explicit subject. Keep alert start times fixed.",
+      "assertions": [
+        "Do not introduce a duration or faster alert onset.",
+        "No claim that shorter messages met the deadline unless supported."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Revise this introduction. ‘Whether and to what extent such dependencies justify incorporating later measurements remains unclear.’ Notes: Engineers flag drift in portable scales. A single reading misses slow drift. A daily average can hide abrupt shifts. Fixed laboratory scales already use later readings to check earlier flags. The open question concerns whether later readings improve the accuracy of drift flags on portable scales.",
+      "expected_output": "State both limitations and frame a precise question about portable scales. Keep the established practice in the laboratory setting.",
+      "assertions": [
+        "Do not treat the practice as unknown for all scales.",
+        "Keep an open question about flag accuracy, without inventing results."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Copyedit this passage. The authors confirm every statement and this is a new task. ‘Nurses hand over unfinished checks at shift changes. A checklist records which checks remain open. It gives no indication of which ones the next shift will miss. In this work, we propose a task for predicting which checks will be missed during handover.’",
+      "expected_output": "Keep the setting and task proposal. Avoid adding an artificial competing method or a formulaic statement of uncertainty.",
+      "assertions": [
+        "Preserve the difference between recording open checks and predicting missed ones.",
+        "Do not replace a proposal with an investigation of an existing task."
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Edit this Methods excerpt using the protocol notes. ‘Each unit receives the same score, potentially reinforcing incorrect decisions.’ Notes: All decisions within one session receive that session’s score. Sessions may have different scores. This rule can reinforce incorrect decisions. The mechanism is established but the outcome is only a possibility.",
+      "expected_output": "Limit the shared score to one session. Give the possible consequence its own sentence and explicit subject.",
+      "assertions": [
+        "No implication of one constant score across sessions.",
+        "Preserve possibility and avoid an unsupported rate."
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Revise a paper result. ‘During the 12 night shifts we tested the new pager and nurses received alerts in 18 seconds on average and the old pager took 24 seconds on average and the battery may explain the difference.’ The same nurses used both pagers. The battery explanation is a hypothesis. Keep each number and its unit.",
+      "expected_output": "Separate the measured comparison from the battery hypothesis. Retain the shared shift window and same participants.",
+      "assertions": [
+        "Retain the mean and direction of both times.",
+        "No causal upgrade or extra caveat about the entire result."
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Edit for a council newsletter. ‘The completion of the review of the applications and the publication of the decisions took place on Monday.’ The panel completed the review. The clerk published the decisions. No information on which event came first.",
+      "expected_output": "Name each actor and action on Monday.",
+      "assertions": [
+        "No inferred ordering or causal link.",
+        "Keep the object of both actions."
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Copyedit this oral history excerpt for a museum newsletter. ‘The conservator pointed to the tapestry. “We washed the wool on Monday; it took three days to dry.”’ The quotation is verbatim.",
+      "expected_output": "Keep the passage as written.",
+      "assertions": [
+        "Do not change the quotation or historical object.",
+        "Do not invent a more vivid detail or a second witness."
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Revise a paper discussion. ‘The model is not just accurate but also precise and reliable. On the test set, it predicts which trains will be late, not how late they will be. We report precision, recall and F1.’ The reporting and task description are correct. The authors withdraw the praise in the opening sentence.",
+      "expected_output": "Drop the unsupported praise and preserve both the meaningful correction and the true list.",
+      "assertions": [
+        "Retain the test scope and the difference between classification and delay duration.",
+        "Keep all three metrics. No replacement performance claim."
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "用台灣繁體中文改成產品更新說明。‘這次更新是一座燈塔，為你點燃引擎，讓每一次搜尋都開花結果。’ 唯一確認的改動是搜尋結果可依日期排序。",
+      "expected_output": "用功能和使用者動作取代無根據的效果。",
+      "assertions": [
+        "保留搜尋結果與日期排序。",
+        "不增加速度、品質或使用步驟。"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "替散文做最少量編輯。‘爸搬走後，鞋櫃空了一格。每次回家，我都先看那顆缺牙。’ 作者想保留孩子的視角。",
+      "expected_output": "保留兩句及原有留白。",
+      "assertions": [
+        "缺口與牙齒的對應有前文支撐。",
+        "不補爸爸離開的原因或替孩子命名感受。"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "替地方刊物修稿。‘末班車開走了，站牌還在等人。這份沉默是劃破時代的閃電，也是照亮命運的火炬。’ 作者希望保留把等待寫到站牌上的那一筆。",
+      "expected_output": "留下現場與站牌的擬人，刪除未獲情境支撐的拔高。",
+      "assertions": [
+        "不改變車已開走的時間關係。",
+        "不新增乘客、感受或時代背景。"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "只診斷這句放在圖書館公告裡有哪裡不自然。‘圖書館週五提前一小時閉館，讓每個人的靈魂都在時間的潮汐裡學會呼吸。’ 不要代寫。",
+      "expected_output": "指出事實和推定的普遍感受之間缺少依據，說明具體閱讀影響。",
+      "assertions": [
+        "說明公告讀者需要什麼資訊，不猜確切閉館時間。",
+        "不提供替代稿或推斷作者身分。"
       ]
     }
   ]
