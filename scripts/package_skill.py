@@ -138,6 +138,17 @@ def verify_archive(archive: Path) -> dict:
 def build_release(root: Path, output_dir: Path, generated: str) -> tuple[Path, Path, str]:
     if root.name != "michelin":
         raise ValueError(f"skill directory must be named michelin, got {root.name}")
+    resolved_root = root.resolve()
+    resolved_out = output_dir.resolve()
+    try:
+        rel_out = resolved_out.relative_to(resolved_root)
+    except ValueError:
+        rel_out = None
+    if rel_out is not None and (not rel_out.parts or rel_out.parts[0] not in IGNORED_PARTS):
+        raise ValueError(
+            f"--output-dir ({output_dir}) is inside the skill root and would be packed into the archive; "
+            "use <root>/dist or a directory outside the skill root"
+        )
     write_manifest(root, generated)
     version = skill_version(root)
     archive = output_dir / f"michelin-{version}.zip"
@@ -152,22 +163,28 @@ def build_release(root: Path, output_dir: Path, generated: str) -> tuple[Path, P
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build a deterministic Michelin skill release archive.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--output-dir", type=Path, help="Default: <root>/dist")
-    parser.add_argument("--date", default=date.today().isoformat(), help="Manifest date in YYYY-MM-DD format")
+    parser.add_argument("--output-dir", type=Path, help="Output directory outside the payload (default: <root>/dist)")
+    parser.add_argument("--date", default=date.today().isoformat(), help="Manifest date in YYYY-MM-DD format (default: today)")
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    import sys
+
     args = parse_args(argv)
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
-        print("error: --date must use YYYY-MM-DD")
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
+            raise ValueError("--date must use YYYY-MM-DD")
+        date.fromisoformat(args.date)
+    except ValueError as exc:
+        print(f"error: invalid --date ({exc})", file=sys.stderr)
         return 2
     root = args.root.resolve()
     output_dir = (args.output_dir or (root / "dist")).resolve()
     try:
         archive, checksum, digest = build_release(root, output_dir, args.date)
     except (OSError, ValueError, json.JSONDecodeError, zipfile.BadZipFile) as exc:
-        print(f"error: {exc}")
+        print(f"error: {exc}", file=sys.stderr)
         return 2
     print(f"archive: {archive}")
     print(f"checksum file: {checksum}")

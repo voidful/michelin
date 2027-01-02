@@ -1,10 +1,31 @@
 # 研究來源與設計取捨
 
-整理日期：2026-07-20。
+整理日期：2027-01-02（0.1.0–0.2.0 來源整理於 2026-07-20；0.3.0 社群來源整理於 2027-01-02）。
 
 本文件記錄 `michelin` 的方法來源。它只做摘要與再設計，不複製各專案完整規則。使用時仍應查看原專案授權與最新版本。
 
-## 使用者指定的專案
+## 2026–2027 社群與開源專案綜合（Threads、X 與 GitHub）
+
+| 來源／專案 | 採用的核心想法 | Michelin 的調整 |
+|---|---|---|
+| `Raymondhou0917/speak-human-tw`（1.3k+ stars） | 繁體中文半形標點檢查、emoji 轟炸＋勸誡收尾、銷售頁誤殺防護（保護 CTA 力道、價格與期限）、改動前先列清單確認 | 整合為低誤殺的結構與在地規則，並保持跨媒介與獨立盲測定位 |
+| `blader/humanizer`（86k+ stars） | 跨多平台 agent 安裝說明（含無終端機貼上法）、原稿缺少具體資訊時直接指出缺什麼而不虛構 | 強化 `README.en.md` / `README.md` 多平台安裝與缺事實誠實原則 |
+| `pbakaus/impeccable`（135k+ stars）與 `funboy322/avoid-ai-design` | 漸層標題文字（`bg-clip-text text-transparent`）等前端模板訊號、deterministic lint 與設計詞彙互補 | 新增 `D01.web.gradient_text` 與中文化設計提示，不把單一美學設為絕對禁止 |
+| `samber/cc-skills`（`frontend-design-deslop`） | 指出 AI 設計指紋會隨年份漂移（2022–2025 紫藍漸層 → 2026 暖米色＋斜體襯線體 hero），核心是對抗無理由的統計平均 | 納入 `SKILL.md`、`references/design.md` 與 `templates/design-brief.yaml` |
+| `Krirox/anti-ai-slop-skills` 與 `LeoStehlik/no-slop-ui` | 完整 UI 狀態覆蓋（empty／loading／error／zero-data）、將反模板檢驗延伸到 dashboard、表單與表格 | 納入設計正向目標、`D12` 定義與 `design-brief.yaml` |
+| 台灣 Threads 2026 AI 文討論與朱宥勳「AI 腔」分析 | 點出「穩、撐、懂」「接住」「底層邏輯」等社群雞湯口頭禪、過度破折號與「假對照」濫用 | 採聚集門檻（`>= 2` 類口頭禪才觸發 `C11.zh.threads_cliche`）降低誤殺 |
+
+原始連結：
+
+- https://github.com/Raymondhou0917/speak-human-tw
+- https://github.com/blader/humanizer
+- https://github.com/pbakaus/impeccable
+- https://github.com/funboy322/avoid-ai-design
+- https://github.com/samber/cc-skills/blob/main/skills/frontend-design-deslop/SKILL.md
+- https://github.com/Krirox/anti-ai-slop-skills
+- https://github.com/LeoStehlik/no-slop-ui
+
+## 初始研究專案（0.1.0–0.2.0）
 
 | 專案 | 採用的核心想法 | Michelin 的調整 |
 |---|---|---|

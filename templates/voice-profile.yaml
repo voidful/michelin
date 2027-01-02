@@ -1,14 +1,25 @@
-profile_name: ""
-locale: zh-TW
-primary_scenes:
-  - website-copy
-audience: ""
+# Michelin Voice Profile Template / 品牌聲音設定範本
+# How to use / 用法：
+# 1. Copy to your project (e.g. docs/voice-profile.yaml) and fill in your brand habits.
+#    複製到專案（例如 docs/voice-profile.yaml），依品牌或作者習慣填寫；不懂 YAML 時也可直接提供舊稿給 AI agent。
+# 2. Pass this file to an AI agent in michelin `revise` / `create` mode, or give 5–10 real samples
+#    and ask the agent to populate this file in `calibrate` mode.
+# 3. Note: used by AI agents only; `scripts/michelin_lint.py` does NOT automatically load YAML files.
+#    本檔案供 AI agent 審稿與改寫參考；靜態檢查工具 michelin_lint.py 目前不會自動讀取 YAML。
+
+profile_name: ""         # e.g. "B2B SaaS Taiwan Blog" / "Engineering Release Notes"
+locale: zh-TW            # Options: zh-TW | en | bilingual
+primary_scenes:          # Surface options (see references/voice-and-brief.md):
+                         # website | product-ui | doc | slide | social | email | sales-page | other
+  - website
+audience: ""             # Target reader, e.g. "Taiwan SMB finance lead (non-technical)"
 
 voice:
-  directness: 3          # 1-5
-  formality: 3           # 1-5
-  warmth: 2              # 1-5
-  opinion_strength: 3    # 1-5
+  # Rating scale (1–5) / 評分尺規（1–5）：
+  directness: 3          # 1=indirect/contextual (委婉鋪陳) -> 3=clear -> 5=blunt/conclusion-first (開門見山)
+  formality: 3           # 1=conversational (日常口語) -> 3=plain professional -> 5=formal/legal (正式公文)
+  warmth: 2              # 1=cool/matter-of-fact (冷靜客觀) -> 3=polite -> 5=warm/friendly (親切熱絡)
+  opinion_strength: 3    # 1=neutral reporting (中性報導) -> 3=bounded judgment -> 5=strong stance (鮮明立場)
   uncertainty_style: "說明證據邊界，不用空泛保留語"
 
 entry_patterns:
@@ -28,12 +39,12 @@ structure:
   list_frequency: "只在掃讀需要時"
   first_person: "只有真實經驗或明確判斷時"
   questions: "少量，不自問自答"
-  asides: "低頻"
+  asides: "低頻（括號補充或插話只在提供必要背景時使用）"
 
 vocabulary:
   preferred:
     - "台灣慣用產品術語"
-  domain_terms: []
+  domain_terms: []       # 不得改動的專有名詞或產品名稱，例如：["統一發票", "CSV"]
   avoid:
     - "賦能"
     - "無縫體驗"
@@ -42,8 +53,13 @@ vocabulary:
 boundaries:
   - "不虛構客戶、研究或第一手經驗"
   - "不省略限制與風險"
-  - "不以 detector 分數改壞非母語英文"
+  - "銷售頁的價格、期限、優惠碼與 CTA 力道照實保留，不誤殺成 AI 味"
+  # 英文或雙語作者可保留下方規則：
+  # - "不以 detector 分數改壞非母語英文（Preserve clear non-native English voice）"
 
+# 真實樣本（供 `calibrate` 建模與驗證用）：
+# - development：填入 3–7 篇已授權真實作品的檔案路徑（或簡短摘錄），用來歸納語氣習慣。
+# - holdout：保留 2–3 篇不參與建模的真實作品路徑，用來驗證改寫結果是否真的像本品牌。
 samples:
   development: []
   holdout: []

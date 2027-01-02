@@ -1,36 +1,46 @@
+# Michelin Design Brief Template / 設計與前端審稿需求範本
+# 用法（How to use）：
+# 複製到專案中（例如 docs/design-brief.yaml），填寫品牌限制與反參考，
+# 再搭配截圖或原始碼交給 AI agent 以 michelin `audit` / `revise` / `create` 模式執行。
+
 project: ""
-surface: website
-locale: zh-TW
+surface: website         # website | product-ui | dashboard | form | doc | slide | social | other
+locale: zh-TW            # zh-TW | en | bilingual
 audience: ""
-job_to_be_done: ""
-primary_action: ""
+job_to_be_done: ""       # 使用者到這個畫面要完成哪一件事
+primary_action: ""       # 第一優先行動（例如：匯入發票試算）
 secondary_action: ""
 
 brand:
   traits:
-    - ""
+    - ""                 # 例如：精準、克制、可信
   anti_traits:
     - "generic AI SaaS"
   existing_assets:
     logo: ""
-    colors: []
-    typefaces: []
+    colors: []           # 既有品牌色碼與角色，例如：["#14362B primary", "#F4F1EA surface"]
+    typefaces: []        # 核准字型與 CJK fallback
 
 content:
-  strongest_proof: ""
+  strongest_proof: ""    # 最能建立信任的真實證據（產品畫面、實測數據或客戶案例）
   required_sections: []
-  required_copy: []
+  required_copy: []      # 不得改動的價格、條款、規格字串
   legal_or_compliance: []
 
 constraints:
-  framework: ""
+  framework: ""          # 例如：Next.js + Tailwind / plain HTML
   component_library: ""
   breakpoints: [320, 375, 768, 1024, 1440]
   accessibility_target: "WCAG 2.2 AA"
   performance_budget: ""
+  required_states:       # 不只設計理想狀態，必須涵蓋真實邊界狀態
+    - "empty"
+    - "loading"
+    - "error"
+    - "zero-data"
 
 visual_direction:
-  concept: ""
+  concept: ""            # 一句話說清楚的設計概念
   hierarchy: ""
   composition: ""
   typography: ""
@@ -40,7 +50,8 @@ visual_direction:
 
 anti_references:
   - "purple-blue glow stack without a brand reason"
-  - "centered hero plus three identical cards"
+  - "warm cream + italic-serif hero used as a generic 2026 default"
+  - "centered hero plus three identical feature cards"
 
 validation:
   human_reference_source: ""

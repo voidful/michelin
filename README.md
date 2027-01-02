@@ -1,72 +1,81 @@
 # Michelin
 
-`michelin` 是一個雙語、跨媒介的 anti-AI-flavor skill。它先指出文字或設計哪裡像模板，再保留事實與限制做局部修正，最後以匿名 A/B 盲測驗證。
+[繁體中文](README.md) · [English](README.en.md)
+
+`michelin` 是一個雙語（`zh-TW` / `en`）、跨媒介的 anti-AI-flavor skill 與零相依 CLI 工具組。它先指出文字或設計哪裡像模板，再保留事實與限制做局部修正，最後以匿名 A/B 盲測驗證。
 
 它支援：
 
-- 台灣繁體中文與英文文案
-- 網站、產品介面、文件、簡報與行銷素材的視覺審稿
+- 台灣繁體中文與英文文案（含社群、行銷、銷售頁、技術文件與產品介面）
+- 網站、產品介面、後台儀表板、表單、簡報與行銷素材的視覺審稿
 - 既有稿件的 audit、改寫與 redesign
-- 從真實樣本建立 voice / design profile
-- 獨立 validator、盲測、品質門檻與 targeted revision loop
+- 從真實樣本建立 voice / design profile（[templates/voice-profile.yaml](templates/voice-profile.yaml)、[templates/design-brief.yaml](templates/design-brief.yaml)）
+- 獨立 validator、匿名 A/B 盲測、品質門檻與 targeted revision loop
 
-[使用說明](SKILL.md) · [工具程式](scripts) · [評估](evals) · [測試](tests)
+[使用說明](SKILL.md) · [English Guide](README.en.md) · [工具程式](scripts) · [模板](templates) · [評估](evals) · [測試](tests) · [驗證狀態](VALIDATION.md)
 
 ## 核心差異
 
-一般 humanizer 常停在「替換高頻詞」。Michelin 使用四層方法：
+一般 humanizer 常停在「替換高頻詞」，容易改壞數字、抹掉語氣或把銷售頁改到沒力。Michelin 使用四層方法：
 
-1. 先鎖定不可漂移的資訊。
-2. 再判斷結構、語氣、視覺與在地化問題。
-3. 只修命中的問題族。
-4. 以獨立盲測驗證，並用品質與保真門檻防止為了過檢測而變差。
+1. **先鎖定不可漂移的資訊**（數字、價格、期限、程式碼、術語與品牌限制）。
+2. **再判斷結構、語氣、視覺與在地化問題**（區分模板感與合理功能，不誤殺銷售頁 CTA 或非母語英文）。
+3. **只修命中的問題族**，不做全篇口語化美容；缺具體事即時直接標出待補，不虛構案例。
+4. **以獨立盲測驗證**，並用品質與保真門檻防止為了過檢測而變差。
 
-外部 AI detector 不是 ground truth。Michelin 的成功條件是本次 matched benchmark 中的低可辨識度，加上品質不劣於 human reference。
+外部 AI detector 不是 ground truth。Michelin 的成功條件是本次 matched benchmark 中的低可辨識度，加上品質與保真不劣於 human reference。
 
 ## 安裝
 
-### 通用 Agent Skills CLI
-
-將資料夾放進 Git repository 後：
+### 通用 Agent Skills CLI（Claude Code、Codex、Cursor、Gemini CLI、OpenCode）
 
 ```bash
-npx skills add <repository-url> --skill michelin
+npx skills add https://github.com/voidful/michelin --skill michelin
 ```
 
-本機使用時，也可以把 `michelin/` 複製到 agent 的 skills 目錄。常見位置包含：
+本機手動安裝時，也可以把 `michelin/` 資料夾複製到對應 agent 的 skills 目錄：
 
 ```text
 ~/.agents/skills/michelin/
 ~/.claude/skills/michelin/
+~/.codex/skills/michelin/
 ~/.cursor/skills/michelin/
 ```
 
-不同 runtime 的路徑可能不同。重新啟動或重新載入 skills 後再測試。
+### 不使用終端機（Claude Desktop / 網頁版對話）
 
-### 驗證結構
+在 Claude Desktop / Web 的 **Settings → Capabilities → Skills** 上傳 [SKILL.md](SKILL.md)；或直接複製 [SKILL.md](SKILL.md) 與對應參考文件貼入對話，再貼上你的草稿。
 
-已安裝 `skills-ref` 時：
+### 驗證套件健康狀態
 
-```bash
-skills-ref validate ./michelin
-```
-
-本專案的 Python 工具只使用標準函式庫。完整本機驗證：
+本專案的 Python 工具只使用標準函式庫（不需 `pip install`）。請在 **`michelin/` 目錄內**執行完整本機驗證：
 
 ```bash
 python3 scripts/validate_skill.py
 ```
 
-連同固定版本的官方 `skills-ref` 一起檢查：
+若要連同固定版本的官方 `skills-ref` 一起檢查（需要本機已裝 `uvx` 且可連上 GitHub）：
 
 ```bash
 python3 scripts/validate_skill.py --official
 ```
 
+如果本機已全域安裝 `skills-ref`，請在 **`michelin/` 的上一層目錄**執行：
+
+```bash
+skills-ref validate ./michelin
+```
+
+目前驗證紀錄與未驗證邊界見 [VALIDATION.md](VALIDATION.md)。
+
 ## 使用範例
 
 ```text
-用 michelin 先標出這段 landing page 文案的 AI 味，再改成台灣使用者會自然閱讀的版本。保留數字與產品術語。
+用 michelin 的 audit 模式先標出這段 landing page 文案的 AI 味，先不要改稿。
+```
+
+```text
+用 michelin 改寫這段台灣產品文案，保留所有價格、上限與產品術語，不要加沒出現過的功能或故事。
 ```
 
 ```text
@@ -74,82 +83,123 @@ Use michelin to audit this English product announcement. Keep the technical tone
 ```
 
 ```text
-用 michelin 檢查這個首頁截圖與 HTML。先指出模板感，再重做資訊層級、排版、元件與文案。不要預設改成極簡風。
+用 michelin 檢查這個首頁與儀表板截圖和 HTML。先指出模板感與缺少的空／錯誤狀態，再重做資訊層級與文案。不要預設改成極簡風。
+```
+
+```text
+用 michelin calibrate 模式，根據我附上的 6 篇真實電子報幫我填寫 templates/voice-profile.yaml，推斷不出的欄位請留白標註。
 ```
 
 ```text
 用 michelin validate 模式。把候選稿與我提供的人工稿做匿名 A/B 測試，品質與保真也要一起評。
 ```
 
-## 靜態 lint
+## 靜態 lint（`scripts/michelin_lint.py`）
+
+可在 `michelin/` 目錄內執行，或在任意專案與 CI 腳本中以完整路徑呼叫：
 
 ```bash
+# 單一檔案（自動偵測 zh-TW / en / bilingual 與 text / web）
 python3 scripts/michelin_lint.py draft.md
-python3 scripts/michelin_lint.py page.html --modality web --locale zh-TW
-python3 scripts/michelin_lint.py copy.txt --format json --output lint-report.json
+
+# 一次掃描多個檔案或整個目錄，輸出 JSON 報告給 CI（副檔名 .json 會自動輸出 JSON）
+python3 scripts/michelin_lint.py src/ --output /tmp/ci-lint.json
+
+# 從標準輸入（stdin）管線讀取
+cat draft.md | python3 scripts/michelin_lint.py - --fail-on never
+
+# 忽略與 ESLint / jsx-a11y 重疊或 brief 允許的規則（支援規則前綴）
+python3 scripts/michelin_lint.py src/ --ignore D12.web.alt --ignore D07.web.inter
+
+# 查看全部內建規則 ID（不用翻原始碼）
+python3 scripts/michelin_lint.py --list-rules
 ```
 
-Lint 會檢查常見文字、台灣用語與前端模板訊號。它只負責定位，不會證明作者身分。預設命中 major finding 時回傳 exit code 1；只想產生診斷報告時加上 `--fail-on never`。
+重點行為：
+
+- **Exit codes**：`0`＝通過門檻（或指定 `--fail-on never`）；`1`＝命中 `--fail-on` 嚴重度（預設 `major`），不是程式崩潰；`2`＝檔案、路徑或參數錯誤。
+- **報告語言與確認訊息**：`--lang auto|zh-TW|en` 控制報告欄位語言（預設跟隨文件語系）；加上 `--output` 時會寫檔並在終端機印出一行摘要，不會在 exit code 1 時保持靜默。
+- **行內忽略**：若某行經 brief 核准例外，可在同行或前一行註解加上 `michelin-ignore` 或 `michelin-ignore: D04.web.nested_cards`。
+- **中英雙語文件**：同時含中文與英文段落時，會自動以 `bilingual` 同時檢查中文與英文規則。
 
 ### 核對不得刪改的原文
 
-改稿前列出必須原樣保留的條件。每個 `--require` 指定一段文字。
+改稿前列出必須原樣保留的條件。每個 `--require` 指定一段文字；**在 bash 中含 `$`（例如 `NT$299`）請務必用單引號**，避免被 shell 展開：
 
 ```bash
-python3 scripts/michelin_lint.py draft.md --format json \
-  --require 'Note Pro 2.1' --require '限新用戶' --require '每日最多 3 GB'
+python3 scripts/michelin_lint.py draft.md --output /tmp/lint-report.json \
+  --require 'Note Pro 2.1' --require 'NT$299' --require '限新用戶' --require '每日最多 3 GB'
 ```
 
-若改稿把「每日最多 3 GB」寫成「每日 3 GB」，報告會列出 `F01.required`，預設回傳 1。判定採整份檔案的字面比對，會區分大小寫和空白。缺少的字串沒有對應行號，JSON 的 `line` 為 `null`。字串出現也可能被否定或放錯上下文，仍要讀回整句。
+若改稿把「每日最多 3 GB」寫成「每日 3 GB」，報告會把 `F01.required` 置頂列出，並同時在摘要呈現已核對通過與缺少的必留字串。判定採全檔字面比對（區分大小寫與空白，容許 CRLF/LF 換行差異）；字串出現也可能被否定或放錯上下文，仍要讀回原句確認。
 
-請把 `--output` 指向與原稿分開的報告檔。盲測的題目、答案和報告也要各自另存。輸出若指回該步驟的輸入檔，工具會在寫入前以狀態碼 2 停止。既有的獨立報告仍可更新。
+請把 `--output` 指向與原稿分開的報告檔。輸出若指回任一輸入檔（含 symlink / hardlink），工具會在寫入前以狀態碼 2 停止。
 
-## 匿名盲測
+## 建立品牌聲音檔（Voice Profile）
 
-1. 依 `evals/benchmark.template.jsonl` 建立 candidate 與 human reference。
-2. 準備匿名題目與答案 key。
-3. 將 `tasks.jsonl` 交給獨立 validator。
-4. 依 `evals/judgments.template.jsonl` 收集評分。
-5. 產生報告。
+1. 複製 [templates/voice-profile.yaml](templates/voice-profile.yaml) 到你的專案中（內含 1–5 評分尺規、場景選項與範例說明）。
+2. 提供 5–10 篇已授權的同場景真實舊稿，請 AI agent 以 `michelin calibrate` 模式協助歸納並填入 `development`／`holdout` 樣本。
+3. 後續改寫或撰稿時，把這份 YAML 連同草稿交給 agent（`michelin_lint.py` 為通用靜態掃描工具，目前不自動讀取 YAML）。
+
+## 匿名盲測（`scripts/blind_eval.py`）
+
+先用內建範本跑一次端到端冒煙測試（會直接跑通並產出 `PILOT PASS` 報告範本，輸出放在 `/tmp/` 不改動原專案）：
 
 ```bash
+# 1. 亂序匿名化題目與答案 key（--seed 可省略，省略時自動產生並記錄）
 python3 scripts/blind_eval.py prepare \
   --input evals/benchmark.template.jsonl \
   --tasks /tmp/tasks.jsonl \
   --key /tmp/key.jsonl \
   --seed 42
 
+# 2. 合併評分並產出報告（加上 --lang zh-TW 可輸出繁體中文報告與白話指標說明）
 python3 scripts/blind_eval.py score \
   --key /tmp/key.jsonl \
   --judgments evals/judgments.template.jsonl \
   --output /tmp/report.md \
-  --min-judgments 3 \
-  --min-pairs 1 \
-  --pilot
+  --pilot \
+  --lang zh-TW
 ```
 
-正式 benchmark 不應使用 template 的 placeholder。請用有權使用、同場景且未出現在 skill 範例中的 human references。
+正式評測步驟：
 
-`score` 預設要求 judgments 覆蓋 key 中的每一組 pair，避免只挑有利樣本。只有事先定義好的子集分析才能使用 `--allow-partial`，並必須在報告中說明。
+1. 依 [evals/benchmark.template.jsonl](evals/benchmark.template.jsonl) 建立真實 candidate 與有授權的 matched human reference（單行 JSONL 或縮排 JSON 物件皆可讀取）。
+2. 執行 `prepare` 產生 `tasks.jsonl` 與 `key.jsonl`（`key.jsonl` 只由負責人保管，不給評審看）。
+3. 把 `tasks.jsonl` 連同 [templates/validator-prompt.md](templates/validator-prompt.md)（英文評審用 [templates/validator-prompt.en.md](templates/validator-prompt.en.md)）交給獨立 validator。
+4. 收集 `judgments.jsonl`（`--pilot` 需至少 3 位獨立 judge ID、3 筆評分、1 組 pair；正式 benchmark 需至少 20 組 pair、20 筆評分、2 位 judge ID）。**若由非工程背景同事在 Excel／Google Sheets 評分，可用內建 CSV 轉換免手寫 JSONL**：
+   ```bash
+   python3 scripts/blind_eval.py export-csv --tasks /tmp/tasks.jsonl --output /tmp/judgments.csv --judges alice,bob,carol
+   # 填完 CSV 後轉回 JSONL：
+   python3 scripts/blind_eval.py import-csv --input /tmp/judgments.csv --output /tmp/judgments.jsonl
+   ```
+5. 執行 `score` 產生報告。若僅因評審人數或題數尚未湊齊而未結案，狀態會明確標成 `INCOMPLETE`（不會誤導審稿主管把通過品質門檻的稿件退回改寫）。
+
+`score` 預設要求 judgments 覆蓋 key 中的每一組 pair，避免只挑有利樣本。只有事先定義好的子集分析才能使用 `--allow-partial`，並必須在報告中說明。詳見 [evals/README.md](evals/README.md)。
 
 ## Skill 行為 eval
 
-`evals/evals.json` 依 Agent Skills 官方建議，定義 audit、revise、英文、前端 mixed audit 與誠信邊界案例。這一組測的是 skill 是否改進 agent 行為；`benchmark.template.jsonl` 測的是 candidate 與 human reference 的匿名比較，兩者不能互相替代。
+[evals/evals.json](evals/evals.json) 依 Agent Skills 官方建議，定義 audit、revise、英文、前端 mixed audit 與誠信邊界案例。這一組測的是 skill 是否改進 agent 行為；`benchmark.template.jsonl` 測的是 candidate 與 human reference 的匿名比較，兩者不能互相替代。
 
 ## 打包
 
 ```bash
-python3 scripts/package_skill.py --date 2026-07-20
+python3 scripts/package_skill.py --output-dir dist
 ```
 
-指令會更新 `MANIFEST.json`，建立 deterministic ZIP，重讀 ZIP 驗證所有 entry，再寫出 archive 的 `.sha256`。產物放在 `dist/`，不會被包回 skill。
+指令會更新根目錄的 `MANIFEST.json`（省略 `--date` 時自動帶入今天日期，亦可加 `--date YYYY-MM-DD` 固定重現）、建立 deterministic ZIP、重讀 ZIP 驗證所有 entry，再寫出 archive 的 `.sha256`。產物放在 `--output-dir`（預設 `dist/`），不會被包回 skill。若只想乾跑試打而不改動原工作目錄，請先複製資料夾再指定 `--root`。
 
 ## 目錄
 
 ```text
 michelin/
 ├── SKILL.md
-├── README.md
+├── README.md                    # 繁體中文說明
+├── README.en.md                 # English guide
+├── VALIDATION.md                # 目前驗證紀錄與待補邊界
+├── CHANGELOG.md
+├── MANIFEST.json                # 套件檔案 SHA-256 清單
+├── LICENSE
 ├── references/
 │   ├── taxonomy.md
 │   ├── copy-zh-TW.md
@@ -164,6 +214,11 @@ michelin/
 │   ├── blind_eval.py
 │   ├── validate_skill.py
 │   └── package_skill.py
+├── templates/
+│   ├── voice-profile.yaml
+│   ├── design-brief.yaml
+│   ├── validator-prompt.md
+│   └── validator-prompt.en.md
 ├── evals/
 │   ├── evals.json
 │   ├── benchmark.schema.json
@@ -172,10 +227,6 @@ michelin/
 │   ├── judgments.template.jsonl
 │   ├── run-manifest.template.json
 │   └── README.md
-├── templates/
-│   ├── voice-profile.yaml
-│   ├── design-brief.yaml
-│   └── validator-prompt.md
 └── tests/
 ```
 

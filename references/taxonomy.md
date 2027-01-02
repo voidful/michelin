@@ -2,6 +2,38 @@
 
 這份 taxonomy 用來定位問題，不用來判定作者身分。單一詞彙通常不足以構成 AI 味。問題通常來自多個訊號在同一區域聚集。
 
+## Quick Code Reference (English / 中文速查)
+
+Run `python3 scripts/michelin_lint.py --list-rules` to inspect every deterministic CLI rule ID.
+
+| Code | English | 中文 |
+|---|---|---|
+| `C01` | Ceremonial opening, meta-commentary, sycophancy | 儀式性開場、元評論與客服式承接 |
+| `C02` | Inflated significance | 意義膨脹 |
+| `C03` | Hype & generic transformation jargon | 宣傳腔與通用利益 |
+| `C04` | Vague authority / unsourced attribution | 無來源權威與假精確 |
+| `C05` | False contrast / reversal template | 二分對照與假揭露 |
+| `C06` | Tricolon & over-symmetry | 三段式與過度工整 |
+| `C07` | Metronomic rhythm, em-dash spam, empty closing | 均勻節奏與空泛收束 |
+| `C08` | Fake subject / hidden responsibility | 虛假主語與遮責任 |
+| `C09` | Abstract noun stacking | 抽象名詞堆疊 |
+| `C10` | Translationese, zh-TW locale drift, half-width CJK punctuation | 翻譯腔、地區用語漂移與半形標點 |
+| `C11` | Fake personality, slogans, social-coaching clichés | 假個性與社群雞湯口頭禪 |
+| `C12` | Over-formatting (headings, bold, lists, emoji spam) | 過度格式化與 emoji 轟炸 |
+| `D01` | AI palette, glow, glass stack, gradient text, shifting 2026 defaults | AI 預設視覺堆疊與漸層字 |
+| `D02` | Centered hero default | 置中 hero 預設 |
+| `D03` | Equal three-column feature cards | 三張等寬特色卡 |
+| `D04` | Card nesting (card inside card) | 卡片套卡片 |
+| `D05` | Flat visual hierarchy | 層級扁平 |
+| `D06` | Token monotony (identical spacing/radius/shadow) | 間距與圓角單調 |
+| `D07` | Default typography / CJK-Latin mismatch | 預設字型與中英排版失配 |
+| `D08` | Decorative icon tiles | 裝飾性圖示方塊 |
+| `D09` | Motion soup / bounce easing | 動效湯與彈跳預設 |
+| `D10` | Fake proof / placeholder metrics | 假證據與佔位數字 |
+| `D11` | Untouched component-library residue | 元件庫殘留 |
+| `D12` | Responsive shrink, missing `alt`, removed focus, missing UI states | 響應式、無障礙與狀態失敗 |
+| `F01` | Missing required literal string (`--require`) | 缺少必留原文或限制 |
+
 ## 嚴重度
 
 | 等級 | 判準 | 預設動作 |
@@ -154,11 +186,11 @@
 
 **修法**：保留可用性，重設 token、層級、文案與狀態。
 
-### D12. Responsive shrink
+### D12. Responsive shrink, accessibility & state gaps
 
-**訊號**：手機版只是桌面版縮小；閱讀順序、表格、CTA 與導航沒有重排。
+**訊號**：手機版只是桌面版縮小，閱讀順序、表格、CTA 與導航沒有重排；`<img>` 缺 `alt`；移除 `outline` 卻未補 `:focus-visible`；對比不足；或只做理想狀態、缺少 empty／loading／error／zero-data 狀態。
 
-**修法**：按手機任務重新排序與裁切，逐一檢查 320 至 430px。
+**修法**：按手機任務重新排序與裁切（檢查 320 至 430px），補齊 `alt`、鍵盤焦點與完整介面狀態。
 
 ## 誤殺防護
 
@@ -166,6 +198,7 @@
 
 - 公共服務、醫療、金融與企業系統需要穩定、保守的元件
 - 設計 brief 明確要求置中、玻璃、漸層、卡片或特定字型
+- 銷售頁與活動頁的明確 CTA 力道、優惠期限、價格與急迫感（屬於功能而非 AI 味）
 - 技術文件需要一致句型與術語，方便搜尋與維護
 - 學術摘要需要結構明確，但不應因此被口語化
 - 品牌本來就以規整、對稱或高密度為識別

@@ -4,7 +4,7 @@ description: Audit, rewrite, redesign, and validate Traditional Chinese for Taiw
 license: MIT
 compatibility: Works with skill-compatible agents that can read Markdown. Optional Python scripts use only the standard library.
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
   languages: "zh-TW,en"
   modalities: "copy,visual-design,mixed"
 ---
@@ -14,6 +14,15 @@ metadata:
 讓文字與設計像一個具體的人，為一個具體情境做出的選擇。
 
 Michelin 處理的是模板感、表演感、預設美學與語域漂移。它不負責假冒作者，也不以繞過學術或平台規範為目標。它不會靠錯字、假故事、亂塞口語或降低品質來偽裝成人類作品。
+
+## English quick guide
+
+> Full English docs: [README.en.md](README.en.md) · English copy guide: [references/copy-en.md](references/copy-en.md) · Blind validator prompt: [templates/validator-prompt.en.md](templates/validator-prompt.en.md) · Taxonomy codes: [references/taxonomy.md](references/taxonomy.md)
+
+- **Modes**: `audit` (diagnose 1–5 high-impact issues only, no rewrite), `revise` (diagnose then targeted edit), `create` (brief + anti-defaults first), `calibrate` (build [templates/voice-profile.yaml](templates/voice-profile.yaml) or [templates/design-brief.yaml](templates/design-brief.yaml) from real samples), `validate` (independent blinded A/B evaluation).
+- **Workflow**: 1) Brief read → 2) Lock protected spans (numbers, prices, limits, code, terms, attribution) → 3) Diagnose observable cues (never just "sounds like AI") → 4) Revise only failed families in order (structure/task → actor/evidence → tone/hierarchy → sentence/component → wording/tokens); if the draft lacks concrete facts, flag what is missing instead of inventing details → 5) Locale calibration (`zh-TW` or `en`; preserve clear non-native English and legitimate sales-page CTAs) → 6) Fidelity gate → 7) Light residual audit → 8) Optional independent blind validation (never self-judge in the same context).
+- **Delivery statuses**: `audit only` | `delivery pass / validation not run` | `pilot pass` | `benchmark pass` | `unresolved`.
+- **Output contract (`revise`/`create`)**: Diagnosis summary (<=5) → Single recommended version → Status label → Decision list of choices made on the user's behalf (`1 Audience: a ... (chosen) / b ...`, omit if none or user asked for final copy only). Never help evade academic/recruitment detectors or fabricate human authorship.
 
 ## 交付門檻與狀態
 
@@ -111,8 +120,8 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 
 #### 設計問題族
 
-1. 預設風格堆疊：紫藍漸層、暗色光暈、玻璃、超大圓角與 Inter 一次全上
-2. 預設版型：置中 hero、三張等寬卡片、左右交錯區塊無限複製
+1. 預設風格堆疊：紫藍漸層、暗色光暈、玻璃、漸層字、超大圓角與 Inter 一次全上，或把 2026 流行的「暖米色背景＋斜體襯線體 hero」當成無理由預設
+2. 預設版型：置中 hero、三張等寬卡片、左右交錯區塊無限複製，或後台 dashboard／表單／表格把主要動作埋在無差異卡片裡
 3. 卡片優先：所有內容都裝盒，甚至卡片套卡片
 4. 層級扁平：標題、內文、按鈕與證據沒有清楚主次
 5. 間距機械：所有 gap、padding、圓角與區塊高度完全相同
@@ -122,7 +131,7 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 9. 動效湯：每個元素都 hover、浮動、彈跳或滾動進場
 10. 文案與視覺分離：畫面說高端，文字卻像通用 SaaS 模板
 11. 在地化失配：中文行長、標點、字重、換行與英文字型規則直接套用
-12. 無障礙或裝置失敗：低對比、過小字級、鍵盤焦點消失、手機資訊順序錯誤
+12. 無障礙、狀態或裝置失敗：低對比、缺 `alt`、鍵盤焦點消失、缺空／載入／錯誤狀態、手機資訊順序錯誤
 
 完整判準見 [references/taxonomy.md](references/taxonomy.md) 與 [references/design.md](references/design.md)。
 
@@ -131,12 +140,12 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 修正順序固定：
 
 1. **結構與任務**：資訊順序、頁面骨架、段落功能、主要行動。
-2. **主語與證據**：誰做了什麼，資料從哪裡來，哪個結果可驗證。
-3. **語氣與層級**：正式度、品牌聲音、視覺主次、內容密度。
+2. **主語與證據**：誰做了什麼，資料從哪裡來，哪個結果可驗證。原稿缺少具體功能、數字或證據時，明確標出「缺少哪些真實資訊」，不替作者虛構。
+3. **語氣與層級**：正式度、品牌聲音、視覺主次、內容密度。銷售頁的 CTA 力道、期限與轉換結構是功能，不誤殺成 AI 味。
 4. **句子與元件**：節奏、句型、卡片、按鈕、圖表、動效。
 5. **詞語與 token**：最後才換詞、調色、調圓角與微調間距。
 
-每次只修已定位的問題族。自然不等於隨便。專業文件可以正式，醫療介面可以保守，精品品牌可以克制。不要把所有作品都改成口語、極簡或不對稱。
+每次只修已定位的問題族。自然不等於隨便。專業文件可以正式，醫療介面可以保守，精品品牌可以克制。不要把所有作品都改成口語、極簡或不對稱。直接覆寫使用者原檔前，若使用者想先確認範圍，先列編號清單待確認再動筆。
 
 #### 文案正向目標
 
@@ -155,7 +164,7 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 - 一個畫面有明確主角、次要證據與安靜區域
 - 設計系統保持一致，但允許少量有理由的例外
 - 字型、色彩、圖像、動效與文案表達同一種品牌判斷
-- 真實資料、真實狀態與真實限制優先於裝飾
+- 真實資料、真實狀態（含 empty、loading、error、zero-data）與真實限制優先於裝飾
 - 手機版重新排序資訊，不只是縮小桌面版
 
 ### 5. 語言校準
@@ -251,10 +260,10 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 
 ## 輔助工具
 
-- `python3 scripts/michelin_lint.py <file>`：找出文字與 HTML/CSS 的常見模板訊號。Lint 不是 AI 身分證明；exit code 1 代表命中設定的門檻，不是程式崩潰。
-- 每個不可改動的字串可加一次 `--require`，例如 `--require "每日最多 3 GB"`。逐字比對後仍須核對上下文。報告、題目及答案請與原稿分開存放。
-- `python3 scripts/blind_eval.py prepare ...`：匿名、亂序 A/B 題目。
-- `python3 scripts/blind_eval.py score ...`：計算 origin、品質、保真與通過條件。
+- `python3 scripts/michelin_lint.py <file|dir|->`：找出文字與 HTML/CSS/TSX 的常見模板訊號（支援多檔、目錄、`-` stdin、`--ignore`、`--list-rules`、`--lang zh-TW|en`）。Lint 不是 AI 身分證明；exit code 1 代表命中 `--fail-on` 門檻（預設 `major`），不是程式崩潰。
+- 每個不可改動的字串可加一次 `--require`，含 `$`（例如價格）時在 bash 務必用單引號：`--require 'NT$299' --require '每日最多 3 GB'`。逐字比對後仍須核對上下文。報告、題目及答案請與原稿分開存放。
+- `python3 scripts/blind_eval.py prepare ...`：匿名、亂序 A/B 題目（`--seed` 選填）。
+- `python3 scripts/blind_eval.py score ...`：計算 origin、品質、保真與通過條件（可加 `--lang zh-TW` 輸出繁中報告）。
 
 ## 輸出合同
 
@@ -283,7 +292,7 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 
 ### `calibrate`
 
-輸出 profile、樣本範圍、觀察證據、不可推斷的部分與 holdout 狀態。樣本不足、未授權或跨場景混雜時，標成 `unresolved`，不要捏造 voice。
+依 [templates/voice-profile.yaml](templates/voice-profile.yaml) 或 [templates/design-brief.yaml](templates/design-brief.yaml) 輸出 profile、樣本範圍、觀察證據、不可推斷的部分與 holdout 狀態。樣本不足、未授權或跨場景混雜時，標成 `unresolved`，不要捏造 voice。
 
 ### `validate`
 
@@ -308,3 +317,4 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 - [Validation protocol](references/validation.md)
 - [改寫與重設計範例](references/examples.md)
 - [研究來源與取捨](references/research-notes.md)
+- [Voice Profile 範本](templates/voice-profile.yaml) · [Design Brief 範本](templates/design-brief.yaml) · [盲測評審提示（中／英）](templates/validator-prompt.en.md)

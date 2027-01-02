@@ -13,6 +13,7 @@ import re
 import statistics
 import sys
 from dataclasses import asdict, dataclass
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -26,18 +27,82 @@ class Finding:
     message: str
     suggestion: str
     modality: str = "copy"
+    context: str | None = None
+
+
+WEB_SUFFIXES = {
+    ".html", ".htm", ".css", ".js", ".mjs", ".cjs",
+    ".ts", ".jsx", ".tsx", ".vue", ".svelte", ".astro",
+}
+TEXT_SUFFIXES = {".md", ".markdown", ".txt", ".rst"}
+SCAN_SUFFIXES = WEB_SUFFIXES | TEXT_SUFFIXES
+IGNORED_DIR_NAMES = {".git", "__pycache__", "node_modules", "dist", "build", ".next", ".venv", "venv"}
 
 
 ZH_RULES = [
-    ("C01.zh.generic_opening", "major", r"在(?:當今|如今|這個).{0,14}(?:快速|迅速|不斷).{0,14}(?:發展|變化|演進).{0,14}(?:時代|環境|浪潮|背景)", "儀式性時代開場沒有提供任務資訊。", "從事件、限制、證據或使用者行為開始。"),
-    ("C01.zh.meta", "moderate", r"值得注意的是|不難發現|顯而易見|接下來(?:讓我們|我們將)|讓我們(?:一起)?(?:來)?(?:看看|探討|分析|拆解)|以下(?:將|我們會)", "句子在管理回答流程，而不是傳遞內容。", "刪掉提示層，直接說事實或動作。"),
-    ("C01.zh.sycophancy", "major", r"(?:你|您)(?:說得|講得|問得)(?:很|非常|相當)?(?:對|好|精準)|(?:好|很棒|絕佳)的問題|問到(?:了)?(?:問題的)?(?:核心|關鍵)", "開場先稱讚讀者，形成客服式承接。", "直接回應問題，或只保留低承諾確認。"),
-    ("C02.zh.significance", "moderate", r"關鍵(?:時刻|轉折|角色)|深遠影響|不可忽視|至關重要|標誌著|彰顯(?:了)?|時代(?:性)?(?:意義|變革)|不斷演進的(?:格局|版圖)", "語氣抬高，但缺少可驗證的實際影響。", "改成具體改變、受影響對象與可觀察結果。"),
-    ("C03.zh.jargon", "moderate", r"賦能|助力|深耕|抓手|閉環|矩陣|全方位|無縫(?:體驗|整合|協作)?|顛覆性|開創性|革命性|打造(?:一個)?(?:全新|卓越)|構建(?:一個)?(?:完整|全新)", "商業黑話或通用利益密度偏高。", "改成誰做什麼、少了幾步、避免什麼錯誤。"),
-    ("C04.zh.vague_authority", "major", r"研究(?:顯示|表明|指出)|數據顯示|資料顯示|專家(?:指出|認為|表示)|業界(?:人士|普遍|專家)|多數使用者(?:認為|表示|偏好)", "權威或群體主張可能缺少可追溯來源。", "補來源與樣本，或改成有邊界的作者判斷。"),
-    ("C05.zh.false_contrast", "moderate", r"不是.{1,60}?(?:而是|而在於)|不只是.{1,60}?(?:更是|也是)|與其.{1,50}?不如", "二分對照可能是可預測的講義式骨架。", "若前半句沒有分析價值，直接說後半句。"),
-    ("C07.zh.empty_closing", "moderate", r"總而言之|綜上所述|歸根結底|本質上|最終(?:來看|而言)|這不只(?:是)?.{1,50}?更是", "段落可能用空泛總結或價值拔高收尾。", "停在結果、限制、動作或具體後果。"),
-    ("C09.zh.abstract_stack", "minor", r"(?:能力|價值|體驗|策略|效能|效率|品質)(?:建設|實現|提升|優化|落地|升級)", "抽象名詞組合可能遮住真正動作。", "改成可觀察的動詞與對象。"),
+    (
+        "C01.zh.generic_opening",
+        "major",
+        r"在(?:當今|如今|這個).{0,14}(?:快速|迅速|不斷).{0,14}(?:發展|變化|演進).{0,14}(?:時代|環境|浪潮|背景)",
+        "儀式性時代開場沒有提供任務資訊。",
+        "從事件、限制、證據或使用者行為開始。",
+    ),
+    (
+        "C01.zh.meta",
+        "moderate",
+        r"值得注意的是|不難發現|顯而易見|接下來(?:讓我們|我們將)|讓我們(?:一起)?(?:來)?(?:看看|探討|分析|拆解)|以下(?:將|我們會)",
+        "句子在管理回答流程，而不是傳遞內容。",
+        "刪掉提示層，直接說事實或動作。",
+    ),
+    (
+        "C01.zh.sycophancy",
+        "major",
+        r"(?:你|您)(?:說得|講得|問得)(?:很|非常|相當)?(?:對|好|精準)|(?:好|很棒|絕佳)的問題|問到(?:了)?(?:問題的)?(?:核心|關鍵)",
+        "開場先稱讚讀者，形成客服式承接。",
+        "直接回應問題，或只保留低承諾確認。",
+    ),
+    (
+        "C02.zh.significance",
+        "moderate",
+        r"關鍵(?:時刻|轉折|角色)|深遠影響|不可忽視|至關重要|標誌著|彰顯(?:了)?|時代(?:性)?(?:意義|變革)|不斷演進的(?:格局|版圖)",
+        "語氣抬高，但缺少可驗證的實際影響。",
+        "改成具體改變、受影響對象與可觀察結果。",
+    ),
+    (
+        "C03.zh.jargon",
+        "moderate",
+        r"賦能|助力|深耕|抓手|閉環|矩陣|全方位|無縫(?:體驗|整合|協作)?|顛覆性|開創性|革命性|打造(?:一個)?(?:全新|卓越)|構建(?:一個)?(?:完整|全新)",
+        "商業黑話或通用利益密度偏高。",
+        "改成誰做什麼、少了幾步、避免什麼錯誤。",
+    ),
+    (
+        "C04.zh.vague_authority",
+        "major",
+        r"研究(?:顯示|表明|指出)|數據顯示|資料顯示|專家(?:指出|認為|表示)|業界(?:人士|普遍|專家)|多數使用者(?:認為|表示|偏好)",
+        "權威或群體主張可能缺少可追溯來源（若前句已註明來源或樣本，請明確指涉該實驗或改寫主語）。",
+        "補來源與樣本，或改成有邊界的作者判斷。",
+    ),
+    (
+        "C05.zh.false_contrast",
+        "moderate",
+        r"不是.{1,60}?(?:而是|而在於)|不只是.{1,60}?(?:更是|也是)|與其.{1,50}?不如|你不是.{1,25}?[，,]\s*你是",
+        "二分對照可能是可預測的講義式或貼文模板骨架。",
+        "若前半句沒有分析價值，直接說後半句；同一篇文案避免反覆套用。",
+    ),
+    (
+        "C07.zh.empty_closing",
+        "moderate",
+        r"總而言之|綜上所述|歸根結底|本質上|最終(?:來看|而言)",
+        "段落可能用空泛總結或價值拔高收尾。",
+        "停在結果、限制、動作或具體後果。",
+    ),
+    (
+        "C09.zh.abstract_stack",
+        "minor",
+        r"(?:能力|價值|體驗|策略|效能|效率|品質)(?:建設|實現|提升|優化|落地|升級)",
+        "抽象名詞組合可能遮住真正動作。",
+        "改成可觀察的動詞與對象。",
+    ),
 ]
 
 TW_RULES = [
@@ -62,7 +127,7 @@ TW_RULES = [
 EN_RULES = [
     ("C01.en.generic_opening", "major", r"\b(?:in today'?s|in an?)\s+(?:fast-paced|ever-changing|rapidly evolving|dynamic)\s+(?:world|landscape|environment|era)\b", "Ceremonial opening announces relevance instead of showing it.", "Start with the event, constraint, decision, or evidence."),
     ("C01.en.meta", "moderate", r"\b(?:it is important to note|it is worth noting|let(?:'s| us) (?:explore|delve|dive)|here(?:'s| is) what|in this (?:article|section),? we will)\b", "The sentence manages the response instead of delivering content.", "Remove the preview and state the point."),
-    ("C03.en.jargon", "moderate", r"\b(?:empower|unlock|unleash|seamless|cutting-edge|game-changer|revolutioni[sz]e|holistic|leverage|transformative)\b", "Generic transformation language needs a concrete object and evidence.", "Name the workflow, actor, measurable result, or constraint."),
+    ("C03.en.jargon", "moderate", r"\b(?:empower(?:s|ed|ing)?|unlock(?:s|ed|ing)?|unleash(?:es|ed|ing)?|seamless(?:ly)?|cutting-edge|game-changer|revolutioni[sz](?:e|es|ed|ing)|revolutionary|holistic|leverage(?:s|d)?|leveraging|transformative)\b", "Generic transformation language needs a concrete object and evidence.", "Name the workflow, actor, measurable result, or constraint."),
     ("C04.en.vague_authority", "major", r"\b(?:studies show|research (?:shows|suggests|indicates)|experts (?:say|believe|agree)|industry leaders (?:say|believe))\b", "The authority claim may be unsourced.", "Cite a source or recast it as a bounded judgment."),
     ("C05.en.false_contrast", "moderate", r"\b(?:it|this|the (?:problem|answer|question))\s+(?:is not|isn'?t)\b[\s\S]{0,80}\b(?:it is|it'?s|but rather|instead)\b", "The sentence may use a predictable reversal template.", "State the substantive claim directly unless the contrast is analytically necessary."),
     ("C05.en.not_only", "minor", r"\bnot only\b.{1,100}\bbut also\b", "Repeated additive contrast can become formulaic.", "Keep only when both clauses need explicit contrast."),
@@ -71,15 +136,80 @@ EN_RULES = [
 ]
 
 WEB_RULES = [
-    ("D01.web.ai_palette", "major", r"linear-gradient\([^)]*(?:#(?:7c3aed|8b5cf6|a855f7|6366f1|4f46e5)|\b(?:purple|violet|indigo|fuchsia)\b)[^)]*(?:#(?:3b82f6|06b6d4|ec4899)|\b(?:blue|cyan|pink)\b)", "Purple-blue/pink gradient stack is a common default aesthetic.", "Keep it only when the brand concept requires it; otherwise define intentional color roles."),
+    ("D01.web.ai_palette", "major", r"linear-gradient\([^)]*(?:#(?:7c3aed|8b5cf6|a855f7|6366f1|4f46e5)|\b(?:purple|violet|indigo|fuchsia)\b)[^)]*(?:#(?:3b82f6|06b6d4|ec4899)|\b(?:blue|cyan|pink)\b)|\bfrom-(?:purple|violet|indigo|fuchsia)-\d+\b[\s\S]{0,80}\b(?:to|via)-(?:blue|cyan|pink|indigo)-\d+\b", "Purple-blue/pink gradient stack (CSS or Tailwind) is a common default aesthetic.", "Keep it only when the brand concept requires it; otherwise define intentional color roles."),
+    ("D01.web.gradient_text", "moderate", r"(?:bg-clip-text[\s\S]{0,80}text-transparent|text-transparent[\s\S]{0,80}bg-clip-text|-webkit-background-clip\s*:\s*text)", "Gradient headline text is a common default AI hero flourish.", "Use clear typography contrast and hierarchy unless the brand brief requires gradient text."),
     ("D01.web.dark_glow", "moderate", r"(?:box-shadow|text-shadow)\s*:[^;]*(?:0 0|glow)|filter\s*:\s*drop-shadow", "Glow effects may be carrying the visual identity without a content reason.", "Use glow only for a defined brand or state purpose."),
-    ("D04.web.nested_cards", "moderate", r"class=[\"'][^\"']*card[^\"']*[\"'][\s\S]{0,500}class=[\"'][^\"']*card", "Card-like containers appear nested or repeated.", "Try grouping with alignment, whitespace, or dividers before adding another card."),
     ("D07.web.inter", "minor", r"font-family\s*:[^;]*\bInter\b|\bfont-inter\b", "Inter is being used as a possible default rather than an explicit type decision.", "Confirm that the brief calls for it and tune the type hierarchy."),
     ("D08.web.icon_tile", "minor", r"(?:rounded-(?:lg|xl|2xl).{0,120}(?:icon|svg)|(?:icon|svg).{0,120}rounded-(?:lg|xl|2xl))", "Rounded icon tiles may be repeated as a feature-card default.", "Keep icons only when they improve recognition or interaction."),
     ("D09.web.bounce", "major", r"animate-bounce|animation[^;]*(?:bounce|elastic)|cubic-bezier\([^)]*(?:-0\.|1\.[1-9])", "Bounce or overshoot motion is used as a default effect.", "Use motion for state, causality, spatial continuity, or a deliberate brand cue."),
-    ("D12.web.focus", "major", r"(?:outline\s*:\s*none|outline-none)(?![\s\S]{0,120}(?:focus-visible|:focus))", "Focus styling may be removed without a visible replacement.", "Add a clear :focus-visible treatment."),
     ("D12.web.alt", "major", r"<img\b(?![^>]*\balt\s*=)[^>]*>", "Image element has no alt attribute.", "Provide meaningful alt text or alt=\"\" for decorative images."),
 ]
+
+WEB_ZH_MESSAGES: dict[str, tuple[str, str]] = {
+    "D01.web.ai_palette": ("紫藍或紫粉漸層組合是常見的預設科技視覺。", "僅在品牌方向明確需要時保留，否則改以明確的功能色與品牌色角色。"),
+    "D01.web.gradient_text": ("漸層標題文字是常見的預設 AI 首頁裝飾。", "除非品牌規範要求，改以清楚的字重、對比與層級建立主角。"),
+    "D01.web.dark_glow": ("發光效果可能缺乏內容或狀態理由。", "只在明確的品牌語意或互動狀態下使用 glow。"),
+    "D04.web.nested_cards": ("偵測到卡片元件內又包了一層卡片（card 巢狀）。", "先以留白、對齊或分隔線建立群組，卡片只留給獨立可操作單位。"),
+    "D07.web.inter": ("Inter 可能只是框架預設字型而非明確排版決策。", "確認 brief 是否需要 Inter，並搭配合適字級與中文字型回退。"),
+    "D08.web.icon_tile": ("重複出現圓角圖示方塊，常見於模板式特色卡。", "只在圖示有助於辨識或操作時保留。"),
+    "D09.web.bounce": ("彈跳或過衝動效被當作預設視覺效果。", "動效應服務狀態切換、因果回饋與空間連續性，並遵守 reduced motion。"),
+    "D12.web.focus": ("移除了焦點外框（outline: none），附近未見可見的焦點替代樣式。", "補上清楚的 :focus-visible 或 focus-visible: 樣式以保障鍵盤操作。"),
+    "D12.web.alt": ("<img> 缺少 alt 屬性。", "補上有意義的替代文字；純裝飾圖片請標為 alt=\"\"。"),
+    "D02.web.center_density": ("整個檔案大量置中對齊。", "只在構圖概念需要處置中，其餘區域建立更明確的方向性層級。"),
+    "D06.web.radius_density": ("大圓角樣式重複密度偏高。", "為按鈕、卡片、媒體與裝飾定義清楚的圓角層級。"),
+    "D06.web.shadow_density": ("強烈陰影重複出現。", "只在需要表現層級或可互動處使用陰影。"),
+    "D01.web.glass_density": ("玻璃霧面效果重複密度偏高。", "只在透明層次有實際功能或品牌需求時保留。"),
+    "D03.web.equal_grid": ("多次重複三欄等寬網格。", "檢查內容是否真的有三項同等重要的資訊，否則改用主次比例。"),
+    "D11.web.card_density": ("card 元件命名或使用密度偏高。", "檢視每張卡片是否真是獨立可操作或可比較的單位。"),
+    "D10.web.fake_proof": ("偵測到疑似佔位文字或無來源社會認同數字。", "換成可追溯的真實證據，或移除未驗證的數字主張。"),
+}
+
+THREADS_ZH_CLICHES = [
+    r"底層邏輯",
+    r"接住(?:自己|你(?:的)?|每(?:一個|個))",
+    r"情緒價值",
+    r"懂的人自然懂",
+    r"(?:把節奏|節奏)(?:撐住|穩住)|(?:做穩|撐住節奏|穩住節奏)",
+    r"其實很(?:簡單|清楚|現實)",
+    r"不繞彎",
+    r"慢下來傾聽",
+]
+
+STRUCTURAL_RULE_CATALOG = [
+    ("C07.structure.uniform_sentences", "moderate", "copy", "Sentence lengths are unusually uniform (metronomic rhythm)."),
+    ("C07.structure.uniform_paragraphs", "moderate", "copy", "Paragraph lengths are nearly identical."),
+    ("C07.punctuation.em_dash_density", "minor", "copy", "Repeated em dashes (U+2014) create a mechanical rhythm."),
+    ("C10.tw.halfwidth_punct", "minor", "locale (zh-TW)", "繁體中文正文重複夾雜半形標點 / Repeated half-width punctuation in zh-TW prose."),
+    ("C11.zh.threads_cliche", "moderate", "copy (zh-TW)", "聚集社群 AI 雞湯口頭禪 / Clustered social-coaching AI clichés."),
+    ("C12.structure.heading_density", "moderate", "copy", "Heading density is high for the amount of content."),
+    ("C12.structure.bold_density", "minor", "copy", "Dense bold formatting resembles templated chat answers."),
+    ("C12.structure.list_density", "moderate", "copy", "Most of the document is formatted as lists."),
+    ("C12.structure.emoji_density", "moderate", "copy", "Dense decorative emoji usage in short prose."),
+    ("D04.web.nested_cards", "moderate", "design (web)", "Actual nested card elements (card inside card)."),
+    ("D12.web.focus", "major", "design (web)", "Focus outline removed without a visible :focus-visible replacement."),
+    ("D02.web.center_density", "moderate", "design (web)", "Centering classes/styles appear densely across the file."),
+    ("D06.web.radius_density", "moderate", "design (web)", "Large border-radius tokens repeat densely."),
+    ("D06.web.shadow_density", "moderate", "design (web)", "Strong box-shadows repeat densely."),
+    ("D01.web.glass_density", "moderate", "design (web)", "Glass/backdrop-blur effects repeat densely."),
+    ("D03.web.equal_grid", "moderate", "design (web)", "Three equal columns recur in the layout."),
+    ("D11.web.card_density", "moderate", "design (web)", "Card naming or components appear densely."),
+    ("D10.web.fake_proof", "major", "design (web)", "Placeholder or unsourced social-proof metrics (e.g. 99.9%, Lorem ipsum)."),
+    ("F01.required", "major", "fidelity", "A string specified via --require is missing from the file."),
+]
+
+EMOJI_RE = re.compile(
+    "["
+    "\U0001F300-\U0001F6FF"
+    "\U0001F900-\U0001FAFF"
+    "\u2600-\u27BF"
+    "]"
+)
+
+
+def localized_web(rule_id: str, en_msg: str, en_sug: str, lang: str) -> tuple[str, str]:
+    if lang == "zh-TW" and rule_id in WEB_ZH_MESSAGES:
+        return WEB_ZH_MESSAGES[rule_id]
+    return en_msg, en_sug
 
 
 def mask_nonprose(text: str) -> str:
@@ -114,20 +244,78 @@ def line_number(text: str, index: int) -> int:
     return text.count("\n", 0, index) + 1
 
 
+def line_context(text: str, lineno: int | None, limit: int = 120) -> str | None:
+    if lineno is None:
+        return None
+    lines = text.splitlines()
+    if not 1 <= lineno <= len(lines):
+        return None
+    snippet = re.sub(r"\s+", " ", lines[lineno - 1]).strip()
+    if not snippet:
+        return None
+    return snippet if len(snippet) <= limit else snippet[: limit - 1] + "…"
+
+
 def excerpt_for(text: str, start: int, end: int, limit: int = 140) -> str:
     excerpt = re.sub(r"\s+", " ", text[start:end]).strip()
     return excerpt if len(excerpt) <= limit else excerpt[: limit - 1] + "…"
 
 
-def regex_findings(text: str, rules: Sequence[tuple[str, str, str, str, str]], modality: str) -> list[Finding]:
+def parse_inline_ignores(text: str) -> dict[int, set[str]]:
+    """Parse `michelin-ignore` or `michelin-ignore: RULE1, RULE2` comments per line."""
+    ignores: dict[int, set[str]] = {}
+    lines = text.splitlines()
+    for idx, raw in enumerate(lines, start=1):
+        match = re.search(r"michelin-ignore(?:\s*:\s*([A-Za-z0-9_.,\-\s]+))?", raw, flags=re.IGNORECASE)
+        if not match:
+            continue
+        raw_rules = match.group(1)
+        if raw_rules:
+            tokens = {tok.strip() for tok in re.split(r"[,\s]+", raw_rules) if tok.strip()}
+        else:
+            tokens = {"*"}
+        # Applies to the same line AND the immediately following line.
+        ignores.setdefault(idx, set()).update(tokens)
+        ignores.setdefault(idx + 1, set()).update(tokens)
+    return ignores
+
+
+def rule_matches_ignore(rule_id: str, patterns: Iterable[str]) -> bool:
+    for pat in patterns:
+        if pat == "*" or rule_id == pat or rule_id.startswith(pat + "."):
+            return True
+    return False
+
+
+def regex_findings(
+    text: str,
+    raw_text: str,
+    rules: Sequence[tuple[str, str, str, str, str]],
+    modality: str,
+    lang: str = "en",
+) -> list[Finding]:
     out: list[Finding] = []
     for rule_id, severity, pattern, message, suggestion in rules:
         try:
             iterator = re.finditer(pattern, text, flags=re.IGNORECASE | re.MULTILINE)
         except re.error as exc:
             raise RuntimeError(f"Invalid built-in pattern {rule_id}: {exc}") from exc
+        if modality == "design":
+            message, suggestion = localized_web(rule_id, message, suggestion, lang)
         for match in iterator:
-            out.append(Finding(rule_id, severity, line_number(text, match.start()), excerpt_for(text, match.start(), match.end()), message, suggestion, modality))
+            lineno = line_number(text, match.start())
+            out.append(
+                Finding(
+                    rule_id,
+                    severity,
+                    lineno,
+                    excerpt_for(text, match.start(), match.end()),
+                    message,
+                    suggestion,
+                    modality,
+                    line_context(raw_text, lineno),
+                )
+            )
     return out
 
 
@@ -140,35 +328,127 @@ def coefficient_of_variation(values: Sequence[int]) -> float | None:
     return statistics.pstdev(values) / mean
 
 
-def copy_structure_findings(text: str) -> list[Finding]:
+def copy_structure_findings(text: str, raw_text: str, locale: str, lang: str) -> list[Finding]:
     findings: list[Finding] = []
     body = re.sub(r"```[\s\S]*?```", "", text)
     sentences = [s.strip() for s in re.split(r"(?<=[。！？!?])\s*|(?<=[.!?])\s+(?=[A-Z\"'])", body) if len(s.strip()) >= 4]
     lengths = [len(re.sub(r"\s+", "", s)) for s in sentences]
     cv = coefficient_of_variation(lengths)
     if len(lengths) >= 6 and cv is not None and cv < 0.22:
-        findings.append(Finding("C07.structure.uniform_sentences", "moderate", 1, f"{len(lengths)} sentences, CV={cv:.2f}", "Sentence lengths are unusually uniform, which can create a metronomic rhythm.", "Vary units of thought, not punctuation at random."))
+        msg, sug = (
+            ("句長分布過於均勻，容易形成機械節奏。", "依資訊單位調整長短句，不要隨機加斷句。")
+            if lang == "zh-TW"
+            else ("Sentence lengths are unusually uniform, which can create a metronomic rhythm.", "Vary units of thought, not punctuation at random.")
+        )
+        findings.append(Finding("C07.structure.uniform_sentences", "moderate", 1, f"{len(lengths)} sentences, CV={cv:.2f}", msg, sug))
 
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", body) if len(p.strip()) >= 20 and not p.lstrip().startswith(("#", "- ", "* ", ">"))]
     para_lengths = [len(re.sub(r"\s+", "", p)) for p in paragraphs]
     pcv = coefficient_of_variation(para_lengths)
     if len(para_lengths) >= 4 and pcv is not None and pcv < 0.20:
-        findings.append(Finding("C07.structure.uniform_paragraphs", "moderate", 1, f"{len(para_lengths)} paragraphs, CV={pcv:.2f}", "Paragraphs have nearly identical thickness.", "Let scene, evidence, method, and conclusion paragraphs have different shapes."))
+        msg, sug = (
+            ("各段長度幾乎相同，容易像模板擴寫。", "讓場景、證據、方法與結論段落各有不同厚度。")
+            if lang == "zh-TW"
+            else ("Paragraphs have nearly identical thickness.", "Let scene, evidence, method, and conclusion paragraphs have different shapes.")
+        )
+        findings.append(Finding("C07.structure.uniform_paragraphs", "moderate", 1, f"{len(para_lengths)} paragraphs, CV={pcv:.2f}", msg, sug))
 
     heading_count = len(re.findall(r"^#{1,6}\s+", text, flags=re.MULTILINE))
     bold_count = len(re.findall(r"\*\*[^*\n]+\*\*", text))
     list_count = len(re.findall(r"^\s*(?:[-*+] |\d+[.)] )", text, flags=re.MULTILINE))
     nonempty_lines = max(1, len([line for line in text.splitlines() if line.strip()]))
     if heading_count >= 5 and heading_count / nonempty_lines > 0.18:
-        findings.append(Finding("C12.structure.heading_density", "moderate", 1, f"{heading_count} headings / {nonempty_lines} non-empty lines", "Heading density is high for the amount of content.", "Merge headings that do not improve navigation."))
+        msg, sug = (
+            ("小標密度偏高，接近卡片式 AI 回答排版。", "合併沒有導覽功能的小標。")
+            if lang == "zh-TW"
+            else ("Heading density is high for the amount of content.", "Merge headings that do not improve navigation.")
+        )
+        findings.append(Finding("C12.structure.heading_density", "moderate", 1, f"{heading_count} headings / {nonempty_lines} non-empty lines", msg, sug))
     if bold_count >= 6 and bold_count / nonempty_lines > 0.20:
-        findings.append(Finding("C12.structure.bold_density", "minor", 1, f"{bold_count} bold spans", "Bold emphasis is dense and may resemble answer formatting.", "Reserve bold for true scanning anchors."))
+        msg, sug = (
+            ("粗體強調過密，容易像聊天機器人的重點整理。", "只把粗體留給真正需要掃讀的錨點。")
+            if lang == "zh-TW"
+            else ("Bold emphasis is dense and may resemble answer formatting.", "Reserve bold for true scanning anchors.")
+        )
+        findings.append(Finding("C12.structure.bold_density", "minor", 1, f"{bold_count} bold spans", msg, sug))
     if list_count >= 8 and list_count / nonempty_lines > 0.45:
-        findings.append(Finding("C12.structure.list_density", "moderate", 1, f"{list_count} list items", "Most of the text is formatted as lists.", "Use prose where sequence or comparison is not required."))
+        msg, sug = (
+            ("全文多數內容都拆成條列。", "不需要順序或比較的地方改回連貫段落。")
+            if lang == "zh-TW"
+            else ("Most of the text is formatted as lists.", "Use prose where sequence or comparison is not required.")
+        )
+        findings.append(Finding("C12.structure.list_density", "moderate", 1, f"{list_count} list items", msg, sug))
+
     em_dash = chr(0x2014)
     em_dash_count = text.count(em_dash)
     if em_dash_count >= 3:
-        findings.append(Finding("C07.punctuation.em_dash_density", "minor", line_number(text, text.index(em_dash)), f"{em_dash_count} U+2014 EM DASH characters", "Repeated em dashes may create a mechanical rhythm.", "Keep them where the relation is clear; vary the sentence structure instead of replacing punctuation mechanically."))
+        lineno = line_number(text, text.index(em_dash))
+        msg, sug = (
+            ("破折號出現密度偏高，容易形成機械式轉折節奏。", "只在真正需要補充說明處保留，其餘改用句號、逗號或冒號。")
+            if lang == "zh-TW"
+            else ("Repeated em dashes may create a mechanical rhythm.", "Keep them where the relation is clear; vary the sentence structure instead of replacing punctuation mechanically.")
+        )
+        findings.append(Finding("C07.punctuation.em_dash_density", "minor", lineno, f"{em_dash_count} U+2014 EM DASH characters", msg, sug, "copy", line_context(raw_text, lineno)))
+
+    emojis = EMOJI_RE.findall(body)
+    prose_chars = max(1, len(re.sub(r"\s+", "", body)))
+    if len(emojis) >= 6 and len(emojis) / prose_chars > 0.015:
+        first_emoji = EMOJI_RE.search(text)
+        lineno = line_number(text, first_emoji.start()) if first_emoji else 1
+        emoji_excerpt = f"{len(emojis)} 個 emoji" if lang == "zh-TW" else f"{len(emojis)} emoji characters"
+        msg, sug = (
+            ("短文內裝飾性 emoji 密度偏高（常見於社群貼文模板）。", "只保留有視覺錨點或情緒功能的 1 至 2 個 emoji，其餘刪除。")
+            if lang == "zh-TW"
+            else ("Decorative emoji density is high for the text length.", "Keep only emojis that serve scanning or clear brand tone.")
+        )
+        findings.append(Finding("C12.structure.emoji_density", "moderate", lineno, emoji_excerpt, msg, sug, "copy", line_context(raw_text, lineno)))
+
+    if locale in {"zh-TW", "bilingual"}:
+        # Half-width punctuation sandwiched between CJK characters (excluding URLs/numbers)
+        hw_matches = list(re.finditer(r"[\u4e00-\u9fff][,!?](?=[\u4e00-\u9fff\s]|$)", text))
+        if len(hw_matches) >= 3:
+            hw_lines = sorted({line_number(text, m.start()) for m in hw_matches})
+            lineno = hw_lines[0]
+            lines_note = "、".join(str(n) for n in hw_lines[:6]) + ("…" if len(hw_lines) > 6 else "")
+            findings.append(
+                Finding(
+                    "C10.tw.halfwidth_punct",
+                    "minor",
+                    lineno,
+                    f"第 {lines_note} 行共 {len(hw_matches)} 處中文夾雜半形標點（例如「{hw_matches[0].group(0)}」）",
+                    "繁體中文正文混用半形逗號、驚嘆號或問號，常見於未校對的翻譯或 AI 貼文。",
+                    "繁體中文正文改用全形標點（，！？），程式碼與英文句除外。",
+                    "locale",
+                    line_context(raw_text, lineno),
+                )
+            )
+
+        # Clustered Threads / social-coaching AI clichés (requires >= 2 distinct hits to avoid false positives)
+        cliche_hits: list[tuple[int, str]] = []
+        matched_patterns = 0
+        for pat in THREADS_ZH_CLICHES:
+            m = re.search(pat, text)
+            if m:
+                matched_patterns += 1
+                cliche_hits.append((m.start(), m.group(0)))
+        if matched_patterns >= 2:
+            cliche_hits.sort()
+            hit_lines = sorted({line_number(text, pos) for pos, _ in cliche_hits})
+            lineno = hit_lines[0]
+            lines_note = "、".join(str(n) for n in hit_lines[:6])
+            samples = "、".join(dict.fromkeys(term for _, term in cliche_hits))
+            findings.append(
+                Finding(
+                    "C11.zh.threads_cliche",
+                    "moderate",
+                    lineno,
+                    f"第 {lines_note} 行：{samples}",
+                    "聚集多個社群常見 AI 雞湯／說教口頭禪，容易引發閱讀疲乏。",
+                    "刪掉抽象安撫與口號，換成具體情境、動作或可驗證的觀察。",
+                    "copy",
+                    line_context(raw_text, lineno),
+                )
+            )
     return findings
 
 
@@ -176,7 +456,103 @@ def count_rule(text: str, pattern: str) -> int:
     return len(re.findall(pattern, text, flags=re.IGNORECASE | re.MULTILINE))
 
 
-def web_density_findings(text: str) -> list[Finding]:
+class _CardNestingParser(HTMLParser):
+    """Track true DOM nesting of elements whose class/className contains 'card'."""
+
+    VOID_TAGS = {
+        "area", "base", "br", "col", "embed", "hr", "img", "input",
+        "link", "meta", "param", "source", "track", "wbr",
+    }
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.stack: list[tuple[str, bool]] = []
+        self.nested_hits: list[tuple[int, str]] = []
+
+    @staticmethod
+    def _is_card(attrs: list[tuple[str, str | None]]) -> bool:
+        for key, val in attrs:
+            if key in {"class", "classname"} and val:
+                if re.search(r"\bcard\b", val, flags=re.IGNORECASE):
+                    return True
+        return False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        is_card = self._is_card(attrs)
+        if is_card and any(parent_card for _, parent_card in self.stack):
+            lineno, _ = self.getpos()
+            class_val = next((v for k, v in attrs if k in {"class", "classname"} and v), "card")
+            self.nested_hits.append((lineno, f"<{tag} class=\"{class_val}\">"))
+        if tag.lower() not in self.VOID_TAGS:
+            self.stack.append((tag.lower(), is_card))
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self._is_card(attrs) and any(parent_card for _, parent_card in self.stack):
+            lineno, _ = self.getpos()
+            class_val = next((v for k, v in attrs if k in {"class", "classname"} and v), "card")
+            self.nested_hits.append((lineno, f"<{tag} class=\"{class_val}\" />"))
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        for idx in range(len(self.stack) - 1, -1, -1):
+            if self.stack[idx][0] == t:
+                del self.stack[idx:]
+                break
+
+
+def detect_nested_cards(text: str, lang: str) -> list[Finding]:
+    parser = _CardNestingParser()
+    try:
+        parser.feed(text)
+    except Exception:
+        return []
+    msg, sug = localized_web(
+        "D04.web.nested_cards",
+        "A card container is nested inside another card container.",
+        "Try grouping with alignment, whitespace, or dividers before nesting another card.",
+        lang,
+    )
+    out: list[Finding] = []
+    for lineno, excerpt in parser.nested_hits:
+        out.append(Finding("D04.web.nested_cards", "moderate", lineno, excerpt, msg, sug, "design", line_context(text, lineno)))
+    return out
+
+
+def detect_focus_removal(text: str, lang: str) -> list[Finding]:
+    """Flag outline removal only when no visible focus replacement is present nearby or in CSS."""
+    findings: list[Finding] = []
+    has_css_focus_visible = bool(re.search(r":focus-visible\b", text, flags=re.IGNORECASE))
+    msg, sug = localized_web(
+        "D12.web.focus",
+        "Focus styling may be removed without a visible replacement.",
+        "Add a clear :focus-visible treatment.",
+        lang,
+    )
+    for match in re.finditer(r"outline\s*:\s*none|\boutline-none\b", text, flags=re.IGNORECASE):
+        start, end = match.start(), match.end()
+        window = text[max(0, start - 160): min(len(text), end + 200)]
+        if re.search(r"focus-visible|:focus\b", window, flags=re.IGNORECASE):
+            continue
+        # In stylesheets, :focus-visible often lives in the next rule block for the same selector.
+        if "outline-none" not in match.group(0).lower() and has_css_focus_visible:
+            continue
+        lineno = line_number(text, start)
+        findings.append(
+            Finding(
+                "D12.web.focus",
+                "major",
+                lineno,
+                excerpt_for(text, start, end),
+                msg,
+                sug,
+                "design",
+                line_context(text, lineno),
+            )
+        )
+    return findings
+
+
+def web_density_findings(text: str, lang: str) -> list[Finding]:
     findings: list[Finding] = []
     checks = [
         ("D02.web.center_density", r"\btext-center\b|text-align\s*:\s*center|justify-content\s*:\s*center|align-items\s*:\s*center", 6, "Centering appears throughout the source.", "Choose where centering supports the concept and use stronger directional hierarchy elsewhere."),
@@ -189,31 +565,66 @@ def web_density_findings(text: str) -> list[Finding]:
     for rule_id, pattern, threshold, message, suggestion in checks:
         count = count_rule(text, pattern)
         if count >= threshold:
-            findings.append(Finding(rule_id, "moderate", 1, f"{count} matches", message, suggestion, "design"))
+            msg, sug = localized_web(rule_id, message, suggestion, lang)
+            findings.append(Finding(rule_id, "moderate", 1, f"{count} matches", msg, sug, "design"))
     fake_proof = re.search(r"\b(?:99\.9%|10,?000\+|100k\+|trusted by thousands|company a|logo\s*[1-9]|lorem ipsum)\b", text, flags=re.IGNORECASE)
     if fake_proof:
-        findings.append(Finding("D10.web.fake_proof", "major", line_number(text, fake_proof.start()), excerpt_for(text, fake_proof.start(), fake_proof.end()), "Potential placeholder or unsupported proof appears in the design source.", "Replace it with traceable evidence or remove the social-proof claim.", "design"))
+        lineno = line_number(text, fake_proof.start())
+        msg, sug = localized_web(
+            "D10.web.fake_proof",
+            "Potential placeholder or unsupported proof appears in the design source.",
+            "Replace it with traceable evidence or remove the social-proof claim.",
+            lang,
+        )
+        findings.append(Finding("D10.web.fake_proof", "major", lineno, excerpt_for(text, fake_proof.start(), fake_proof.end()), msg, sug, "design", line_context(text, lineno)))
     return findings
 
 
 def infer_locale(text: str) -> str:
-    if re.search(r"[\u4e00-\u9fff]", text):
+    prose = mask_nonprose(text)
+    # Strip HTML tags so web markup attributes don't inflate English word counts.
+    prose_no_tags = re.sub(r"<[^>]+>", " ", prose)
+    cjk_count = len(re.findall(r"[\u4e00-\u9fff]", prose_no_tags))
+    en_words = re.findall(r"\b[A-Za-z]{3,}\b", prose_no_tags)
+    if cjk_count > 0:
+        if len(en_words) >= 12 and len(re.findall(r"[A-Za-z]{3,}\s+[A-Za-z]{3,}\s+[A-Za-z]{3,}", prose_no_tags)) >= 1:
+            return "bilingual"
         return "zh-TW"
     return "en"
 
 
 def infer_modality(path: Path, text: str) -> str:
-    if path.suffix.lower() in {".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".ts", ".jsx", ".tsx", ".vue", ".svelte", ".astro"}:
+    if path.suffix.lower() in WEB_SUFFIXES:
         return "web"
-    if re.search(r"<(?:html|div|section|main|button|style)\b|\b(?:className|tailwind|grid-cols-)\b", text, flags=re.IGNORECASE):
+    prose = mask_nonprose(text)
+    # Require real markup attributes or multiple structural HTML tags so prose mentions like "<section>" stay text.
+    if re.search(r"\b(?:className|tailwind|grid-cols-)\b", prose, flags=re.IGNORECASE):
+        return "web"
+    attr_tags = re.findall(r"<(?:html|div|section|main|button|style|article|header|nav|img)\b[^>]*\b(?:class|style|src|href|id)\s*=", prose, flags=re.IGNORECASE)
+    if attr_tags:
         return "web"
     return "text"
 
 
+def resolve_report_lang(lang_arg: str, locale: str) -> str:
+    if lang_arg in {"zh-TW", "en"}:
+        return lang_arg
+    return "zh-TW" if locale in {"zh-TW", "bilingual"} else "en"
+
+
 def deduplicate(findings: Iterable[Finding]) -> list[Finding]:
-    seen: set[tuple[str, int, str]] = set()
+    seen: set[tuple[str, int | None, str]] = set()
     out: list[Finding] = []
-    for finding in sorted(findings, key=lambda f: (f.line, {"major": 0, "moderate": 1, "minor": 2}.get(f.severity, 3), f.rule_id)):
+    # Put missing required strings (line is None, fidelity) first, then by line & severity.
+    for finding in sorted(
+        findings,
+        key=lambda f: (
+            0 if f.rule_id == "F01.required" else 1,
+            0 if f.line is None else f.line,
+            {"major": 0, "moderate": 1, "minor": 2}.get(f.severity, 3),
+            f.rule_id,
+        ),
+    ):
         key = (finding.rule_id, finding.line, finding.excerpt)
         if key not in seen:
             seen.add(key)
@@ -221,121 +632,406 @@ def deduplicate(findings: Iterable[Finding]) -> list[Finding]:
     return out
 
 
-def build_report(path: Path, text: str, locale: str, modality: str, required: Sequence[str] = ()) -> dict:
+def build_report(
+    path: Path,
+    text: str,
+    locale: str,
+    modality: str,
+    required: Sequence[str] = (),
+    ignore: Sequence[str] = (),
+    lang: str = "auto",
+) -> dict:
+    report_lang = resolve_report_lang(lang, locale)
     findings: list[Finding] = []
     prose = mask_nonprose(text)
-    if locale == "zh-TW":
-        findings.extend(regex_findings(prose, ZH_RULES, "copy"))
-        findings.extend(regex_findings(prose, TW_RULES, "locale"))
-    else:
-        findings.extend(regex_findings(prose, EN_RULES, "copy"))
-    findings.extend(copy_structure_findings(prose))
+    if locale in {"zh-TW", "bilingual"}:
+        findings.extend(regex_findings(prose, text, ZH_RULES, "copy", report_lang))
+        findings.extend(regex_findings(prose, text, TW_RULES, "locale", report_lang))
+    if locale in {"en", "bilingual"}:
+        findings.extend(regex_findings(prose, text, EN_RULES, "copy", report_lang))
+    findings.extend(copy_structure_findings(prose, text, locale, report_lang))
     if modality == "web":
-        findings.extend(regex_findings(text, WEB_RULES, "design"))
-        findings.extend(web_density_findings(text))
-    findings = deduplicate(findings)
+        findings.extend(regex_findings(text, text, WEB_RULES, "design", report_lang))
+        findings.extend(detect_nested_cards(text, report_lang))
+        findings.extend(detect_focus_removal(text, report_lang))
+        findings.extend(web_density_findings(text, report_lang))
+
+    inline_ignores = parse_inline_ignores(text)
+    filtered: list[Finding] = []
+    for f in findings:
+        if ignore and rule_matches_ignore(f.rule_id, ignore):
+            continue
+        if f.line is not None and f.line in inline_ignores and rule_matches_ignore(f.rule_id, inline_ignores[f.line]):
+            continue
+        filtered.append(f)
+
+    findings = filtered
+
+    checked_required: list[str] = []
+    passed_required: list[str] = []
+    missing_required: list[str] = []
+    normalized_text = text.replace("\r\n", "\n")
     for term in dict.fromkeys(required):
         if not term.strip():
             raise ValueError("--require needs non-blank text")
-        if term not in text:
+        checked_required.append(term)
+        norm_term = term.replace("\r\n", "\n")
+        if term in text or norm_term in normalized_text:
+            passed_required.append(term)
+        else:
+            missing_required.append(term)
             message, suggestion = (
                 ("未找到指定保留的字串。", "核對原稿與條件，確認數字、單位和限制是否改變。")
-                if locale == "zh-TW" else
-                ("Required text is missing.", "Check the original wording, quantities and conditions.")
+                if report_lang == "zh-TW"
+                else ("Required text is missing.", "Check the original wording, quantities and conditions.")
             )
             # Absence applies to the whole file. Do not invent a line number.
-            findings.append(Finding("F01.required", "major", None, term, message, suggestion, "fidelity"))
+            findings.append(Finding("F01.required", "major", None, term, message, suggestion, "fidelity", None))
+
+    findings = deduplicate(findings)
     counts = {level: sum(1 for f in findings if f.severity == level) for level in ("major", "moderate", "minor")}
-    return {
+    notice = (
+        "檢查結果僅供審稿定位，不能作為作者身分或 AI 生成的證明。"
+        if report_lang == "zh-TW"
+        else "Findings are review prompts, not proof of AI authorship."
+    )
+    report: dict = {
         "file": str(path),
         "locale": locale,
         "modality": modality,
-        "notice": "Findings are review prompts, not proof of AI authorship.",
+        "lang": report_lang,
+        "notice": notice,
         "counts": counts,
         "findings": [asdict(f) for f in findings],
     }
+    if checked_required:
+        report["required"] = {
+            "checked": checked_required,
+            "passed": passed_required,
+            "missing": missing_required,
+        }
+    return report
 
 
 def render_text(report: dict) -> str:
+    if "reports" in report:
+        return render_multi_text(report)
     counts = report["counts"]
+    lang = report.get("lang", "en")
+    zh = (lang == "zh-TW")
     lines = [
         f"Michelin lint: {report['file']}",
         f"locale={report['locale']} modality={report['modality']} major={counts['major']} moderate={counts['moderate']} minor={counts['minor']}",
         report["notice"],
-        "",
     ]
+    if zh:
+        lines.append("嚴重度說明：[MAJOR] 必改／規格紅線 · [MODERATE] 建議優先修 · [MINOR] 視情境微調")
+    req = report.get("required")
+    if req:
+        if zh:
+            lines.append(
+                f"必留文字核對：通過 {len(req['passed'])}/{len(req['checked'])}"
+                + (f"（通過：{'、'.join(req['passed'])}）" if req["passed"] else "")
+                + (f"（缺少：{'、'.join(req['missing'])}）" if req["missing"] else "")
+            )
+        else:
+            lines.append(
+                f"Required text check: {len(req['passed'])}/{len(req['checked'])} passed"
+                + (f" (passed: {', '.join(req['passed'])})" if req["passed"] else "")
+                + (f" (missing: {', '.join(req['missing'])})" if req["missing"] else "")
+            )
+    lines.append("")
     if not report["findings"]:
-        lines.append("No built-in rule matched. This does not prove the artifact is human-authored or high quality.")
+        lines.append(
+            "未命中內建規則。這不代表作品已由人類撰寫或品質無虞。"
+            if zh
+            else "No built-in rule matched. This does not prove the artifact is human-authored or high quality."
+        )
         return "\n".join(lines)
     for index, finding in enumerate(report["findings"], start=1):
-        place = "in file" if finding["line"] is None else f"at line {finding['line']}"
-        lines.extend([
-            f"{index}. [{finding['severity'].upper()}] {finding['rule_id']} {place}",
-            f"   Evidence: {finding['excerpt']}",
-            f"   Why: {finding['message']}",
-            f"   Move: {finding['suggestion']}",
-            "",
-        ])
+        if finding["line"] is None:
+            place = "in file"
+        else:
+            place = f"第 {finding['line']} 行" if zh else f"at line {finding['line']}"
+        lines.append(f"{index}. [{finding['severity'].upper()}] {finding['rule_id']} {place}")
+        if finding["rule_id"] == "F01.required":
+            ev_label = "缺少必留文字：" if zh else "Missing required text: "
+        else:
+            ev_label = "命中片段：" if zh else "Evidence: "
+        why_label = "原因：" if zh else "Why: "
+        sug_label = "建議：" if zh else "Suggestion: "
+        ctx_label = "原句：" if zh else "Line: "
+        lines.append(f"   {ev_label}{finding['excerpt']}")
+        if finding.get("context") and finding["context"] != finding["excerpt"]:
+            lines.append(f"   {ctx_label}{finding['context']}")
+        lines.append(f"   {why_label}{finding['message']}")
+        lines.append(f"   {sug_label}{finding['suggestion']}")
+        lines.append("")
     return "\n".join(lines).rstrip()
 
 
+def render_multi_text(bundle: dict) -> str:
+    counts = bundle["counts"]
+    lines = [
+        f"Michelin lint summary ({len(bundle['reports'])} files): "
+        f"major={counts['major']} moderate={counts['moderate']} minor={counts['minor']}",
+        "",
+    ]
+    for sub in bundle["reports"]:
+        lines.append(render_text(sub))
+        lines.append("\n" + "-" * 60 + "\n")
+    return "\n".join(lines).rstrip()
+
+
+def all_known_rule_ids() -> set[str]:
+    ids = {r[0] for r in ZH_RULES}
+    ids.update(r[0] for r in TW_RULES)
+    ids.update(r[0] for r in EN_RULES)
+    ids.update(r[0] for r in WEB_RULES)
+    ids.update(r[0] for r in STRUCTURAL_RULE_CATALOG)
+    return ids
+
+
+def render_rule_catalog() -> str:
+    rows: list[tuple[str, str, str, str]] = []
+    for rid, sev, _, msg, _ in ZH_RULES:
+        rows.append((rid, sev, "copy (zh-TW)", msg))
+    for rid, sev, _, msg, _ in TW_RULES:
+        rows.append((rid, sev, "locale (zh-TW)", msg))
+    for rid, sev, _, msg, _ in EN_RULES:
+        rows.append((rid, sev, "copy (en)", msg))
+    for rid, sev, _, msg, _ in WEB_RULES:
+        rows.append((rid, sev, "design (web)", msg))
+    for rid, sev, mod, msg in STRUCTURAL_RULE_CATALOG:
+        rows.append((rid, sev, mod, msg))
+    lines = ["Michelin lint built-in rules (use --ignore RULE_ID or prefix to skip):", ""]
+    for rid, sev, mod, msg in sorted(rows, key=lambda r: r[0]):
+        lines.append(f"- {rid} [{sev}] ({mod}): {msg}")
+    return "\n".join(lines)
+
+
+def expand_targets(raw_targets: Sequence[str]) -> list[Path | str]:
+    targets: list[Path | str] = []
+    stdin_seen = False
+    for item in raw_targets:
+        if item == "-":
+            if stdin_seen:
+                raise ValueError("stdin ('-') can only be specified once")
+            stdin_seen = True
+            targets.append("-")
+            continue
+        p = Path(item)
+        if p.is_dir():
+            found = sorted(
+                child
+                for child in p.rglob("*")
+                if child.is_file()
+                and child.suffix.lower() in SCAN_SUFFIXES
+                and not any(part in IGNORED_DIR_NAMES for part in child.relative_to(p).parts)
+            )
+            if not found:
+                raise ValueError(f"no supported text/web files found under directory: {p}")
+            targets.extend(found)
+        else:
+            targets.append(p)
+    return targets
+
+
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Locate common AI-flavor cues in copy and web source. Not an authorship detector.")
-    parser.add_argument("file", type=Path, help="UTF-8 text, Markdown, HTML, CSS, JSX, TSX, Vue, or Svelte file")
-    parser.add_argument("--locale", choices=["auto", "zh-TW", "en"], default="auto")
-    parser.add_argument("--modality", choices=["auto", "text", "web"], default="auto")
-    parser.add_argument("--format", choices=["text", "json"], default="text")
-    parser.add_argument("--output", type=Path, help="Write the report to a path separate from the draft")
-    parser.add_argument("--require", action="append", default=[], metavar="TEXT",
-                        help="Require a literal, case-sensitive string in the file (repeatable)")
-    parser.add_argument("--fail-on", choices=["never", "major", "moderate", "any"], default="major")
+    epilog = (
+        "Directory scanning skips: .git, __pycache__, node_modules, dist, build, .next, .venv, venv.\n"
+        "JSON shape: single file -> {\"file\", \"counts\", \"findings\", ...}; multiple files -> {\"files\", \"counts\", \"reports\": [...]}.\n\n"
+        "Exit codes:\n"
+        "  0  No findings met the --fail-on threshold (or --fail-on never).\n"
+        "  1  At least one finding met the --fail-on threshold (default: major).\n"
+        "  2  Input, file, or argument error.\n\n"
+        "Examples:\n"
+        "  python3 scripts/michelin_lint.py draft.md --require 'NT$299' --output report.txt\n"
+        "  python3 scripts/michelin_lint.py src/ --format json --output ci-lint.json --ignore D12.web.alt\n"
+        "  cat draft.md | python3 scripts/michelin_lint.py - --fail-on never\n"
+    )
+    parser = argparse.ArgumentParser(
+        description="Locate common AI-flavor cues in copy and web source. Not an authorship detector.",
+        epilog=epilog,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "files",
+        nargs="*",
+        help="One or more UTF-8 files, directories to scan recursively, or '-' to read stdin",
+    )
+    parser.add_argument(
+        "--locale",
+        choices=["auto", "zh-TW", "en", "bilingual"],
+        default="auto",
+        help="Rule locale to apply (default: auto; detects zh-TW, en, or bilingual)",
+    )
+    parser.add_argument(
+        "--modality",
+        choices=["auto", "text", "web"],
+        default="auto",
+        help="Content modality (default: auto; infers web for HTML/CSS/JS/TS/JSX/TSX/Vue/Svelte/Astro)",
+    )
+    parser.add_argument(
+        "--format",
+        choices=["auto", "text", "json"],
+        default="auto",
+        help="Output format (default: auto — writes json when --output ends with .json, else text)",
+    )
+    parser.add_argument(
+        "--lang",
+        choices=["auto", "zh-TW", "en"],
+        default="auto",
+        help="Report label language (default: auto — zh-TW for zh-TW/bilingual, en for en; pass --lang en for English labels on bilingual files)",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="Write the report to a path separate from any input file (prints a 1-line summary to stdout)",
+    )
+    parser.add_argument(
+        "--require",
+        action="append",
+        default=[],
+        metavar="TEXT",
+        help="Require a literal, case-sensitive string in the file (repeatable; use single quotes around $ in bash)",
+    )
+    parser.add_argument(
+        "--ignore",
+        action="append",
+        default=[],
+        metavar="RULE",
+        help="Ignore a rule ID or prefix, e.g. D12.web.alt or C10.tw (repeatable; warns if unknown)",
+    )
+    parser.add_argument(
+        "--fail-on",
+        choices=["never", "major", "moderate", "any"],
+        default="major",
+        help="Return exit code 1 when findings reach this severity (default: major)",
+    )
+    parser.add_argument(
+        "--list-rules",
+        action="store_true",
+        help="Print all built-in rule IDs and exit 0",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
-    try:
-        text = args.file.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        print(f"error: file not found: {args.file}", file=sys.stderr)
-        return 2
-    except UnicodeDecodeError as exc:
-        print(f"error: expected UTF-8 text: {exc}", file=sys.stderr)
-        return 2
-    except OSError as exc:
-        print(f"error: cannot read {args.file}: {exc}", file=sys.stderr)
+    if args.list_rules:
+        print(render_rule_catalog())
+        return 0
+    if not args.files:
+        print("error: specify at least one file, directory, or '-' for stdin (or use --list-rules)", file=sys.stderr)
         return 2
 
-    locale = infer_locale(text) if args.locale == "auto" else args.locale
-    modality = infer_modality(args.file, text) if args.modality == "auto" else args.modality
+    known_rules = all_known_rule_ids()
+    for pat in args.ignore:
+        if pat == "F01" or pat.startswith("F01."):
+            print(f"warning: --ignore {pat!r} cannot suppress --require checks", file=sys.stderr)
+        elif not any(rule_matches_ignore(rid, [pat]) for rid in known_rules):
+            print(f"warning: --ignore pattern {pat!r} did not match any built-in rule (run --list-rules)", file=sys.stderr)
+
     try:
-        report = build_report(args.file, text, locale, modality, args.require)
-    except ValueError as exc:
+        targets = expand_targets(args.files)
+    except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    output = json.dumps(report, ensure_ascii=False, indent=2) if args.format == "json" else render_text(report)
+
+    # Protect every input file before doing any work or writing output.
+    if args.output:
+        for target in targets:
+            if isinstance(target, Path):
+                try:
+                    if (
+                        args.output.resolve() == target.resolve()
+                        or (args.output.exists() and target.exists() and args.output.samefile(target))
+                    ):
+                        print("error: --output must be a different file from the draft", file=sys.stderr)
+                        return 2
+                except OSError:
+                    pass
+
+    reports: list[dict] = []
+    for target in targets:
+        if target == "-":
+            try:
+                raw_bytes = sys.stdin.buffer.read()
+                text = raw_bytes.decode("utf-8")
+            except UnicodeDecodeError as exc:
+                print(f"error: expected UTF-8 text on stdin: {exc}", file=sys.stderr)
+                return 2
+            except OSError as exc:
+                print(f"error: cannot read stdin: {exc}", file=sys.stderr)
+                return 2
+            path = Path("<stdin>")
+        else:
+            path = target
+            try:
+                text = path.read_text(encoding="utf-8")
+            except FileNotFoundError:
+                print(f"error: file not found: {path}", file=sys.stderr)
+                return 2
+            except UnicodeDecodeError as exc:
+                print(f"error: expected UTF-8 text in {path}: {exc}", file=sys.stderr)
+                return 2
+            except OSError as exc:
+                print(f"error: cannot read {path}: {exc}", file=sys.stderr)
+                return 2
+
+        locale = infer_locale(text) if args.locale == "auto" else args.locale
+        modality = infer_modality(path, text) if args.modality == "auto" else args.modality
+        try:
+            reports.append(build_report(path, text, locale, modality, args.require, args.ignore, args.lang))
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
+    if len(reports) == 1:
+        payload = reports[0]
+        counts = payload["counts"]
+    else:
+        counts = {
+            level: sum(r["counts"][level] for r in reports)
+            for level in ("major", "moderate", "minor")
+        }
+        payload = {
+            "files": [r["file"] for r in reports],
+            "counts": counts,
+            "reports": reports,
+        }
+
+    fmt = args.format
+    if fmt == "auto":
+        fmt = "json" if (args.output and args.output.suffix.lower() == ".json") else "text"
+
+    output = json.dumps(payload, ensure_ascii=False, indent=2) if fmt == "json" else render_text(payload)
+
+    exit_code = 0
+    if args.fail_on == "major" and counts["major"]:
+        exit_code = 1
+    elif args.fail_on == "moderate" and (counts["major"] or counts["moderate"]):
+        exit_code = 1
+    elif args.fail_on == "any" and sum(counts.values()):
+        exit_code = 1
+
     if args.output:
         try:
-            if (args.output.resolve() == args.file.resolve()
-                    or (args.output.exists() and args.output.samefile(args.file))):
-                print("error: --output must be a different file from the draft", file=sys.stderr)
-                return 2
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(output + "\n", encoding="utf-8")
         except OSError as exc:
             print(f"error: cannot write {args.output}: {exc}", file=sys.stderr)
             return 2
+        status_note = f"exit={exit_code} (--fail-on {args.fail_on})"
+        print(
+            f"Michelin lint: wrote {fmt} report to {args.output} "
+            f"(major={counts['major']} moderate={counts['moderate']} minor={counts['minor']}; {status_note})"
+        )
     else:
         print(output)
 
-    counts = report["counts"]
-    if args.fail_on == "never":
-        return 0
-    if args.fail_on == "major":
-        return 1 if counts["major"] else 0
-    if args.fail_on == "moderate":
-        return 1 if counts["major"] or counts["moderate"] else 0
-    return 1 if sum(counts.values()) else 0
+    return exit_code
 
 
 if __name__ == "__main__":

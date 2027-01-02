@@ -37,6 +37,25 @@ class PackageSkillTests(unittest.TestCase):
                 self.assertEqual(handle.namelist(), sorted(handle.namelist()))
                 self.assertIn("michelin/MANIFEST.json", handle.namelist())
 
+    def test_rejects_invalid_date_and_nested_non_dist_output_dir(self):
+        import contextlib, io
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "michelin"
+            root.mkdir()
+            (root / "SKILL.md").write_text(
+                "---\nname: michelin\ndescription: Test.\nmetadata:\n  version: \"1.2.3\"\n---\n",
+                encoding="utf-8",
+            )
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = module.main(["--root", str(root), "--date", "2027-99-99"])
+            self.assertEqual(rc, 2)
+            self.assertIn("invalid --date", err.getvalue())
+
+            with self.assertRaisesRegex(ValueError, "inside the skill root"):
+                module.build_release(root, root / "custom_out", "2027-01-02")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -60,6 +60,12 @@ success_signal: 使用者能在 30 秒內找到試用限制
 - accessibility baseline
 - 允許的例外與禁止的預設
 
+## 對應範本與套用方式
+
+- **品牌聲音檔**：複製 [templates/voice-profile.yaml](../templates/voice-profile.yaml) 到專案中填寫（或提供 5–10 篇真實樣本請 AI agent 以 `calibrate` 模式協助歸納）。後續請 agent `revise`／`create` 時一併附上即可生效。
+- **設計審稿需求**：複製 [templates/design-brief.yaml](../templates/design-brief.yaml) 鎖定品牌方向、反參考與必要介面狀態。
+- `michelin_lint.py` 為通用靜態規則掃描器，目前不自動讀取 YAML；品牌層級的語氣與視覺判斷由 agent 依範本執行。
+
 ## Profile validation
 
 Profile 建立後，用兩類 holdout 任務測試：
