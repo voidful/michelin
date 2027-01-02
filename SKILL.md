@@ -4,7 +4,7 @@ description: Audit, rewrite, redesign, and validate Traditional Chinese for Taiw
 license: MIT
 compatibility: Works with skill-compatible agents that can read Markdown. Optional Python scripts use only the standard library.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   languages: "zh-TW,en"
   modalities: "copy,visual-design,mixed"
 ---
@@ -180,15 +180,16 @@ Brief 已足夠時，不要追問。Brief 的兩種合理解讀會導致完全�
 
 詳見 [references/copy-zh-TW.md](references/copy-zh-TW.md)。
 
-#### English
+#### English & Academic Writing
 
-- Prefer direct subjects, concrete verbs, specific evidence, and varied but controlled rhythm.
-- Remove ceremonial openings, generic significance claims, vague attribution, false reversals, tricolon habits, and conclusion templates.
-- Match the genre. Legal, academic, technical, product, editorial, and conversational English need different levels of compression and personality.
-- Do not add slang, contractions, fragments, profanity, anecdotes, or first-person claims unless the voice and setting support them.
-- Treat non-native English as a valid voice. Do not erase it merely to satisfy a detector.
+- Prefer direct subjects, concrete verbs (`compute`, `measure`, `compare`, `train`), specific evidence, and varied but controlled rhythm.
+- Remove ceremonial openings (`In recent years, rapid advancements...`), generic significance claims, vague attribution, false reversals, tricolon habits, conclusion templates, and post-2023 excess academic vocabulary (`delve`, `underscore`, `intricate`, `meticulous`, `pivotal`, `showcase`, `tapestry`, `plays a vital/crucial role`).
+- **Punctuation & parenthetical discipline**: Do not use mid-sentence colons (`:`) as restatement shortcuts (`The problem: ...`), avoid stitching prose clauses with semicolons (`;`), avoid em-dash (`—`) clutter, and never insert awkward parenthetical shorthand glosses like `(50 = equal)` or `(1 = low, 5 = high)`. Write scales and explanations in plain prose, and reserve `()` in papers for citations, first-use acronyms, exact statistics like `(p < 0.01)`, and figure/table references.
+- **Pre-GPT-4 conference style (ACL / NAACL / EMNLP / ICML / ICLR / NeurIPS)**: Open directly with the problem, keep abstracts concrete and quantitative, put evidence-grounded limits in a dedicated Limitations section rather than adding defensive hedges to every sentence, and preserve clear non-native scholarly English.
+- **Academic revision discipline**: Apply an Area Chair lens before polishing prose (cut inflated claims and empty evaluative summaries first without altering facts), never do blind synonym swapping on fixed domain terms, verify every citation and figure/table number against the text, and read aloud to delete "too-smooth, zero-information" sentences.
+- Match the genre. Legal, academic, technical, product, editorial, and conversational English need different levels of compression and personality. Do not add slang, contractions, fragments, profanity, anecdotes, or first-person claims unless the voice and setting support them.
 
-See [references/copy-en.md](references/copy-en.md).
+See [references/copy-en.md](references/copy-en.md) and [references/academic-en.md](references/academic-en.md).
 
 ### 6. Fidelity gate
 
@@ -312,6 +313,7 @@ Validator 必須回傳最多三個 failure families。生成者只修改這些�
 - [AI 味 taxonomy](references/taxonomy.md)
 - [台灣繁體中文](references/copy-zh-TW.md)
 - [English copy](references/copy-en.md)
+- [Academic English（pre-GPT-4 論文慣例）](references/academic-en.md)
 - [設計與前端](references/design.md)
 - [Voice 與 brief](references/voice-and-brief.md)
 - [Validation protocol](references/validation.md)

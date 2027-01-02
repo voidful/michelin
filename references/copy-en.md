@@ -77,6 +77,19 @@ Do not vary sentence length by adding random fragments. Vary the unit of thought
 
 Avoid ending every section with a slogan, universal lesson, or restated thesis. End on a result, limitation, action, image, quotation, or unresolved tradeoff when appropriate.
 
+### Punctuation and parenthetical discipline
+
+Community audits on X and Threads, alongside empirical studies of LLM writing, show that punctuation habits quickly make English prose feel synthetic:
+
+- **Mid-sentence colons (`:`)**: Avoid using colons as punchy restatement shortcuts (`The problem: nobody checks edge cases.`, `Key finding: latency doubled.`). Write a normal sentence with a verb instead. Keep colons for vertical list lead-ins after a complete sentence, ratios, or formal labels.
+- **Prose semicolons (`;`)**: Avoid joining ordinary clauses with semicolons. Split into two sentences with a period, or use `and`, `but`, or `while`. Keep semicolons for multi-author citations `(A, 2020; B, 2021)` and lists whose items contain internal commas.
+- **Awkward parentheses `()` and shorthand glosses**: Do not insert compressed key-value glosses such as `(50 = equal)` or `(1 = poor, 5 = excellent)` or stack side-comments inside parentheses. State scales and explanations in plain prose (`where 50 indicates parity`, `on a 1-to-5 scale`). Reserve parentheses for citations, first-use acronyms, exact statistics like `(p < 0.01)`, and table or figure pointers.
+- **Em dashes (`—`)**: Avoid using em dashes for dramatic mid-sentence asides in every paragraph. Prefer commas, periods, or cleaner clause order.
+
+### Academic and research papers (pre-GPT-4 conventions)
+
+For ACL, NAACL, EMNLP, ICML, ICLR, NeurIPS, and journal prose, follow pre-2023 scholarly conventions: open directly with the technical problem, use plain verbs (`compute`, `measure`, `train`, `evaluate`), avoid post-2023 excess style words (`delve`, `underscore`, `intricate`, `meticulous`, `pivotal`, `showcase`, `tapestry`), and place evidence-backed limitations in a dedicated Limitations section instead of adding defensive hedges to every sentence. See [references/academic-en.md](academic-en.md) for section-by-section conventions, before/after examples, and a prompting checklist.
+
 ## Active voice without dogma
 
 Name the actor when responsibility matters:
@@ -111,6 +124,7 @@ Do not define voice by a list of signature phrases. Repeated catchphrases turn a
 - Does every claim have an actor, evidence, or explicit status as judgment?
 - Did the revision change facts, certainty, or responsibility?
 - Are the opening and ending doing content work?
+- Did you remove mid-sentence colons, prose semicolons, em-dash clutter, and awkward `(50 = equal)` parenthetical glosses?
 - Do paragraphs differ because their functions differ?
 - Is the voice appropriate for this publication and audience?
 - Did any local rewrite create a new cliché elsewhere?

@@ -6,13 +6,14 @@
 
 It supports:
 
-- English and Traditional Chinese (Taiwan) copywriting
+- English and Traditional Chinese (Taiwan) copywriting, including technical docs and academic papers
+- Pre-GPT-4 (2017–2022) ACL / NAACL / EMNLP / ICML / ICLR / NeurIPS paper conventions and English punctuation discipline (`:`, `;`, `()`, `—`) — see [references/academic-en.md](references/academic-en.md)
 - Visual and frontend design critique for websites, product UI, dashboards, forms, docs, and slides
 - Auditing, targeted rewriting, and redesigning existing drafts
 - Building brand voice and design profiles from real samples (`templates/voice-profile.yaml`, `templates/design-brief.yaml`)
 - Independent blind A/B validation, non-inferiority quality gates, and targeted revision loops
 
-[Skill instructions](SKILL.md) · [Scripts](scripts) · [Evals](evals) · [Templates](templates) · [Tests](tests) · [Validation status](VALIDATION.md)
+[Skill instructions](SKILL.md) · [Academic English](references/academic-en.md) · [Scripts](scripts) · [Evals](evals) · [Templates](templates) · [Tests](tests) · [Validation status](VALIDATION.md)
 
 ## Why four layers instead of a banned-word list
 
@@ -74,6 +75,10 @@ Use michelin in audit mode on this English product announcement. List only the t
 
 ```text
 Use michelin to revise this release note. Keep the technical tone and preserve `v3.2.0` and `max 500 req/min` verbatim. Remove ceremonial framing and vague claims.
+```
+
+```text
+Use michelin with references/academic-en.md to revise this ACL/ICLR abstract. Match pre-GPT-4 paper style, remove mid-sentence colons, prose semicolons, and shorthand glosses like `(50 = equal)`, and keep all numbers, citations, and fixed terms verbatim.
 ```
 
 ```text
@@ -176,6 +181,7 @@ michelin/
 ├── references/
 │   ├── taxonomy.md              # Failure family codes (English quick table + zh-TW details)
 │   ├── copy-en.md               # English copy guidelines & examples
+│   ├── academic-en.md           # Pre-GPT-4 ACL/ICML/ICLR/NeurIPS conventions & punctuation rules
 │   ├── copy-zh-TW.md            # Taiwan Traditional Chinese guidelines
 │   ├── design.md                # Anti-slop UI/frontend guidelines
 │   ├── voice-and-brief.md       # Voice & design profile calibration

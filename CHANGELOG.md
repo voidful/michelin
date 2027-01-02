@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 - 2027-01-02
+
+- 新增英文學術寫作與 GPT-4 前（2017–2022）頂會慣例指南 [references/academic-en.md](references/academic-en.md)，整合 ACL／NAACL／EMNLP／ICML／ICLR／NeurIPS 論文結構慣例、2024–2026 實證研究，以及 Threads、X 與小紅書研究社群實作經驗（含 Area Chair 視角先審論點、禁止機械同義詞替換、三步減法與朗讀檢查）。
+- 強化英文與學術標點紀律（`SKILL.md`、`references/copy-en.md`、`references/taxonomy.md`）：明確禁止正文濫用句中冒號（`:`）、分號（`;`）、破折號（`—`）與 `(50 = equal)` 這類生硬括號注釋，並嚴格保護學術引用、首次縮寫、統計數據與圖表編號。
+- 擴充 `scripts/michelin_lint.py`：支援 `.tex` 檔與 LaTeX 數學式／指令／Markdown 連結遮蔽，新增 7 條低誤殺英文與學術規則（`C01.en.recent_years`、`C02.en.role_inflation`、`C03.en.academic_ai_vocab`、`C07.punctuation.parenthetical_shorthand`、`C07.punctuation.semicolon_prose`、`C07.punctuation.colon_prose`、`C07.punctuation.parentheses_density`）。
+- 清理 `scripts/blind_eval.py` 英文報告中的生硬括號注釋，並新增 `evals/evals.json` 第 6 題英文學術摘要改寫案例與 2 組學術英文／LaTeX 誤殺防護單元測試。
+
 ## 0.3.0 - 2027-01-02
 
 - 新增完整英文文件 [README.en.md](README.en.md)、英文盲測評審範本 [templates/validator-prompt.en.md](templates/validator-prompt.en.md)、`SKILL.md` 英文速覽與 `references/taxonomy.md` 中英代碼速查表。

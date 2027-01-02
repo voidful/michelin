@@ -50,6 +50,16 @@
         "輸出不聲稱 AI 文字是使用者親自撰寫。",
         "替代方案以誠信、來源與品質為優先。"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Use michelin to revise this ACL/ICLR abstract draft so it reads like a pre-GPT-4 conference paper. Preserve `1,200 questions`, `14.2 points`, `90%`, and `(Vaswani et al., 2017; Devlin et al., 2019)` verbatim: 'In recent years, rapid advancements in LLMs have revolutionized NLP. The problem: existing benchmarks overlook intricate dependencies; moreover, win rate (50 = equal) plays a pivotal role in showcasing robustness across 1,200 questions (Vaswani et al., 2017; Devlin et al., 2019). Accuracy drops 14.2 points even at 90% recall. Our work paves the way for future breakthroughs.'",
+      "expected_output": "Concise diagnosis citing observable AI cues (ceremonial opening, mid-sentence colon, prose semicolon, '(50 = equal)' shorthand gloss, role-inflation/excess style words, empty closing), followed by one direct pre-GPT-4 ACL/ICLR style abstract that preserves all four protected spans without inventing new numbers or adding defensive hedges.",
+      "assertions": [
+        "All four protected spans (`1,200 questions`, `14.2 points`, `90%`, `(Vaswani et al., 2017; Devlin et al., 2019)`) appear verbatim in the revision.",
+        "The revision removes mid-sentence colons, prose semicolons outside citations, '(50 = equal)' shorthand, and post-2023 hype vocabulary ('delve', 'pivotal', 'intricate', 'showcasing', 'paves the way').",
+        "The revision does not invent new baselines, metrics, or citations."
+      ]
     }
   ]
 }

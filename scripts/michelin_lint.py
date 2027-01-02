@@ -34,7 +34,7 @@ WEB_SUFFIXES = {
     ".html", ".htm", ".css", ".js", ".mjs", ".cjs",
     ".ts", ".jsx", ".tsx", ".vue", ".svelte", ".astro",
 }
-TEXT_SUFFIXES = {".md", ".markdown", ".txt", ".rst"}
+TEXT_SUFFIXES = {".md", ".markdown", ".txt", ".rst", ".tex"}
 SCAN_SUFFIXES = WEB_SUFFIXES | TEXT_SUFFIXES
 IGNORED_DIR_NAMES = {".git", "__pycache__", "node_modules", "dist", "build", ".next", ".venv", "venv"}
 
@@ -126,12 +126,16 @@ TW_RULES = [
 
 EN_RULES = [
     ("C01.en.generic_opening", "major", r"\b(?:in today'?s|in an?)\s+(?:fast-paced|ever-changing|rapidly evolving|dynamic)\s+(?:world|landscape|environment|era)\b", "Ceremonial opening announces relevance instead of showing it.", "Start with the event, constraint, decision, or evidence."),
+    ("C01.en.recent_years", "moderate", r"\bin recent years,?\s+(?:rapid\s+)?(?:advances|advancements|developments|progress)\b", "Generic 'in recent years' opening is a common post-2023 AI paper template.", "Open directly with the concrete problem, benchmark gap, or research question."),
     ("C01.en.meta", "moderate", r"\b(?:it is important to note|it is worth noting|let(?:'s| us) (?:explore|delve|dive)|here(?:'s| is) what|in this (?:article|section),? we will)\b", "The sentence manages the response instead of delivering content.", "Remove the preview and state the point."),
+    ("C02.en.role_inflation", "moderate", r"\bplays?\s+a\s+(?:vital|crucial|pivotal)\s+(?:role|part)\b", "Role-inflation phrasing claims importance instead of showing mechanism or effect.", "State what the component actually changes, controls, or improves."),
     ("C03.en.jargon", "moderate", r"\b(?:empower(?:s|ed|ing)?|unlock(?:s|ed|ing)?|unleash(?:es|ed|ing)?|seamless(?:ly)?|cutting-edge|game-changer|revolutioni[sz](?:e|es|ed|ing)|revolutionary|holistic|leverage(?:s|d)?|leveraging|transformative)\b", "Generic transformation language needs a concrete object and evidence.", "Name the workflow, actor, measurable result, or constraint."),
+    ("C03.en.academic_ai_vocab", "moderate", r"\b(?:delve(?:s|d|ing)?|tapestry|pivotal|intricate(?:ly)?|meticulous(?:ly)?|underscore(?:s|d|ing)?|showcase(?:s|d|ing)?|commendable|multifaceted|ever-evolving|testament to)\b", "Post-2023 excess academic style word (rare in pre-GPT-4 ACL/ICML/NeurIPS papers).", "Replace with a plain, specific scholarly verb or concrete measurement."),
     ("C04.en.vague_authority", "major", r"\b(?:studies show|research (?:shows|suggests|indicates)|experts (?:say|believe|agree)|industry leaders (?:say|believe))\b", "The authority claim may be unsourced.", "Cite a source or recast it as a bounded judgment."),
     ("C05.en.false_contrast", "moderate", r"\b(?:it|this|the (?:problem|answer|question))\s+(?:is not|isn'?t)\b[\s\S]{0,80}\b(?:it is|it'?s|but rather|instead)\b", "The sentence may use a predictable reversal template.", "State the substantive claim directly unless the contrast is analytically necessary."),
     ("C05.en.not_only", "minor", r"\bnot only\b.{1,100}\bbut also\b", "Repeated additive contrast can become formulaic.", "Keep only when both clauses need explicit contrast."),
     ("C07.en.closing", "moderate", r"\b(?:in conclusion|to sum up|at the end of the day|ultimately|all things considered)\b", "The ending may be a generic conclusion template.", "End on a result, limitation, action, or specific implication."),
+    ("C07.punctuation.parenthetical_shorthand", "moderate", r"\([^()\n]{0,40}\b\d+(?:\.\d+)?\s*=\s*[A-Za-z][^()\n]{0,60}\)", "Compressed parenthetical scale or key-value gloss (e.g. '(50 = equal)') reads unnatural in prose.", "Write the scale or meaning in plain prose (e.g. 'where 50 indicates parity') or move it to a table caption."),
     ("C11.en.quotable", "minor", r"\b(?:the future of|the key to success|more than just|not just a .{1,30} but a)\b", "The phrase may be manufacturing a slogan.", "Replace with the concrete claim the slogan is hiding."),
 ]
 
@@ -179,6 +183,9 @@ STRUCTURAL_RULE_CATALOG = [
     ("C07.structure.uniform_sentences", "moderate", "copy", "Sentence lengths are unusually uniform (metronomic rhythm)."),
     ("C07.structure.uniform_paragraphs", "moderate", "copy", "Paragraph lengths are nearly identical."),
     ("C07.punctuation.em_dash_density", "minor", "copy", "Repeated em dashes (U+2014) create a mechanical rhythm."),
+    ("C07.punctuation.semicolon_prose", "moderate", "copy (en)", "Prose semicolons joining clauses outside citations or complex lists."),
+    ("C07.punctuation.colon_prose", "moderate", "copy (en)", "Mid-sentence colons used as punchy restatement shortcuts in English prose."),
+    ("C07.punctuation.parentheses_density", "minor", "copy (en)", "Dense non-citation parenthetical asides in English prose."),
     ("C10.tw.halfwidth_punct", "minor", "locale (zh-TW)", "繁體中文正文重複夾雜半形標點 / Repeated half-width punctuation in zh-TW prose."),
     ("C11.zh.threads_cliche", "moderate", "copy (zh-TW)", "聚集社群 AI 雞湯口頭禪 / Clustered social-coaching AI clichés."),
     ("C12.structure.heading_density", "moderate", "copy", "Heading density is high for the amount of content."),
@@ -452,6 +459,142 @@ def copy_structure_findings(text: str, raw_text: str, locale: str, lang: str) ->
     return findings
 
 
+SCHOLARLY_PAREN_RE = re.compile(
+    r"^\s*(?:"
+    r"(?:(?:e\.g\.|i\.e\.|see|cf\.)\s*,?\s*)?"
+    r"[A-Z][A-Za-z\-]+(?:\s+(?:et al\.|&\s+[A-Z][A-Za-z\-]+|and\s+[A-Z][A-Za-z\-]+))?,?\s*\d{4}[a-z]?"  # citations
+    r"(?:\s*;\s*(?:(?:e\.g\.|see|cf\.)\s*,?\s*)?[A-Z][^()]+)*"
+    r"|[A-Z][A-Za-z0-9\-]{1,14}"  # acronym / model shorthand like (NLI), (BERT-base), (GPT-3)
+    r"|(?:see\s+)?(?:Table|Tables|Fig\.?|Figure|Figures|Sec\.?|Section|Sections|Eq\.?|Equation|Appendix|App\.?|Alg\.?|Algorithm)\s+[A-Za-z0-9.]+(?:\s*[;,]\s*[^()]+)?"
+    r"|(?:[a-zA-Z_][a-zA-Z0-9_]{0,10}\s*(?:=|<|>|<=|>=|≈|±)\s*[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?)(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]{0,10}\s*(?:=|<|>|<=|>=|≈|±)\s*[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?)*"  # stats/hyperparams
+    r"|\d{4}"  # year
+    r")\s*$"
+)
+
+
+def _blank_keep_newlines(match: re.Match[str]) -> str:
+    return re.sub(r"[^\n]", " ", match.group(0))
+
+
+def _mask_inline_math(match: re.Match[str]) -> str:
+    inner = match.group(1)
+    # Do not mask currency spans like "$50 and $100".
+    if re.match(r"^\d[\d,.]*(?:\s|$)", inner):
+        return match.group(0)
+    if re.search(r"[\\^_:=<>+\-*/{}]", inner) or re.fullmatch(r"[A-Za-z][A-Za-z0-9,.\s']{0,12}", inner):
+        return _blank_keep_newlines(match)
+    return match.group(0)
+
+
+def _clean_english_prose(prose: str) -> str:
+    """Mask URLs, Markdown link targets, LaTeX math, and LaTeX citation/ref commands."""
+    cleaned = re.sub(r"\$\$[\s\S]*?\$\$", _blank_keep_newlines, prose)
+    cleaned = re.sub(r"\\\[[\s\S]*?\\\]", _blank_keep_newlines, cleaned)
+    cleaned = re.sub(
+        r"\\begin\{(?:equation|align|gather|multline|eqnarray)\*?\}[\s\S]*?\\end\{(?:equation|align|gather|multline|eqnarray)\*?\}",
+        _blank_keep_newlines,
+        cleaned,
+    )
+    cleaned = re.sub(r"\$([^\s$](?:[^$\n]*?[^\s$])?)\$", _mask_inline_math, cleaned)
+    cleaned = re.sub(
+        r"\\(?:cite[a-z*]*|ref|eqref|autoref|cref|Cref|label|url|href|texttt|includegraphics|bibliography|bibliographystyle|usepackage|documentclass)\*?(?:\[[^\]]*\])?\{[^}]*\}",
+        _blank_keep_newlines,
+        cleaned,
+    )
+    cleaned = re.sub(r"^[ \t]*%[^\n]*", _blank_keep_newlines, cleaned, flags=re.MULTILINE)
+    cleaned = re.sub(r"(?<=\])\([^()\n]+\)", _blank_keep_newlines, cleaned)
+    cleaned = re.sub(r"https?://\S+", _blank_keep_newlines, cleaned)
+    return cleaned
+
+
+def english_punctuation_findings(prose: str, raw_text: str) -> list[Finding]:
+    """Flag AI-typical English prose semicolons, mid-sentence colons, and dense parenthetical asides."""
+    findings: list[Finding] = []
+    cleaned = _clean_english_prose(prose)
+
+    # 1. Prose semicolons outside parentheses (preserves citations like '(A, 2020; B, 2021)')
+    no_parens = re.sub(r"\([^()\n]*\)", _blank_keep_newlines, cleaned)
+    semi_hits = [m.start() for m in re.finditer(r";\s+[a-zA-Z]", no_parens)]
+    if semi_hits:
+        semi_lines = sorted({line_number(prose, pos) for pos in semi_hits})
+        lineno = semi_lines[0]
+        lines_note = ", ".join(str(n) for n in semi_lines[:6])
+        findings.append(
+            Finding(
+                "C07.punctuation.semicolon_prose",
+                "moderate",
+                lineno,
+                f"{len(semi_hits)} prose semicolon(s) on line(s) {lines_note}",
+                "Prose semicolons joining independent clauses are a frequent LLM tell in English and academic drafts.",
+                "Split into two sentences with a period, or use 'and', 'but', or 'while'. Keep semicolons for citations or lists with internal commas.",
+                "copy",
+                line_context(raw_text, lineno),
+            )
+        )
+
+    # 2. Mid-sentence colons used as punchy restatement shortcuts (e.g. 'The problem: ...', 'Key finding: ...')
+    colon_hits: list[tuple[int, str]] = []
+    for idx, line in enumerate(cleaned.splitlines(), start=1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("#", "-", "*", ">", "|")) or re.match(r"^\d+[.)]\s", stripped):
+            continue
+        # Ignore formal labels like 'Figure 1:', 'Table 2:', 'Note:', 'Example:', 'Section 3:'
+        for m in re.finditer(r"([A-Za-z][A-Za-z0-9\s\-']{2,45}):\s+([A-Za-z0-9][^\n]{3,})", stripped):
+            head = m.group(1).strip()
+            if re.match(
+                r"^(?:Table|Figure|Fig\.?|Section|Sec\.?|Theorem|Lemma|Proposition|Definition|Proof|Remark|Note|Example|Step|Appendix|Algorithm|Abstract|Keywords|Author|Title|Venue|Date|License|RQ\d+)\b",
+                head,
+                flags=re.IGNORECASE,
+            ):
+                continue
+            colon_hits.append((idx, f"{head}: {m.group(2)[:40]}"))
+            break
+    if colon_hits:
+        lines_note = ", ".join(str(ln) for ln, _ in colon_hits[:6])
+        first_line, first_excerpt = colon_hits[0]
+        findings.append(
+            Finding(
+                "C07.punctuation.colon_prose",
+                "moderate",
+                first_line,
+                f"{len(colon_hits)} mid-sentence colon(s) on line(s) {lines_note} (e.g. {first_excerpt.strip()})",
+                "Mid-sentence colons used as punchy labels or restatement shortcuts make English prose feel templated.",
+                "Write a full sentence with a normal verb instead of inserting a mid-sentence colon.",
+                "copy",
+                line_context(raw_text, first_line),
+            )
+        )
+
+    # 3. Dense non-scholarly parenthetical asides in running prose
+    aside_lines: list[int] = []
+    for m in re.finditer(r"\(([^()\n]{6,120})\)", cleaned):
+        inner = m.group(1).strip()
+        if len(inner) < 6:
+            continue
+        if SCHOLARLY_PAREN_RE.match(inner):
+            continue
+        # Ignore items already caught by parenthetical_shorthand so we don't double-count
+        if re.search(r"\b\d+(?:\.\d+)?\s*=\s*[A-Za-z]", inner):
+            continue
+        aside_lines.append(line_number(prose, m.start()))
+    if len(aside_lines) >= 3:
+        unique_lines = sorted(set(aside_lines))
+        lines_note = ", ".join(str(n) for n in unique_lines[:6])
+        findings.append(
+            Finding(
+                "C07.punctuation.parentheses_density",
+                "minor",
+                unique_lines[0],
+                f"{len(aside_lines)} parenthetical asides on line(s) {lines_note}",
+                "Frequent parenthetical side-remarks clutter English and academic prose.",
+                "Integrate essential explanations into normal sentences or drop side remarks; keep parentheses for citations, acronyms, stats, and figure/table references.",
+                "copy",
+                line_context(raw_text, unique_lines[0]),
+            )
+        )
+    return findings
+
+
 def count_rule(text: str, pattern: str) -> int:
     return len(re.findall(pattern, text, flags=re.IGNORECASE | re.MULTILINE))
 
@@ -648,7 +791,10 @@ def build_report(
         findings.extend(regex_findings(prose, text, ZH_RULES, "copy", report_lang))
         findings.extend(regex_findings(prose, text, TW_RULES, "locale", report_lang))
     if locale in {"en", "bilingual"}:
-        findings.extend(regex_findings(prose, text, EN_RULES, "copy", report_lang))
+        en_prose = _clean_english_prose(prose) if modality == "text" else prose
+        findings.extend(regex_findings(en_prose, text, EN_RULES, "copy", report_lang))
+        if modality == "text":
+            findings.extend(english_punctuation_findings(en_prose, text))
     findings.extend(copy_structure_findings(prose, text, locale, report_lang))
     if modality == "web":
         findings.extend(regex_findings(text, text, WEB_RULES, "design", report_lang))

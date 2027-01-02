@@ -6,13 +6,14 @@
 
 它支援：
 
-- 台灣繁體中文與英文文案（含社群、行銷、銷售頁、技術文件與產品介面）
+- 台灣繁體中文與英文文案（含社群、行銷、銷售頁、技術文件、產品介面與英文學術論文）
+- 英文學術寫作去 AI 味：整合 GPT-4 發布前（2017–2022）ACL／NAACL／EMNLP／ICML／ICLR／NeurIPS 論文慣例與 Threads／X／小紅書實戰經驗（見 [references/academic-en.md](references/academic-en.md)）
 - 網站、產品介面、後台儀表板、表單、簡報與行銷素材的視覺審稿
 - 既有稿件的 audit、改寫與 redesign
 - 從真實樣本建立 voice / design profile（[templates/voice-profile.yaml](templates/voice-profile.yaml)、[templates/design-brief.yaml](templates/design-brief.yaml)）
 - 獨立 validator、匿名 A/B 盲測、品質門檻與 targeted revision loop
 
-[使用說明](SKILL.md) · [English Guide](README.en.md) · [工具程式](scripts) · [模板](templates) · [評估](evals) · [測試](tests) · [驗證狀態](VALIDATION.md)
+[使用說明](SKILL.md) · [English Guide](README.en.md) · [學術英文指南](references/academic-en.md) · [工具程式](scripts) · [模板](templates) · [評估](evals) · [測試](tests) · [驗證狀態](VALIDATION.md)
 
 ## 核心差異
 
@@ -80,6 +81,10 @@ skills-ref validate ./michelin
 
 ```text
 Use michelin to audit this English product announcement. Keep the technical tone. Remove formulaic framing and vague claims.
+```
+
+```text
+用 michelin 改寫這段 ACL／ICLR 英文論文摘要：對齊 GPT-4 前頂會寫法，移除句中冒號、分號與 `(50 = equal)` 類生硬括號，保留所有數據、引用與非母語研究者的清楚表達。
 ```
 
 ```text
@@ -204,6 +209,7 @@ michelin/
 │   ├── taxonomy.md
 │   ├── copy-zh-TW.md
 │   ├── copy-en.md
+│   ├── academic-en.md
 │   ├── design.md
 │   ├── voice-and-brief.md
 │   ├── validation.md

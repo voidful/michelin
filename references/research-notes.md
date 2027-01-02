@@ -14,6 +14,9 @@
 | `samber/cc-skills`（`frontend-design-deslop`） | 指出 AI 設計指紋會隨年份漂移（2022–2025 紫藍漸層 → 2026 暖米色＋斜體襯線體 hero），核心是對抗無理由的統計平均 | 納入 `SKILL.md`、`references/design.md` 與 `templates/design-brief.yaml` |
 | `Krirox/anti-ai-slop-skills` 與 `LeoStehlik/no-slop-ui` | 完整 UI 狀態覆蓋（empty／loading／error／zero-data）、將反模板檢驗延伸到 dashboard、表單與表格 | 納入設計正向目標、`D12` 定義與 `design-brief.yaml` |
 | 台灣 Threads 2026 AI 文討論與朱宥勳「AI 腔」分析 | 點出「穩、撐、懂」「接住」「底層邏輯」等社群雞湯口頭禪、過度破折號與「假對照」濫用 | 採聚集門檻（`>= 2` 類口頭禪才觸發 `C11.zh.threads_cliche`）降低誤殺 |
+| 英文反 AI 標點與學術實證（`harshaneel/humanize`、`Aboudjem/humanizer-skill`、`conorbronsdon/avoid-ai-writing`、`OmShiv/39-humanizer`） | 系統整理英文句中冒號（`:`）、分號（`;`）、破折號（`—`）與生硬括號注釋（如 `(50 = equal)`）對讀者造成的機械感，並強調保留原始數字、引用與論證強度 | 納入 `references/copy-en.md`、`references/academic-en.md` 與 `michelin_lint.py` 低誤殺靜態檢查（排除引用與 `(p = 0.01)` 統計記法） |
+| 2024–2026 學術論文實證研究（Kobak et al. *Science Advances* 2025、Liang et al. 2024、Geng & Trotta Findings of ACL 2025、Russell/Karpinska/Iyyer ACL 2025、ICLR 2017–2025 修辭分析、arXiv:2610.11355 防禦性寫作、So 2026） | 對照 GPT-4 前（2017–2022）ACL／NAACL／ICML／ICLR／NeurIPS 論文慣例，揭示 2023–2024 過量風格詞、2025–2026 假對照與修辭膨脹，以及過度防禦性緩衝語 | 彙整為 [references/academic-en.md](academic-en.md) 供研究論文審稿與改寫使用，並嚴格保留非母語學者聲音 |
+| 小紅書論文投稿社群與 `adongwanai/adong-skills`（`vibe-paper-deai`） | 先用 Area Chair 視角拿掉膨脹主張與空泛消融再潤色；禁止機械同義詞替換破壞專有名詞；三步減法（刪無數據空評、拆過長嵌套從句與多餘被動、朗讀刪掉順口卻無資訊的句子）；避免「改得更高級」這類模糊 prompt | 納入 [references/academic-en.md](academic-en.md) 實作流程與 `SKILL.md` 學術英文校準，並明訂不得更動任何實驗事實與引用 |
 
 原始連結：
 
@@ -24,6 +27,14 @@
 - https://github.com/samber/cc-skills/blob/main/skills/frontend-design-deslop/SKILL.md
 - https://github.com/Krirox/anti-ai-slop-skills
 - https://github.com/LeoStehlik/no-slop-ui
+- https://github.com/conorbronsdon/avoid-ai-writing
+- https://github.com/Aboudjem/humanizer-skill
+- https://github.com/OmShiv/39-humanizer
+- https://harshaneel.github.io/humanize/
+- https://github.com/adongwanai/adong-skills
+- https://aclanthology.org/2025.findings-acl.657.pdf
+- https://openreview.net/forum?id=fiohEI16sf
+- https://arxiv.org/html/2610.11355v2
 
 ## 初始研究專案（0.1.0–0.2.0）
 

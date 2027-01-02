@@ -230,6 +230,40 @@ class MichelinLintTests(unittest.TestCase):
         finally:
             sys.stdin = orig_stdin
 
+    def test_academic_english_rules_and_punctuation(self):
+        text = (
+            "In recent years, rapid advancements in transformers have changed NLP.\n"
+            "The problem: existing models overlook intricate cues; furthermore, calibration plays a pivotal role.\n"
+            "We delve into win rate (50 = equal) and human score (1 = low, 5 = high) to underscore our method.\n"
+            "We also test small models (which are cheaper to train on a single GPU) on long docs "
+            "(since users often paste full PDFs here) with two seeds (because compute was tight).\n"
+        )
+        report = module.build_report(Path("paper.md"), text, "en", "text")
+        ids = {item["rule_id"] for item in report["findings"]}
+        self.assertIn("C01.en.recent_years", ids)
+        self.assertIn("C02.en.role_inflation", ids)
+        self.assertIn("C03.en.academic_ai_vocab", ids)
+        self.assertIn("C07.punctuation.colon_prose", ids)
+        self.assertIn("C07.punctuation.semicolon_prose", ids)
+        self.assertIn("C07.punctuation.parenthetical_shorthand", ids)
+        self.assertIn("C07.punctuation.parentheses_density", ids)
+
+    def test_academic_english_pre_gpt4_and_latex_zero_false_positives(self):
+        clean_paper = (
+            "% Draft for ACL submission: comments with colons; and semicolons should be ignored\n"
+            "Table 1: Accuracy on natural language inference (NLI) across three random seeds.\n"
+            "Following prior work (Vaswani et al., 2017; Devlin et al., 2019), we evaluate BERT-base (BERT-base) "
+            "and compare with [RoBERTa](https://arxiv.org/abs/1907.11692) and [LoRA](https://arxiv.org/abs/2106.09685) "
+            "and [T5](https://arxiv.org/abs/1910.10683) on 1,200 questions.\n"
+            "We define a linear projection $f: \\mathbb{R}^d \\to \\mathbb{R}^k$ with learning rate (lr = 3e-5, n = 120) "
+            "and report paired bootstrap tests (p < 0.01) in Section 3 (see Table 2; Appendix A).\n"
+            "See \\ref{sec:method} and \\cite{vaswani2017attention} for setup details; training costs $50 to $100 per run.\n"
+        )
+        # Note: verify semicolon in prose is still caught separately, so test clean version without prose semicolon first.
+        clean_paper = clean_paper.replace("details; training", "details. Training")
+        report = module.build_report(Path("paper.tex"), clean_paper, "en", "text")
+        self.assertEqual(report["findings"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
